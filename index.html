@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darts by Nico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #0f172a 0%, #020617 65%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        button, [role="button"], .mode-tile {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .mode-tile.active {
+            border-color: #38bdf8;
+            background: linear-gradient(145deg, rgba(14, 165, 233, 0.24), rgba(15, 23, 42, 0.95));
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 10px 25px -12px rgba(14, 165, 233, 0.6);
+        }
+        .player-active {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 14px 30px -15px rgba(56, 189, 248, 0.55);
+        }
+        .cricket-dead {
+            opacity: 0.35;
+            pointer-events: none;
+            filter: grayscale(1);
+        }
+        @keyframes subFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
+        }
+        .sub-anim {
+            animation: subFloat 2.2s ease-in-out infinite;
+        }
+        @keyframes winnerPop {
+            0% { opacity: 0; transform: scale(0.72) translateY(14px); }
+            65% { opacity: 1; transform: scale(1.04) translateY(-4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .winner-anim {
+            animation: winnerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes trophyPulse {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.14) rotate(3deg); }
+        }
+        .trophy-anim {
+            animation: trophyPulse 1.6s ease-in-out infinite;
+        }
+        @keyframes subDive {
+            0% {
+                opacity: 0;
+                transform: translateY(-28px) scale(0.92) rotate(-2deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(0px) scale(1) rotate(1.5deg);
+            }
+            55% {
+                opacity: 1;
+                transform: translateY(28px) scale(0.98) rotate(-1.5deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(115px) scale(0.86) rotate(2deg);
+            }
+        }
+        .sub-dive-anim {
+            animation: subDive 1.85s cubic-bezier(0.32, 0, 0.67, 1) forwards;
+        }
+        @keyframes bubbleRise {
+            0% {
+                opacity: 0;
+                transform: translateY(12px) scale(0.5);
+            }
+            25% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-95px) scale(1.25);
+            }
+        }
+        .bubble-anim {
+            animation: bubbleRise 1.35s ease-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
+    <div id="app" class="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 space-y-5">
+        <!-- Kopfzeile -->
+        <header class="glass-card rounded-3xl px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-sky-500/20">
+                    D
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Darts by Nico</h1>
+                    <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer</p>
+                </div>
+            </div>
+            <nav class="flex flex-wrap items-center gap-2">
+                <button id="nav-setup-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 text-sm font-bold text-slate-100 transition">
+                    Setup
+                </button>
+                <button id="nav-rules-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 text-sm font-bold text-slate-100 transition">
+                    Regeln
+                </button>
+                <button id="nav-league-btn" type="button" class="hidden rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 px-4 py-2 text-sm font-bold text-amber-200 transition">
+                    Liga
+                </button>
+                <button id="nav-match-btn" type="button" class="hidden rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-4 py-2 text-sm font-bold text-sky-200 transition">
+                    Match
+                </button>
+            </nav>
+        </header>
+
+        <!-- Toast / Hinweis -->
+        <div id="toast-banner" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold transition"></div>
+
+        <!-- SETUP-ANSICHT -->
+        <section id="view-setup" class="space-y-5">
+            <!-- Spielmodus & Regeln -->
+            <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">Spielmodus &amp; Regeln</h2>
+                    <span class="text-xs font-semibold text-slate-400">Direktwahl oder Dropdown</span>
+                </div>
+
+                <!-- Spielmodi nebeneinander -->
+                <div id="mode-tiles" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                    <button type="button" data-mode="501" class="mode-tile active rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">501</div>
+                        <div class="text-[11px] text-slate-400">X01</div>
+                    </button>
+                    <button type="button" data-mode="301" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">301</div>
+                        <div class="text-[11px] text-slate-400">X01</div>
+                    </button>
+                    <button type="button" data-mode="atc" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">ATC</div>
+                        <div class="text-[11px] text-slate-400">1–20 + Bull</div>
+                    </button>
+                    <button type="button" data-mode="cricket" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">Cricket</div>
+                        <div class="text-[11px] text-slate-400">15–Bull</div>
+                    </button>
+                    <button type="button" data-mode="shanghai" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">Shanghai</div>
+                        <div class="text-[11px] text-slate-400">1–7</div>
+                    </button>
+                    <button type="button" data-mode="halfit" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">Half-It</div>
+                        <div class="text-[11px] text-slate-400">Start 40</div>
+                    </button>
+                    <button type="button" data-mode="killer" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">Killer</div>
+                        <div class="text-[11px] text-slate-400">Doubles</div>
+                    </button>
+                    <button type="button" data-mode="catch40" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">Catch 40</div>
+                        <div class="text-[11px] text-slate-400">61–100</div>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label for="cfg-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Modus</label>
+                        <select id="cfg-mode" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="501">501</option>
+                            <option value="301">301</option>
+                            <option value="atc">Around the Clock (ATC)</option>
+                            <option value="cricket">Cricket</option>
+                            <option value="shanghai">Shanghai</option>
+                            <option value="halfit">Half-It</option>
+                            <option value="killer">Killer</option>
+                            <option value="catch40">Hasenjagd (Catch 40)</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-x01-out-wrap">
+                        <label for="cfg-x01-out" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Checkout-Regel</label>
+                        <select id="cfg-x01-out" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="double">Double Out</option>
+                            <option value="straight">Straight Out</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-cricket-wrap" class="hidden">
+                        <label for="cfg-cricket-marks" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Cricket Treffer pro Feld</label>
+                        <select id="cfg-cricket-marks" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="3">3× Treffer (Standard)</option>
+                            <option value="5">5× Treffer (Hardcore)</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-killer-wrap" class="hidden sm:col-span-2 lg:col-span-4 rounded-2xl bg-slate-900/80 border border-slate-700/80 p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black uppercase tracking-wider text-amber-300">Killer-Zahlen (1–20)</span>
+                            <button id="killer-randomize-btn" type="button" class="rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 px-3 py-1.5 text-xs font-extrabold text-amber-200 transition">
+                                Zufällig auslosen
+                            </button>
+                        </div>
+                        <div id="killer-numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+                    </div>
+
+                    <div>
+                        <label for="cfg-input-style" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Eingabeart (X01)</label>
+                        <select id="cfg-input-style" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="numpad">Numpad</option>
+                            <option value="darts">Einzel-Pfeile (S/D/T)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cfg-sets" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Sets zum Sieg</label>
+                        <input id="cfg-sets" type="number" min="1" max="15" value="1" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                    </div>
+
+                    <div>
+                        <label for="cfg-legs" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Legs pro Set</label>
+                        <input id="cfg-legs" type="number" min="1" max="15" value="1" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                    </div>
+
+                    <div class="flex items-end">
+                        <label class="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 w-full cursor-pointer">
+                            <input id="cfg-league" type="checkbox" class="h-4 w-4 rounded accent-sky-400">
+                            <span class="text-sm font-bold text-slate-200">Ligamodus aktiv</span>
+                        </label>
+                    </div>
+
+                    <div id="cfg-league-format-wrap" class="hidden">
+                        <label for="cfg-league-format" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Liga-Spielplan</label>
+                        <select id="cfg-league-format" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="double">Hin- und Rückspiele (Standard)</option>
+                            <option value="single">Nur Hinspiele</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spieler & Reihenfolge -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="glass-card rounded-3xl p-4 sm:p-6 lg:col-span-2 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-white">Spieler &amp; Wurfreihenfolge</h2>
+                        <span class="text-xs text-slate-400">Ziehen oder Pfeile nutzen</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="new-player-name" type="text" placeholder="Spielername eingeben..." class="flex-1 rounded-2xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-sm font-semibold text-white placeholder:text-slate-500">
+                        <button id="add-player-btn" type="button" class="rounded-2xl bg-sky-500 hover:bg-sky-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 transition">
+                            Hinzufügen
+                        </button>
+                    </div>
+
+                    <ul id="player-list" class="space-y-2"></ul>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">Gespeicherte Spieler</h2>
+                    <div id="saved-roster" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Untere Startleiste -->
+            <div class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button id="start-match-btn" type="button" class="w-full rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:from-emerald-300 hover:to-sky-300 px-6 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition">
+                    Match Starten
+                </button>
+                <button id="setup-league-btn" type="button" class="hidden sm:w-auto rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 px-6 py-3.5 text-sm font-extrabold text-amber-200 transition">
+                    Liga anzeigen
+                </button>
+            </div>
+        </section>
+
+        <!-- MATCH-ANSICHT -->
+        <section id="view-match" class="hidden space-y-2.5 sm:space-y-4">
+            <!-- Match-Kopf -->
+            <div class="glass-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+                <div class="space-y-1 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                        <span id="match-mode-badge" class="rounded-xl sm:rounded-2xl bg-sky-500/20 border border-sky-400/50 px-2.5 py-1 sm:px-4 sm:py-1.5 text-sm sm:text-2xl font-black tracking-tight text-sky-100 shadow-sm shadow-sky-500/20 truncate max-w-full">501</span>
+                        <span id="match-round-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-sm font-bold text-slate-300">Runde 1</span>
+                        <span id="match-format-badge" class="text-[11px] sm:text-sm font-semibold text-slate-400">Sets 1 · Legs 1</span>
+                    </div>
+                    <div id="checkout-hint" class="text-[11px] sm:text-sm font-bold text-emerald-300 leading-snug"></div>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button id="undo-btn" type="button" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-slate-100 disabled:opacity-40 transition">
+                        Undo
+                    </button>
+                    <button id="new-leg-btn" type="button" class="rounded-xl sm:rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-sky-200 transition">
+                        Neues Leg
+                    </button>
+                </div>
+            </div>
+
+            <!-- Spieler-Scoreboard -->
+            <div id="scoreboard-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5"></div>
+
+            <!-- Aktuelle Aufnahme (X01) -->
+            <div id="turn-summary-card" class="glass-card rounded-2xl sm:rounded-3xl px-3 py-2 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 shrink-0">Aufnahme</span>
+                    <div id="turn-darts-pills" class="flex flex-wrap gap-1 text-xs sm:text-sm font-bold text-slate-200">—</div>
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-300 shrink-0">
+                    Summe <span id="turn-sum" class="text-white text-sm sm:text-lg ml-1">0</span>
+                </div>
+            </div>
+
+            <!-- Numpad-Eingabe (X01) -->
+            <div id="input-numpad-panel" class="glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-2.5 sm:space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400">Aufnahme (Numpad)</span>
+                    <span id="numpad-live-preview" class="text-[11px] sm:text-sm font-extrabold text-sky-300"></span>
+                </div>
+
+                <div class="rounded-xl sm:rounded-2xl bg-slate-950/90 border border-slate-800 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center justify-between">
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Eingabe</span>
+                    <span id="numpad-display" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                    <button type="button" data-num="1" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">1</button>
+                    <button type="button" data-num="2" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">2</button>
+                    <button type="button" data-num="3" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">3</button>
+                    <button type="button" data-num="4" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">4</button>
+                    <button type="button" data-num="5" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">5</button>
+                    <button type="button" data-num="6" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">6</button>
+                    <button type="button" data-num="7" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">7</button>
+                    <button type="button" data-num="8" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">8</button>
+                    <button type="button" data-num="9" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">9</button>
+                    <button type="button" id="numpad-clear-btn" class="rounded-xl sm:rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 py-3 sm:py-4 text-sm sm:text-base font-black text-rose-200 transition">C</button>
+                    <button type="button" data-num="0" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">0</button>
+                    <button type="button" id="numpad-ok-btn" class="rounded-xl sm:rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 sm:py-4 text-base sm:text-lg font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition">OK</button>
+                </div>
+            </div>
+
+            <!-- Einzel-Pfeil-Eingabe (X01) -->
+            <div id="input-darts-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400">Einzel-Pfeile (S / D / T)</span>
+                    <button id="darts-clear-turn-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200">
+                        Aufnahme leeren
+                    </button>
+                </div>
+                <div id="darts-board-grid" class="space-y-2.5 sm:space-y-3"></div>
+                <button id="darts-ok-btn" type="button" class="w-full rounded-xl sm:rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 sm:py-3.5 text-sm sm:text-base font-black text-slate-950 transition">
+                    OK
+                </button>
+            </div>
+
+            <!-- Spezial-Eingabemasken (ATC, Cricket, Shanghai, Half-It, Killer, Catch 40) -->
+            <div id="input-special-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4"></div>
+        </section>
+
+        <!-- REGELN-ANSICHT -->
+        <section id="view-rules" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Spielregeln</h2>
+                    <p class="text-xs text-slate-400">Kurzübersicht aller unterstützten Dart-Modi</p>
+                </div>
+                <button id="rules-back-btn" type="button" class="rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-4 py-2 text-sm font-bold text-sky-200 transition">
+                    Zurück zum Setup
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">501 / 301 (X01)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Startpunkt 501 bzw. 301 auf exakt 0 herunterspielen. Je nach Einstellung gilt Double Out oder Straight Out. Bei Überwurf (Bust) bleibt der Punktestand des Zuges ungültig.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Die Zahlen 1 bis 20 sowie Bull müssen der Reihe nach getroffen werden. Double (+2) und Triple (+3) können Ziele überspringen. Wer Bull trifft, gewinnt das Leg.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Cricket</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Gespielt wird auf 15–20 und Bull (3× oder 5× Marks zum Schließen). Pro Aufnahme sind max. 3 Darts erlaubt; offene Felder bringen Zusatzpunkte, solange noch nicht alle Spieler geschlossen haben.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Shanghai</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">In den Runden 1 bis 7 ist die Rundennummer das Ziel. Single, Double und Triple addieren entsprechende Punkte. Wer in einer Runde Single, Double und Triple trifft, erzielt ein Shanghai.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Half-It</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Start mit 40 Punkten. Die Zielsequenz lautet 15, 16, Double, 17, 18, Triple, Bull. Bei Zahlenzielen ist pro Aufnahme nur eine Auswahl (1×–9×, max. 3 Darts) möglich; Miss halbiert den Punktestand (aufgerundet).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Killer</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Jeder Spieler erhält eine Zahl (1–20, manuell oder zugelost) und 3 Leben. Zuerst muss das eigene Double aktiviert werden; danach sind Selbst- und Gegner-Treffer möglich. Ausgeschiedene Spieler werden übersprungen, der letzte Verbleibende gewinnt.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Hasenjagd (Catch 40)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Die Ziele steigen von 61 bis 100. Je weniger Darts für das aktuelle Ziel benötigt werden, desto mehr Punkte gibt es (2 Darts: 3 Pkt, 3 Darts: 2 Pkt, 4–6 Darts: 1 Pkt).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIGA-ANSICHT -->
+        <section id="view-league" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Liga-Tabelle (1v1 · 1 Pkt/Sieg)</h2>
+                    <p id="league-format-subtitle" class="text-xs text-slate-400">Hin- und Rückspiele · erst alle Hinspiele, dann alle Rückspiele</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="league-format-select" class="rounded-2xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+                        <option value="double">Hin- und Rückspiele</option>
+                        <option value="single">Nur Hinspiele</option>
+                    </select>
+                    <button id="regenerate-league-btn" type="button" class="rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-4 py-2 text-xs font-extrabold text-sky-200 transition">
+                        Spielplan neu erstellen
+                    </button>
+                    <button id="reset-league-btn" type="button" class="rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 px-4 py-2 text-xs font-extrabold text-rose-200 transition">
+                        Liga zurücksetzen
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                            <th class="py-2.5 pr-3">#</th>
+                            <th class="py-2.5 px-3">Spieler</th>
+                            <th class="py-2.5 px-3">Spiele</th>
+                            <th class="py-2.5 px-3">Siege</th>
+                            <th class="py-2.5 px-3">Legs +/−</th>
+                            <th class="py-2.5 pl-3 text-right">Punkte</th>
+                        </tr>
+                    </thead>
+                    <tbody id="league-table-body" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base font-extrabold text-white">1v1-Spielplan</h3>
+                    <span id="league-progress-label" class="text-xs font-bold text-slate-400"></span>
+                </div>
+                <div id="league-fixtures-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal: Match verlassen -->
+    <div id="leave-match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4">
+            <h3 class="text-lg font-black text-white">Spiel verlassen?</h3>
+            <p class="text-sm text-slate-300">Das laufende Match wird beendet, wenn du zum Setup wechselst.</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="cancel-leave-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-bold text-slate-200">
+                    Abbrechen
+                </button>
+                <button id="confirm-leave-btn" type="button" class="rounded-2xl bg-rose-500 hover:bg-rose-400 px-4 py-2.5 text-sm font-extrabold text-white">
+                    Verlassen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 26 U-Boot -->
+    <div id="sub26-modal" class="hidden fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-4">
+        <div class="sub-dive-anim relative w-[50vw] max-w-[360px] min-w-[200px] flex items-center justify-center select-none">
+            <!-- Blubberblasen -->
+            <span class="bubble-anim absolute -top-4 left-[22%] h-3.5 w-3.5 rounded-full bg-sky-300/80" style="animation-delay: 0.05s;"></span>
+            <span class="bubble-anim absolute top-1 left-[14%] h-2.5 w-2.5 rounded-full bg-cyan-200/75" style="animation-delay: 0.35s;"></span>
+            <span class="bubble-anim absolute -top-6 left-[48%] h-4 w-4 rounded-full bg-sky-200/70" style="animation-delay: 0.2s;"></span>
+            <span class="bubble-anim absolute top-2 right-[20%] h-3 w-3 rounded-full bg-cyan-300/80" style="animation-delay: 0.5s;"></span>
+            <span class="bubble-anim absolute -top-3 right-[32%] h-2.5 w-2.5 rounded-full bg-white/75" style="animation-delay: 0.7s;"></span>
+
+            <!-- U-Boot ohne Rahmen/Box -->
+            <svg viewBox="0 0 240 110" class="w-full h-auto drop-shadow-[0_12px_24px_rgba(14,165,233,0.45)]" aria-label="U-Boot">
+                <!-- Sehrohr -->
+                <path d="M116 32 V14 H134 V20" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Turm -->
+                <rect x="92" y="28" width="54" height="22" rx="9" fill="#38bdf8" />
+                <rect x="98" y="33" width="42" height="6" rx="3" fill="#bae6fd" opacity="0.7" />
+                <!-- Rumpf -->
+                <rect x="28" y="46" width="184" height="44" rx="22" fill="#0284c7" />
+                <rect x="42" y="54" width="156" height="9" rx="4.5" fill="#7dd3fc" opacity="0.45" />
+                <!-- Bullaugen -->
+                <circle cx="76" cy="70" r="8" fill="#0f172a" stroke="#e0f2fe" stroke-width="3" />
+                <circle cx="114" cy="70" r="8" fill="#0f172a" stroke="#e0f2fe" stroke-width="3" />
+                <circle cx="152" cy="70" r="8" fill="#0f172a" stroke="#e0f2fe" stroke-width="3" />
+                <!-- Heck / Schraube -->
+                <path d="M28 60 L14 52 V84 L28 76 Z" fill="#0369a1" />
+                <ellipse cx="10" cy="68" rx="4" ry="12" fill="#cbd5e1" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Modal: Match-Sieger -->
+    <div id="winner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="winner-anim glass-card rounded-3xl max-w-md w-full p-7 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20">
+            <div class="trophy-anim text-6xl select-none">🏆</div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-black uppercase tracking-widest text-emerald-300">Match gewonnen</div>
+                <h3 id="winner-name" class="text-3xl sm:text-4xl font-black text-white tracking-tight"></h3>
+                <p id="winner-subtitle" class="text-sm font-semibold text-slate-300"></p>
+            </div>
+            <button id="winner-ok-btn" type="button" class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/25 transition">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        const STORAGE_KEY = 'darts_by_nico_v1';
+        const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
+        const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
+
+        // Offizielle Checkout-Tabelle (Double-Out)
+        const OFFICIAL_CHECKOUTS = {
+            170: 'T20 · T20 · Bull', 167: 'T20 · T19 · Bull', 164: 'T20 · T18 · Bull',
+            161: 'T20 · T17 · Bull', 160: 'T20 · T20 · D20', 158: 'T20 · T20 · D19',
+            157: 'T20 · T19 · D20', 156: 'T20 · T20 · D18', 155: 'T20 · T19 · D19',
+            154: 'T20 · T18 · D20', 153: 'T20 · T19 · D18', 152: 'T20 · T20 · D16',
+            151: 'T20 · T17 · D20', 150: 'T20 · T18 · D18', 149: 'T20 · T19 · D16',
+            148: 'T20 · T16 · D20', 147: 'T20 · T17 · D18', 146: 'T20 · T18 · D16',
+            145: 'T20 · T15 · D20', 144: 'T20 · T20 · D12', 143: 'T20 · T17 · D16',
+            142: 'T20 · T14 · D20', 141: 'T20 · T19 · D12', 140: 'T20 · T20 · D10',
+            139: 'T19 · T14 · D20', 138: 'T20 · T18 · D12', 137: 'T20 · T19 · D10',
+            136: 'T20 · T20 · D8', 135: 'T20 · T17 · D12', 134: 'T20 · T14 · D16',
+            133: 'T20 · T19 · D8', 132: 'T20 · T16 · D12', 131: 'T20 · T13 · D16',
+            130: 'T20 · T18 · D8', 129: 'T19 · T16 · D12', 128: 'T18 · T14 · D16',
+            127: 'T20 · T17 · D8', 126: 'T19 · T19 · D6', 125: 'Bull · T20 · D20',
+            124: 'T20 · T16 · D8', 123: 'T19 · T16 · D9', 122: 'T18 · T20 · D4',
+            121: 'T20 · T11 · D14', 120: 'T20 · 20 · D20', 119: 'T19 · T12 · D13',
+            118: 'T20 · 18 · D20', 117: 'T20 · 17 · D20', 116: 'T20 · 16 · D20',
+            115: 'T20 · 15 · D20', 114: 'T20 · 14 · D20', 113: 'T20 · 13 · D20',
+            112: 'T20 · 12 · D20', 111: 'T20 · 19 · D16', 110: 'T20 · 18 · D16',
+            109: 'T20 · 17 · D16', 108: 'T20 · 16 · D16', 107: 'T19 · 18 · D16',
+            106: 'T20 · 14 · D16', 105: 'T20 · 13 · D16', 104: 'T18 · 18 · D16',
+            103: 'T20 · 11 · D16', 102: 'T20 · 10 · D16', 101: 'T20 · 9 · D16',
+            100: 'T20 · D20', 99: 'T19 · 10 · D16', 98: 'T20 · D19', 97: 'T19 · D20',
+            96: 'T20 · D18', 95: 'T19 · D19', 94: 'T18 · D20', 93: 'T19 · D18',
+            92: 'T20 · D16', 91: 'T17 · D20', 90: 'T18 · D18', 89: 'T19 · D16',
+            88: 'T16 · D20', 87: 'T17 · D18', 86: 'T18 · D16', 85: 'T15 · D20',
+            84: 'T20 · D12', 83: 'T17 · D16', 82: 'Bull · D16', 81: 'T19 · D12',
+            80: 'T20 · D10', 79: 'T19 · D11', 78: 'T18 · D12', 77: 'T19 · D10',
+            76: 'T20 · D8', 75: 'T17 · D12', 74: 'T14 · D16', 73: 'T19 · D8',
+            72: 'T16 · D12', 71: 'T13 · D16', 70: 'T18 · D8', 69: 'T19 · D6',
+            68: 'T20 · D4', 67: 'T17 · D8', 66: 'T10 · D18', 65: 'T19 · D4',
+            64: 'T16 · D8', 63: 'T13 · D12', 62: 'T10 · D16', 61: 'T15 · D8',
+            60: '20 · D20', 59: '19 · D20', 58: '18 · D20', 57: '17 · D20',
+            56: '16 · D20', 55: '15 · D20', 54: '14 · D20', 53: '13 · D20',
+            52: '12 · D20', 51: '11 · D20', 50: 'Bull', 40: 'D20', 38: 'D19',
+            36: 'D18', 34: 'D17', 32: 'D16', 30: 'D15', 28: 'D14', 26: 'D13',
+            24: 'D12', 22: 'D11', 20: 'D10', 18: 'D9', 16: 'D8', 14: 'D7',
+            12: 'D6', 10: 'D5', 8: 'D4', 6: 'D3', 4: 'D2', 2: 'D1'
+        };
+
+        let state = loadState();
+        let game = null;
+        let undoStack = [];
+        let numpadBuffer = '';
+        let currentView = 'setup';
+        let draggedPlayerIdx = null;
+        let dragSnapshotPlayers = null;
+        let activeLeagueFixtureId = null;
+
+        function clampKillerNumber(val, fallback = 1) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return fallback;
+            return Math.min(20, Math.max(1, Math.round(n)));
+        }
+
+        function randomizeKillerNumbers(players = state.players) {
+            const pool = Array.from({ length: 20 }, (_, i) => i + 1);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            const next = {};
+            players.forEach((name, idx) => {
+                next[name] = idx < pool.length ? pool[idx] : ((idx % 20) + 1);
+            });
+            state.cfg.killerNumbers = next;
+        }
+
+        function defaultState() {
+            return {
+                cfg: {
+                    mode: '501',
+                    x01Out: 'double',
+                    cricketMarks: 3,
+                    killerNumbers: {},
+                    inputStyle: 'numpad',
+                    setsToWin: 1,
+                    legsPerSet: 1,
+                    leagueEnabled: false,
+                    leagueFormat: 'double'
+                },
+                players: ['Nico', 'Alex'],
+                roster: ['Nico', 'Alex', 'Max', 'Lisa'],
+                league: {},
+                leagueSchedule: {
+                    format: 'double',
+                    players: [],
+                    fixtures: []
+                }
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultState();
+                const parsed = JSON.parse(raw);
+                const def = defaultState();
+                return {
+                    ...def,
+                    ...parsed,
+                    cfg: { ...def.cfg, ...(parsed.cfg || {}) },
+                    league: parsed.league || {},
+                    leagueSchedule: { ...def.leagueSchedule, ...(parsed.leagueSchedule || {}) }
+                };
+            } catch {
+                return defaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function showToast(msg, isError = false) {
+            const el = document.getElementById('toast-banner');
+            el.textContent = msg;
+            el.className = `rounded-2xl border px-4 py-3 text-sm font-semibold transition ${
+                isError
+                    ? 'bg-rose-500/15 border-rose-400/40 text-rose-200'
+                    : 'bg-sky-500/15 border-sky-400/40 text-sky-200'
+            }`;
+            el.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function isX01Mode() {
+            return game && (game.cfg.mode === '501' || game.cfg.mode === '301');
+        }
+
+        function getOfficialCheckout(score, dartsLeft) {
+            if (score < 2 || score > 170 || dartsLeft < 1) return '';
+            const route = OFFICIAL_CHECKOUTS[score];
+            if (!route) return '';
+            const parts = route.split(' · ');
+            if (parts.length > dartsLeft) return '';
+            return route;
+        }
+
+        function showView(view) {
+            currentView = view;
+            document.getElementById('view-setup').classList.toggle('hidden', view !== 'setup');
+            document.getElementById('view-rules').classList.toggle('hidden', view !== 'rules');
+            document.getElementById('view-match').classList.toggle('hidden', view !== 'match');
+            document.getElementById('view-league').classList.toggle('hidden', view !== 'league');
+
+            const leagueActive = state.cfg.leagueEnabled || (game && game.cfg.leagueEnabled);
+            document.getElementById('nav-league-btn').classList.toggle('hidden', !leagueActive);
+            document.getElementById('setup-league-btn').classList.toggle('hidden', !leagueActive);
+            document.getElementById('nav-match-btn').classList.toggle('hidden', !game);
+
+            if (view === 'setup') renderSetup();
+            if (view === 'match') renderMatch();
+            if (view === 'league') renderLeague();
+        }
+
+        function requestNavigateToSetup() {
+            if (currentView === 'match' && game) {
+                document.getElementById('leave-match-modal').classList.remove('hidden');
+            } else {
+                showView('setup');
+            }
+        }
+
+        function syncRuleVisibility() {
+            const mode = state.cfg.mode;
+            const isX01 = mode === '501' || mode === '301';
+            document.getElementById('cfg-x01-out-wrap').classList.toggle('hidden', !isX01);
+            document.getElementById('cfg-cricket-wrap').classList.toggle('hidden', mode !== 'cricket');
+            document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
+            document.getElementById('cfg-league-format-wrap').classList.toggle('hidden', !state.cfg.leagueEnabled);
+
+            document.querySelectorAll('#mode-tiles [data-mode]').forEach(tile => {
+                tile.classList.toggle('active', tile.dataset.mode === mode);
+            });
+        }
+
+        function renderKillerSetup() {
+            const grid = document.getElementById('killer-numbers-grid');
+            if (!grid) return;
+            state.cfg.killerNumbers = state.cfg.killerNumbers || {};
+            grid.innerHTML = state.players.map((name, idx) => {
+                const num = clampKillerNumber(state.cfg.killerNumbers[name], (idx % 20) + 1);
+                state.cfg.killerNumbers[name] = num;
+                return `
+                    <label class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2">
+                        <span class="text-xs font-bold text-slate-200 truncate">${escapeHtml(name)}</span>
+                        <input type="number" min="1" max="20" data-killer-player="${escapeHtml(name)}" value="${num}" class="w-16 rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-center text-xs font-black text-amber-300">
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function renderSetup() {
+            const { cfg, players, roster } = state;
+            document.getElementById('cfg-mode').value = cfg.mode;
+            document.getElementById('cfg-x01-out').value = cfg.x01Out;
+            document.getElementById('cfg-cricket-marks').value = String(cfg.cricketMarks);
+            document.getElementById('cfg-input-style').value = cfg.inputStyle;
+            document.getElementById('cfg-sets').value = String(cfg.setsToWin);
+            document.getElementById('cfg-legs').value = String(cfg.legsPerSet);
+            document.getElementById('cfg-league').checked = Boolean(cfg.leagueEnabled);
+            document.getElementById('cfg-league-format').value = cfg.leagueFormat || 'double';
+            syncRuleVisibility();
+            renderKillerSetup();
+
+            const listEl = document.getElementById('player-list');
+            listEl.innerHTML = players.map((name, idx) => `
+                <li data-idx="${idx}" draggable="true" class="flex items-center justify-between gap-2 rounded-2xl bg-slate-900/90 border border-slate-700/80 px-3.5 py-2.5">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="cursor-grab text-slate-500 select-none">⋮⋮</span>
+                        <span class="text-xs font-black text-sky-400 w-5">${idx + 1}.</span>
+                        <span class="font-bold text-white truncate">${escapeHtml(name)}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button type="button" data-move-up="${idx}" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                        <button type="button" data-move-down="${idx}" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200" ${idx === players.length - 1 ? 'disabled' : ''}>↓</button>
+                        <button type="button" data-remove-player="${idx}" class="rounded-xl bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-200">✕</button>
+                    </div>
+                </li>
+            `).join('');
+
+            const rosterEl = document.getElementById('saved-roster');
+            rosterEl.innerHTML = roster.map(name => {
+                const active = players.includes(name);
+                return `
+                    <div class="inline-flex items-center rounded-xl border overflow-hidden transition ${
+                        active
+                            ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
+                            : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                    }">
+                        <button type="button" data-roster-toggle="${escapeHtml(name)}" class="px-3 py-1.5 text-xs font-bold">
+                            ${escapeHtml(name)}
+                        </button>
+                        <button type="button" data-roster-delete="${escapeHtml(name)}" title="Spieler dauerhaft löschen" class="px-2 py-1.5 text-xs font-black text-rose-300 hover:bg-rose-500/25 border-l border-current/20">
+                            ✕
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function ensureLeague(name) {
+            if (!state.league[name]) {
+                state.league[name] = { played: 0, wins: 0, legsFor: 0, legsAgainst: 0, points: 0 };
+            }
+        }
+
+        function buildRoundRobinRounds(players) {
+            const list = [...players];
+            if (list.length < 2) return [];
+            const hasBye = list.length % 2 === 1;
+            if (hasBye) list.push('__BYE__');
+
+            const n = list.length;
+            const rounds = [];
+            const fixed = list[0];
+            let rotating = list.slice(1);
+
+            for (let r = 0; r < n - 1; r++) {
+                const current = [fixed, ...rotating];
+                const matches = [];
+                for (let i = 0; i < n / 2; i++) {
+                    const a = current[i];
+                    const b = current[n - 1 - i];
+                    if (a === '__BYE__' || b === '__BYE__') continue;
+                    const home = (r + i) % 2 === 0 ? a : b;
+                    const away = (r + i) % 2 === 0 ? b : a;
+                    matches.push({ home, away, leg: 1 });
+                }
+                rounds.push(matches);
+                rotating = [rotating[rotating.length - 1], ...rotating.slice(0, -1)];
+            }
+            return rounds;
+        }
+
+        function scheduleBlock(blockFixtures, format, startOffset = 0, seedLastPlayedAt = null) {
+            const remaining = blockFixtures.map((f, idx) => ({
+                id: `fix_${format}_${f.leg}_${startOffset + idx}_${f.home}_${f.away}`,
+                round: f.round,
+                leg: f.leg,
+                home: f.home,
+                away: f.away,
+                completed: false,
+                winner: null,
+                legsScore: null
+            }));
+
+            const scheduled = [];
+            const lastPlayedAt = { ...(seedLastPlayedAt || {}) };
+            const playCount = {};
+
+            while (remaining.length) {
+                let bestIdx = 0;
+                let bestCost = Infinity;
+
+                for (let i = 0; i < remaining.length; i++) {
+                    const f = remaining[i];
+                    const pos = startOffset + scheduled.length;
+                    const gapA = lastPlayedAt[f.home] === undefined ? 999 : (pos - lastPlayedAt[f.home]);
+                    const gapB = lastPlayedAt[f.away] === undefined ? 999 : (pos - lastPlayedAt[f.away]);
+
+                    // Starke Strafe für Back-to-Back-Spiele (gap === 1) und Ausgleich langer Wartezeiten
+                    const backToBackPenalty = (gapA === 1 ? 1000 : 0) + (gapB === 1 ? 1000 : 0);
+                    const waitPenalty = (gapA > 2 ? (gapA - 2) * 18 : 0) + (gapB > 2 ? (gapB - 2) * 18 : 0);
+                    const balancePenalty = ((playCount[f.home] || 0) + (playCount[f.away] || 0)) * 6;
+                    const cost = backToBackPenalty + waitPenalty + balancePenalty;
+
+                    if (cost < bestCost) {
+                        bestCost = cost;
+                        bestIdx = i;
+                    }
+                }
+
+                const [picked] = remaining.splice(bestIdx, 1);
+                scheduled.push(picked);
+                const actualPos = startOffset + scheduled.length - 1;
+                lastPlayedAt[picked.home] = actualPos;
+                lastPlayedAt[picked.away] = actualPos;
+                playCount[picked.home] = (playCount[picked.home] || 0) + 1;
+                playCount[picked.away] = (playCount[picked.away] || 0) + 1;
+            }
+
+            const finalLastPlayedAt = {};
+            scheduled.forEach((f, idx) => {
+                const actualPos = startOffset + idx;
+                finalLastPlayedAt[f.home] = actualPos;
+                finalLastPlayedAt[f.away] = actualPos;
+            });
+
+            return { scheduled, lastPlayedAt: finalLastPlayedAt };
+        }
+
+        function generateLeagueSchedule(players = state.players, format = state.cfg.leagueFormat || 'double') {
+            const uniquePlayers = Array.from(new Set((players || []).map(p => String(p).trim()).filter(Boolean)));
+            if (uniquePlayers.length < 2) {
+                state.leagueSchedule = { format, players: uniquePlayers, fixtures: [] };
+                return;
+            }
+
+            const firstLegRounds = buildRoundRobinRounds(uniquePlayers);
+            const firstLegRaw = [];
+            firstLegRounds.forEach((matches, rIdx) => {
+                matches.forEach(m => firstLegRaw.push({ ...m, round: rIdx + 1 }));
+            });
+
+            const secondLegRaw = [];
+            if (format !== 'single') {
+                firstLegRounds.forEach((matches, rIdx) => {
+                    matches.forEach(m => {
+                        secondLegRaw.push({
+                            home: m.away,
+                            away: m.home,
+                            leg: 2,
+                            round: firstLegRounds.length + rIdx + 1
+                        });
+                    });
+                });
+            }
+
+            // Erst alle Hinspiele, danach alle Rückspiele – jeweils mit minimaler Wartezeit
+            const firstLegBlock = scheduleBlock(firstLegRaw, format, 0, null);
+            const secondLegBlock = format !== 'single'
+                ? scheduleBlock(secondLegRaw, format, firstLegBlock.scheduled.length, firstLegBlock.lastPlayedAt)
+                : { scheduled: [] };
+
+            const fixtures = [...firstLegBlock.scheduled, ...secondLegBlock.scheduled].map((f, idx) => ({
+                ...f,
+                matchNumber: idx + 1
+            }));
+
+            uniquePlayers.forEach(ensureLeague);
+            state.leagueSchedule = { format, players: uniquePlayers, fixtures };
+        }
+
+        function ensureLeagueSchedule(force = false) {
+            const format = state.cfg.leagueFormat || 'double';
+            const players = state.players.length >= 2 ? [...state.players] : (state.leagueSchedule.players || []);
+            const samePlayers =
+                Array.isArray(state.leagueSchedule.players) &&
+                state.leagueSchedule.players.length === players.length &&
+                state.leagueSchedule.players.every((p, i) => p === players[i]);
+
+            if (force || !state.leagueSchedule.fixtures?.length || state.leagueSchedule.format !== format || !samePlayers) {
+                generateLeagueSchedule(players, format);
+                saveState();
+            }
+        }
+
+        function startLeagueFixture(fixtureId) {
+            const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === fixtureId);
+            if (!fix) return;
+
+            activeLeagueFixtureId = fixtureId;
+            const cfg = { ...state.cfg, leagueEnabled: true };
+            undoStack = [];
+            numpadBuffer = '';
+
+            game = {
+                cfg,
+                fixtureId,
+                round: 1,
+                activeIdx: 0,
+                turnDarts: [],
+                halfitUsedTarget: false,
+                finished: false,
+                winner: null,
+                players: [fix.home, fix.away].map((p, i) => createPlayerState(p, i, cfg))
+            };
+
+            showView('match');
+        }
+
+        function createPlayerState(name, idx, cfg) {
+            const startScore = (cfg.mode === '501' || cfg.mode === '301')
+                ? Number(cfg.mode)
+                : (cfg.mode === 'halfit' ? 40 : 0);
+
+            const marks = {};
+            CRICKET_FIELDS.forEach(f => { marks[f] = 0; });
+
+            const configuredKiller = cfg.killerNumbers && cfg.killerNumbers[name];
+            const killerNum = clampKillerNumber(configuredKiller, (idx % 20) + 1);
+
+            return {
+                name,
+                score: startScore,
+                sets: 0,
+                legs: 0,
+                legPoints: 0,
+                legDarts: 0,
+                setPoints: 0,
+                setDarts: 0,
+                atcTarget: 1,
+                marks,
+                killerNum,
+                killerActive: false,
+                lives: 3,
+                eliminated: false,
+                catchStage: 0,
+                catchStageDarts: 0
+            };
+        }
+
+        function startMatch() {
+            const players = state.players.length ? [...state.players] : ['Spieler 1'];
+            if (state.cfg.leagueEnabled) {
+                if (players.length < 2) {
+                    showToast('Für den 1v1-Ligamodus werden mindestens 2 Spieler benötigt.', true);
+                    return;
+                }
+                ensureLeagueSchedule(false);
+                const nextFix = (state.leagueSchedule.fixtures || []).find(f => !f.completed);
+                if (!nextFix) {
+                    showView('league');
+                    showToast('Alle Liga-Spiele sind bereits abgeschlossen.');
+                    return;
+                }
+                startLeagueFixture(nextFix.id);
+                return;
+            }
+
+            const cfg = { ...state.cfg };
+            activeLeagueFixtureId = null;
+            undoStack = [];
+            numpadBuffer = '';
+
+            game = {
+                cfg,
+                fixtureId: null,
+                round: 1,
+                activeIdx: 0,
+                turnDarts: [],
+                halfitUsedTarget: false,
+                finished: false,
+                winner: null,
+                players: players.map((p, i) => createPlayerState(p, i, cfg))
+            };
+
+            showView('match');
+        }
+
+        function pushUndo() {
+            if (!game) return;
+            undoStack.push(JSON.stringify({ game, numpadBuffer }));
+            if (undoStack.length > 60) undoStack.shift();
+        }
+
+        function doUndo() {
+            if (!undoStack.length) return;
+            const snap = JSON.parse(undoStack.pop());
+            game = snap.game;
+            numpadBuffer = snap.numpadBuffer || '';
+            renderMatch();
+        }
+
+        function calcAvg(pts, darts) {
+            if (!darts) return '0.0';
+            return ((pts / darts) * 3).toFixed(1);
+        }
+
+        function awardLegWin(winnerIdx) {
+            const winner = game.players[winnerIdx];
+            winner.legs += 1;
+
+            if (winner.legs >= game.cfg.legsPerSet) {
+                winner.sets += 1;
+                game.players.forEach(p => {
+                    p.legs = 0;
+                    p.setPoints = 0;
+                    p.setDarts = 0;
+                });
+            }
+
+            if (winner.sets >= game.cfg.setsToWin) {
+                game.finished = true;
+                game.winner = winner.name;
+                if (game.cfg.leagueEnabled) {
+                    const loser = game.players.find((_, idx) => idx !== winnerIdx);
+                    ensureLeague(winner.name);
+                    const winRow = state.league[winner.name];
+                    winRow.played += 1;
+                    winRow.wins += 1;
+                    winRow.points += 1;
+                    winRow.legsFor += winner.legs;
+                    winRow.legsAgainst += loser ? loser.legs : 0;
+
+                    if (loser) {
+                        ensureLeague(loser.name);
+                        const loseRow = state.league[loser.name];
+                        loseRow.played += 1;
+                        loseRow.legsFor += loser.legs;
+                        loseRow.legsAgainst += winner.legs;
+                    }
+
+                    if (game.fixtureId) {
+                        const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === game.fixtureId);
+                        if (fix) {
+                            fix.completed = true;
+                            fix.winner = winner.name;
+                            fix.legsScore = `${winner.legs}:${loser ? loser.legs : 0}`;
+                        }
+                    }
+                    saveState();
+                }
+                showWinnerModal(winner);
+                return;
+            }
+
+            resetLegScores();
+            showToast(`Leg geht an ${winner.name}.`);
+        }
+
+        function resetLegScores() {
+            const isX01 = isX01Mode();
+            game.players.forEach(p => {
+                p.score = isX01 ? Number(game.cfg.mode) : (game.cfg.mode === 'halfit' ? 40 : 0);
+                p.legPoints = 0;
+                p.legDarts = 0;
+                p.atcTarget = 1;
+                CRICKET_FIELDS.forEach(f => { p.marks[f] = 0; });
+                p.killerActive = false;
+                p.lives = 3;
+                p.eliminated = false;
+                p.catchStage = 0;
+                p.catchStageDarts = 0;
+            });
+            game.turnDarts = [];
+            game.halfitUsedTarget = false;
+            game.finished = false;
+            game.winner = null;
+        }
+
+        function advanceTurn() {
+            game.turnDarts = [];
+            game.halfitUsedTarget = false;
+            numpadBuffer = '';
+
+            if (game.cfg.mode === 'killer') {
+                const aliveIndices = game.players
+                    .map((p, idx) => (!p.eliminated ? idx : -1))
+                    .filter(idx => idx >= 0);
+
+                if (aliveIndices.length === 1) {
+                    const winnerIdx = aliveIndices[0];
+                    game.activeIdx = winnerIdx;
+                    awardLegWin(winnerIdx);
+                    return;
+                }
+                if (aliveIndices.length === 0) {
+                    game.finished = true;
+                    showToast('Alle Spieler sind ausgeschieden.', true);
+                    return;
+                }
+
+                let nextIdx = game.activeIdx;
+                for (let i = 0; i < game.players.length; i++) {
+                    nextIdx = (nextIdx + 1) % game.players.length;
+                    if (!game.players[nextIdx].eliminated) break;
+                }
+                if (nextIdx <= game.activeIdx) {
+                    game.round += 1;
+                }
+                game.activeIdx = nextIdx;
+                return;
+            }
+
+            let nextIdx = (game.activeIdx + 1) % game.players.length;
+            if (nextIdx <= game.activeIdx) {
+                game.round += 1;
+            }
+            game.activeIdx = nextIdx;
+        }
+
+        function checkKillerWinner() {
+            if (!game || game.cfg.mode !== 'killer' || game.finished) return false;
+            const alive = game.players
+                .map((p, idx) => (!p.eliminated ? { p, idx } : null))
+                .filter(Boolean);
+            if (alive.length === 1) {
+                game.activeIdx = alive[0].idx;
+                awardLegWin(alive[0].idx);
+                return true;
+            }
+            return false;
+        }
+
+        function triggerSub26IfNeeded(points) {
+            if (points === 26 && game && game.cfg && game.cfg.mode === '501') {
+                const modal = document.getElementById('sub26-modal');
+                const diver = modal ? modal.querySelector('.sub-dive-anim') : null;
+                if (!modal) return;
+                modal.classList.remove('hidden');
+                if (diver) {
+                    diver.classList.remove('sub-dive-anim');
+                    void diver.offsetWidth;
+                    diver.classList.add('sub-dive-anim');
+                }
+                clearTimeout(triggerSub26IfNeeded._t);
+                triggerSub26IfNeeded._t = setTimeout(() => modal.classList.add('hidden'), 1900);
+            }
+        }
+
+        function showWinnerModal(winner) {
+            const modal = document.getElementById('winner-modal');
+            const nameEl = document.getElementById('winner-name');
+            const subEl = document.getElementById('winner-subtitle');
+            if (!modal || !nameEl || !subEl) return;
+            nameEl.textContent = winner.name;
+            subEl.textContent = `${winner.sets} von ${game.cfg.setsToWin} Sets gewonnen`;
+            modal.classList.remove('hidden');
+        }
+
+        function updateNumpadLivePreview() {
+            const previewEl = document.getElementById('numpad-live-preview');
+            const displayEl = document.getElementById('numpad-display');
+            if (!game || !previewEl || !displayEl) return;
+
+            const active = game.players[game.activeIdx];
+            const typed = numpadBuffer === '' ? 0 : Number(numpadBuffer);
+            displayEl.textContent = numpadBuffer === '' ? '0' : numpadBuffer;
+
+            if (!active) {
+                previewEl.textContent = '';
+                return;
+            }
+
+            if (isX01Mode()) {
+                const nextScore = active.score - typed;
+                if (nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1)) {
+                    previewEl.textContent = `Rest: ${nextScore} (Bust)`;
+                } else {
+                    const co = getOfficialCheckout(nextScore, 3);
+                    previewEl.textContent = `Rest: ${nextScore}${co ? ` · CO: ${co}` : ''}`;
+                }
+            } else {
+                previewEl.textContent = `Neu: ${active.score + typed}`;
+            }
+        }
+
+        function submitNumpadTurn() {
+            if (!game || game.finished || !isX01Mode()) return;
+            const val = Number(numpadBuffer || '0');
+            if (val > 180) {
+                showToast('Maximal 180 Punkte.', true);
+                return;
+            }
+
+            pushUndo();
+            const p = game.players[game.activeIdx];
+            const nextScore = p.score - val;
+            const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
+
+            if (!isBust) {
+                p.score = nextScore;
+                p.legPoints += val;
+                p.legDarts += 3;
+                p.setPoints += val;
+                p.setDarts += 3;
+                triggerSub26IfNeeded(val);
+
+                if (nextScore === 0) {
+                    awardLegWin(game.activeIdx);
+                    renderMatch();
+                    return;
+                }
+            } else {
+                p.legDarts += 3;
+                p.setDarts += 3;
+                showToast(`Bust bei ${p.name}!`, true);
+            }
+
+            advanceTurn();
+            renderMatch();
+        }
+
+        function addSingleDart(mult, val) {
+            if (!game || game.finished || !isX01Mode()) return;
+            if (game.turnDarts.length >= 3) {
+                showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
+                return;
+            }
+
+            pushUndo();
+            const p = game.players[game.activeIdx];
+            const pts = mult * val;
+            const label = val === 25 ? (mult === 2 ? 'Bull' : '25') : `${mult === 3 ? 'T' : mult === 2 ? 'D' : 'S'}${val}`;
+            const nextScore = p.score - pts;
+            const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
+
+            if (isBust) {
+                p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                p.legPoints -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                p.setPoints -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                game.turnDarts = [];
+                showToast(`Bust bei ${p.name}!`, true);
+                advanceTurn();
+                renderMatch();
+                return;
+            }
+
+            p.score = nextScore;
+            p.legPoints += pts;
+            p.legDarts += 1;
+            p.setPoints += pts;
+            p.setDarts += 1;
+            game.turnDarts.push({ label, pts });
+
+            if (nextScore === 0) {
+                const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                triggerSub26IfNeeded(sum);
+                awardLegWin(game.activeIdx);
+            }
+
+            renderMatch();
+        }
+
+        function confirmDartsTurn() {
+            if (!game || game.finished || !isX01Mode()) return;
+            const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+            triggerSub26IfNeeded(sum);
+            pushUndo();
+            advanceTurn();
+            renderMatch();
+        }
+
+        function isCricketFieldDead(field) {
+            const req = Number(game.cfg.cricketMarks) || 3;
+            return game.players.every(p => (p.marks[field] || 0) >= req);
+        }
+
+        function renderSpecialPanel() {
+            const panel = document.getElementById('input-special-panel');
+            const mode = game.cfg.mode;
+            const p = game.players[game.activeIdx];
+
+            if (mode === 'atc') {
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">Around the Clock · ${escapeHtml(p.name)} (Ziel: ${p.atcTarget > 20 ? 'Bull' : p.atcTarget})</span>
+                        <span class="text-xs text-slate-400">Darts im Zug: ${game.turnDarts.length}</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" data-atc="hit" class="rounded-2xl bg-sky-500 hover:bg-sky-400 py-3.5 text-sm font-black text-slate-950">Ziel getroffen</button>
+                        <button type="button" data-atc="double" class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 py-3.5 text-sm font-black text-white">Double (+2)</button>
+                        <button type="button" data-atc="triple" class="rounded-2xl bg-violet-500 hover:bg-violet-400 py-3.5 text-sm font-black text-white">Triple (+3)</button>
+                        <button type="button" data-atc="miss" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3.5 text-sm font-bold text-slate-200">Miss</button>
+                    </div>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                `;
+                return;
+            }
+
+            if (mode === 'cricket') {
+                const req = Number(game.cfg.cricketMarks) || 3;
+                const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                const dartsLeft = Math.max(0, 3 - dartsUsed);
+                const locked = dartsLeft <= 0;
+                const turnChips = game.turnDarts.length
+                    ? game.turnDarts.map(d => `<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-black text-sky-200">${escapeHtml(d.label)}</span>`).join('')
+                    : '<span class="text-xs text-slate-400">Noch keine Eingabe</span>';
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">Cricket · ${escapeHtml(p.name)} (${req}× zum Schließen)</span>
+                        <span class="text-xs text-slate-400">Darts übrig: ${dartsLeft}/3</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 rounded-2xl bg-slate-900/70 border border-slate-800 px-3 py-2">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Aktuelle Aufnahme:</span>
+                        ${turnChips}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                        ${CRICKET_FIELDS.map(f => {
+                            const dead = isCricketFieldDead(f);
+                            const label = f === 25 ? 'Bull' : String(f);
+                            return `
+                                <div class="rounded-2xl bg-slate-900 border border-slate-700 p-2.5 space-y-1.5 ${dead ? 'cricket-dead' : ''}">
+                                    <div class="text-center text-sm font-black text-white">${label} ${dead ? '· ZU' : ''}</div>
+                                    <div class="grid grid-cols-3 gap-1">
+                                        <button type="button" data-cricket-field="${f}" data-cricket-marks="1" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">1×</button>
+                                        <button type="button" data-cricket-field="${f}" data-cricket-marks="2" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">2×</button>
+                                        <button type="button" data-cricket-field="${f}" data-cricket-marks="3" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">3×</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                `;
+                return;
+            }
+
+            if (mode === 'shanghai') {
+                const target = Math.min(7, game.round);
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">Shanghai · ${escapeHtml(p.name)} (Ziel: ${target})</span>
+                        <span class="text-xs text-slate-400">Darts: ${game.turnDarts.length}</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" data-shanghai="1" class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-3.5 text-sm font-black">Single (${target})</button>
+                        <button type="button" data-shanghai="2" class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-3.5 text-sm font-black">Double (${target * 2})</button>
+                        <button type="button" data-shanghai="3" class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-3.5 text-sm font-black">Triple (${target * 3})</button>
+                        <button type="button" data-shanghai="0" class="rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 py-3.5 text-sm font-bold">Miss</button>
+                    </div>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                `;
+                return;
+            }
+
+            if (mode === 'halfit') {
+                const target = HALFIT_TARGETS[(game.round - 1) % HALFIT_TARGETS.length];
+                const isSpecial = target === 'D' || target === 'T';
+                const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                const dartsLeft = Math.max(0, 3 - dartsUsed);
+
+                if (!isSpecial) {
+                    const locked = game.halfitUsedTarget || dartsLeft <= 0;
+                    panel.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-black text-white">Half-It · ${escapeHtml(p.name)} (Ziel: ${target})</span>
+                            <span class="text-xs text-slate-400">1×–9× Treffer</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2">
+                            ${[1,2,3,4,5,6,7,8,9].map(n => {
+                                const neededDarts = Math.ceil(n / 3);
+                                const tooManyDarts = neededDarts > dartsLeft;
+                                return `
+                                    <button type="button" data-halfit-hits="${n}" ${locked || tooManyDarts ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3 text-sm font-black text-slate-950">${n}×</button>
+                                `;
+                            }).join('')}
+                            <button type="button" data-halfit-hits="0" ${locked ? 'disabled' : ''} class="rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 disabled:opacity-40 py-3 text-sm font-black text-rose-200">Miss</button>
+                        </div>
+                        <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                    `;
+                } else {
+                    panel.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-black text-white">Half-It · ${escapeHtml(p.name)} (Ziel: ${target === 'D' ? 'Double' : 'Triple'})</span>
+                            <span id="numpad-live-preview" class="text-xs font-extrabold text-sky-300"></span>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950 border border-slate-800 px-4 py-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500">PUNKTE</span>
+                            <span id="numpad-display" class="text-2xl font-black text-white">${numpadBuffer || '0'}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            ${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-num="${n}" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 text-lg font-black">${n}</button>`).join('')}
+                            <button type="button" id="numpad-clear-btn" class="rounded-2xl bg-rose-500/20 py-3 text-sm font-black text-rose-200">C</button>
+                            <button type="button" data-num="0" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 text-lg font-black">0</button>
+                            <button type="button" data-halfit-numpad-ok class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 text-base font-black text-slate-950">OK</button>
+                        </div>
+                    `;
+                    bindNumpadButtons();
+                    updateNumpadLivePreview();
+                }
+                return;
+            }
+
+            if (mode === 'killer') {
+                const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                const dartsLeft = Math.max(0, 3 - dartsUsed);
+                const locked = dartsLeft <= 0;
+                const activateBtn = p.killerActive
+                    ? ''
+                    : `<button type="button" data-killer="activate" ${locked ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3.5 text-sm font-black text-slate-950">Eigenes Double (Aktivieren)</button>`;
+                const selfBtn = p.killerActive
+                    ? `<button type="button" data-killer="self" ${locked ? 'disabled' : ''} class="rounded-2xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/40 disabled:opacity-40 py-3.5 text-sm font-black text-rose-200">Selbsttreffer (-1 Leben)</button>`
+                    : '';
+                const actionColsClass = p.killerActive ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2';
+                const opponentsHtml = p.killerActive
+                    ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        ${game.players.map((op, i) => i === game.activeIdx || op.eliminated ? '' : `
+                            <button type="button" data-killer-hit="${i}" ${locked ? 'disabled' : ''} class="rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 disabled:opacity-40 py-2.5 text-xs font-black text-amber-200">
+                                Treffer ${escapeHtml(op.name)} (-1)
+                            </button>
+                        `).join('')}
+                    </div>`
+                    : '';
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">Killer · ${escapeHtml(p.name)} (Eigene Zahl: D${p.killerNum})</span>
+                        <span class="text-xs text-slate-400">Darts übrig: ${dartsLeft}/3 · ${p.killerActive ? 'KILLER AKTIV' : 'Noch nicht aktiviert'}</span>
+                    </div>
+                    <div class="grid ${actionColsClass} gap-2.5">
+                        ${activateBtn}
+                        ${selfBtn}
+                        <button type="button" data-killer="miss" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Miss</button>
+                    </div>
+                    ${opponentsHtml}
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                `;
+                return;
+            }
+
+            // Catch 40 (61-100)
+            const target = 61 + (p.catchStage % 40);
+            panel.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-black text-white">Hasenjagd (Catch 40) · ${escapeHtml(p.name)} (Ziel: ${target})</span>
+                    <span class="text-xs text-slate-400">Darts am Ziel: ${p.catchStageDarts}/6</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button type="button" data-catch-darts="2" class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-sm font-black text-slate-950">In 2 Darts (3 Pkt)</button>
+                    <button type="button" data-catch-darts="3" class="rounded-2xl bg-sky-500 hover:bg-sky-400 py-3.5 text-sm font-black text-slate-950">In 3 Darts (2 Pkt)</button>
+                    <button type="button" data-catch-darts="6" class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 py-3.5 text-sm font-black text-white">In 4–6 Darts (1 Pkt)</button>
+                    <button type="button" data-catch-darts="0" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3.5 text-sm font-bold text-slate-200">Nicht geschafft</button>
+                </div>
+                <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+            `;
+        }
+
+        function renderDartsBoard() {
+            const grid = document.getElementById('darts-board-grid');
+            const rows = [
+                { mult: 1, title: 'Single (S1–S20)', prefix: 'S', cls: 'bg-slate-800 hover:bg-sky-500 hover:text-slate-950' },
+                { mult: 2, title: 'Double (D1–D20)', prefix: 'D', cls: 'bg-indigo-950/90 hover:bg-indigo-500 border border-indigo-500/40' },
+                { mult: 3, title: 'Triple (T1–T20)', prefix: 'T', cls: 'bg-emerald-950/90 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-500/40' }
+            ];
+
+            grid.innerHTML = rows.map(r => `
+                <div class="space-y-1.5">
+                    <div class="text-xs font-bold text-slate-400">${r.title}</div>
+                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                        ${Array.from({ length: 20 }, (_, i) => i + 1).map(n => `
+                            <button type="button" data-dart-mult="${r.mult}" data-dart-val="${n}" class="rounded-xl ${r.cls} py-2 text-xs font-black text-white transition">
+                                ${r.prefix}${n}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <button type="button" data-dart-mult="1" data-dart-val="25" class="rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-2.5 text-xs font-black">25</button>
+                    <button type="button" data-dart-mult="2" data-dart-val="25" class="rounded-xl bg-amber-500/25 hover:bg-amber-400 hover:text-slate-950 border border-amber-400/40 py-2.5 text-xs font-black text-amber-200">Bull (50)</button>
+                    <button type="button" data-dart-mult="0" data-dart-val="0" class="rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 py-2.5 text-xs font-bold text-slate-300">Miss</button>
+                </div>
+            `;
+        }
+
+        function renderMatch() {
+            if (!game) return;
+            const isX01 = isX01Mode();
+            const active = game.players[game.activeIdx];
+            const dartsLeft = Math.max(1, 3 - game.turnDarts.length);
+
+            const modeBadge = document.getElementById('match-mode-badge');
+            if (modeBadge) {
+                if (active) {
+                    modeBadge.textContent = isX01
+                        ? `${active.name} · Rest ${active.score} · S:${active.sets} L:${active.legs}`
+                        : `${active.name} · ${active.score} Pkt · S:${active.sets} L:${active.legs}`;
+                } else {
+                    modeBadge.textContent = game.cfg.mode.toUpperCase();
+                }
+            }
+            document.getElementById('match-round-badge').textContent = `Runde ${game.round}`;
+            document.getElementById('match-format-badge').textContent = `Sets ${game.cfg.setsToWin} · Legs ${game.cfg.legsPerSet}`;
+            document.getElementById('undo-btn').disabled = undoStack.length === 0;
+
+            const hintEl = document.getElementById('checkout-hint');
+            if (isX01 && active) {
+                const useDarts = game.cfg.inputStyle === 'darts';
+                const typedVal = !useDarts ? Number(numpadBuffer || '0') : 0;
+                const effectiveScore = !useDarts && numpadBuffer !== '' ? active.score - typedVal : active.score;
+                const effectiveDartsLeft = useDarts ? dartsLeft : 3;
+
+                if (effectiveScore < 0 || (game.cfg.x01Out === 'double' && effectiveScore === 1)) {
+                    hintEl.textContent = 'Bust bei aktueller Eingabe';
+                } else {
+                    const out3 = getOfficialCheckout(effectiveScore, 3);
+                    const outNow = getOfficialCheckout(effectiveScore, effectiveDartsLeft);
+                    if (out3) {
+                        hintEl.textContent = `3-Dart-Checkout: ${out3}${outNow && outNow !== out3 ? ` · Aktuell (${effectiveDartsLeft} Dart${effectiveDartsLeft > 1 ? 's' : ''}): ${outNow}` : ''}`;
+                    } else {
+                        hintEl.textContent = '';
+                    }
+                }
+            } else {
+                hintEl.textContent = '';
+            }
+
+            const sb = document.getElementById('scoreboard-grid');
+            sb.innerHTML = game.players.map((p, idx) => {
+                const isActive = idx === game.activeIdx;
+                const req = Number(game.cfg.cricketMarks) || 3;
+                const cricketMini = game.cfg.mode === 'cricket' ? `
+                    <div class="mt-1.5 sm:mt-2.5 flex flex-wrap gap-1">
+                        ${CRICKET_FIELDS.map(f => {
+                            const m = p.marks[f] || 0;
+                            const closed = m >= req;
+                            return `<span class="rounded-md sm:rounded-lg px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold ${closed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-slate-800 text-slate-300'}">${f === 25 ? 'B' : f}:${closed ? 'ZU' : m}</span>`;
+                        }).join('')}
+                    </div>
+                ` : '';
+
+                const killerMini = game.cfg.mode === 'killer'
+                    ? `<div class="mt-1 text-[11px] sm:text-xs font-bold ${p.eliminated ? 'text-rose-400' : 'text-amber-300'}">${p.eliminated ? 'AUS' : `D${p.killerNum} · ${p.killerActive ? 'KILLER' : 'Aktiv'} · ♥${p.lives}`}</div>`
+                    : '';
+
+                return `
+                    <div class="glass-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 ${isActive ? 'player-active' : ''} ${p.eliminated ? 'opacity-50' : ''}">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-xs sm:text-base font-extrabold text-white truncate">${escapeHtml(p.name)}</span>
+                            <span class="text-[10px] sm:text-xs font-bold text-slate-400 shrink-0">S:${p.sets} L:${p.legs}</span>
+                        </div>
+                        <div class="mt-1 sm:mt-2 text-2xl sm:text-3xl font-black text-white tabular-nums leading-tight">${p.score}</div>
+                        <div class="mt-1 sm:mt-2 flex items-center justify-between text-[10px] sm:text-xs text-slate-400">
+                            <span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span>
+                            <span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>
+                        </div>
+                        ${cricketMini}
+                        ${killerMini}
+                    </div>
+                `;
+            }).join('');
+
+            const turnCard = document.getElementById('turn-summary-card');
+            const isCricket = game.cfg.mode === 'cricket';
+            turnCard.classList.toggle('hidden', !isX01 && !isCricket);
+            document.getElementById('turn-darts-pills').innerHTML = game.turnDarts.length
+                ? game.turnDarts.map(d => `<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-black text-sky-200">${escapeHtml(d.label)}</span>`).join('')
+                : '—';
+            document.getElementById('turn-sum').textContent = isCricket
+                ? `${game.turnDarts.reduce((s, d) => s + d.pts, 0)} Marks`
+                : String(game.turnDarts.reduce((s, d) => s + d.pts, 0));
+            const numpadPanel = document.getElementById('input-numpad-panel');
+            const dartsPanel = document.getElementById('input-darts-panel');
+            const specialPanel = document.getElementById('input-special-panel');
+
+            if (!isX01) {
+                numpadPanel.classList.add('hidden');
+                dartsPanel.classList.add('hidden');
+                specialPanel.classList.remove('hidden');
+                renderSpecialPanel();
+            } else if (game.cfg.inputStyle === 'darts') {
+                numpadPanel.classList.add('hidden');
+                dartsPanel.classList.remove('hidden');
+                specialPanel.classList.add('hidden');
+                renderDartsBoard();
+            } else {
+                numpadPanel.classList.remove('hidden');
+                dartsPanel.classList.add('hidden');
+                specialPanel.classList.add('hidden');
+                bindNumpadButtons();
+                updateNumpadLivePreview();
+            }
+        }
+
+        function renderLeague() {
+            ensureLeagueSchedule(false);
+            const format = state.cfg.leagueFormat || 'double';
+            const formatSelect = document.getElementById('league-format-select');
+            if (formatSelect) formatSelect.value = format;
+
+            const subtitle = document.getElementById('league-format-subtitle');
+            if (subtitle) {
+                subtitle.textContent = format === 'single'
+                    ? 'Nur Hinspiele · 1v1-Paarungen mit minimaler Wartezeit'
+                    : 'Hin- und Rückspiele · erst alle Hinspiele, dann alle Rückspiele';
+            }
+
+            const tbody = document.getElementById('league-table-body');
+            const rows = Object.entries(state.league)
+                .map(([name, r]) => ({ name, ...r }))
+                .sort((a, b) => b.points - a.points || b.wins - a.wins || (b.legsFor - b.legsAgainst) - (a.legsFor - a.legsAgainst));
+
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Noch keine Liga-Ergebnisse vorhanden.</td></tr>';
+            } else {
+                tbody.innerHTML = rows.map((r, i) => `
+                    <tr>
+                        <td class="py-3 pr-3 font-black text-sky-400">${i + 1}</td>
+                        <td class="py-3 px-3 font-bold text-white">${escapeHtml(r.name)}</td>
+                        <td class="py-3 px-3">${r.played}</td>
+                        <td class="py-3 px-3">${r.wins}</td>
+                        <td class="py-3 px-3">${r.legsFor}:${r.legsAgainst}</td>
+                        <td class="py-3 pl-3 text-right font-black text-emerald-300">${r.points}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const fixtures = state.leagueSchedule.fixtures || [];
+            const completedCount = fixtures.filter(f => f.completed).length;
+            const progressEl = document.getElementById('league-progress-label');
+            if (progressEl) {
+                progressEl.textContent = `${completedCount} / ${fixtures.length} Spiele erledigt`;
+            }
+
+            const listEl = document.getElementById('league-fixtures-list');
+            if (!listEl) return;
+
+            if (!fixtures.length) {
+                listEl.innerHTML = '<div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-4 text-xs text-slate-400">Mindestens 2 Spieler im Setup auswählen, um einen 1v1-Spielplan zu erstellen.</div>';
+                return;
+            }
+
+            listEl.innerHTML = fixtures.map(f => {
+                const legLabel = f.leg === 1 ? 'Hinspiel' : 'Rückspiel';
+                return `
+                    <div class="rounded-2xl bg-slate-900/85 border ${f.completed ? 'border-emerald-500/30' : 'border-slate-700/80'} p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-slate-400">
+                                <span>#${f.matchNumber}</span>
+                                <span class="rounded-md bg-slate-800 px-2 py-0.5 text-sky-300">${legLabel}</span>
+                                ${f.completed ? `<span class="text-emerald-300">Sieger: ${escapeHtml(f.winner || '')}</span>` : ''}
+                            </div>
+                            <div class="text-sm font-black text-white truncate">
+                                ${escapeHtml(f.home)} <span class="text-slate-500 font-semibold">vs</span> ${escapeHtml(f.away)}
+                            </div>
+                        </div>
+                        <button type="button" data-start-fixture="${escapeHtml(f.id)}" class="shrink-0 rounded-xl ${
+                            f.completed
+                                ? 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                                : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                        } px-3.5 py-2 text-xs font-black transition">
+                            ${f.completed ? 'Nochmal' : 'Starten'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function bindNumpadButtons() {
+            const clearBtn = document.getElementById('numpad-clear-btn');
+            if (clearBtn && !clearBtn.dataset.bound) {
+                clearBtn.dataset.bound = '1';
+                const applyClear = () => {
+                    numpadBuffer = '';
+                    updateNumpadLivePreview();
+                    renderMatch();
+                };
+                clearBtn.addEventListener('pointerdown', e => {
+                    e.preventDefault();
+                    applyClear();
+                });
+                clearBtn.addEventListener('click', e => {
+                    if (e.detail !== 0) return;
+                    applyClear();
+                });
+            }
+
+            document.querySelectorAll('[data-num]').forEach(btn => {
+                if (btn.dataset.bound) return;
+                btn.dataset.bound = '1';
+
+                const applyDigit = () => {
+                    if (numpadBuffer.length >= 3) return;
+                    const next = `${numpadBuffer}${btn.dataset.num}`;
+                    if (Number(next) > 180) {
+                        showToast('Maximal 180 Punkte pro Aufnahme.', true);
+                        return;
+                    }
+                    numpadBuffer = next;
+                    updateNumpadLivePreview();
+                    renderMatch();
+                };
+
+                btn.addEventListener('pointerdown', e => {
+                    e.preventDefault();
+                    applyDigit();
+                });
+                btn.addEventListener('click', e => {
+                    if (e.detail !== 0) return;
+                    applyDigit();
+                });
+            });
+        }
+
+        function bindEvents() {
+            document.getElementById('nav-setup-btn').addEventListener('click', requestNavigateToSetup);
+            document.getElementById('nav-rules-btn').addEventListener('click', () => showView('rules'));
+            document.getElementById('rules-back-btn').addEventListener('click', requestNavigateToSetup);
+            document.getElementById('nav-league-btn').addEventListener('click', () => showView('league'));
+            document.getElementById('setup-league-btn').addEventListener('click', () => showView('league'));
+            document.getElementById('nav-match-btn').addEventListener('click', () => showView('match'));
+
+            document.getElementById('mode-tiles').addEventListener('click', e => {
+                const tile = e.target.closest('[data-mode]');
+                if (!tile) return;
+                state.cfg.mode = tile.dataset.mode;
+                saveState();
+                renderSetup();
+            });
+
+            document.getElementById('cfg-mode').addEventListener('change', e => {
+                state.cfg.mode = e.target.value;
+                saveState();
+                renderSetup();
+            });
+
+            document.getElementById('cfg-x01-out').addEventListener('change', e => {
+                state.cfg.x01Out = e.target.value;
+                saveState();
+            });
+
+            document.getElementById('cfg-cricket-marks').addEventListener('change', e => {
+                state.cfg.cricketMarks = Number(e.target.value) || 3;
+                saveState();
+            });
+
+            document.getElementById('cfg-input-style').addEventListener('change', e => {
+                state.cfg.inputStyle = e.target.value;
+                saveState();
+            });
+
+            document.getElementById('cfg-sets').addEventListener('change', e => {
+                state.cfg.setsToWin = Math.max(1, Number(e.target.value) || 1);
+                saveState();
+            });
+
+            document.getElementById('cfg-legs').addEventListener('change', e => {
+                state.cfg.legsPerSet = Math.max(1, Number(e.target.value) || 1);
+                saveState();
+            });
+
+            document.getElementById('cfg-league').addEventListener('change', e => {
+                state.cfg.leagueEnabled = e.target.checked;
+                if (state.cfg.leagueEnabled) {
+                    ensureLeagueSchedule(false);
+                }
+                saveState();
+                showView('setup');
+            });
+
+            document.getElementById('cfg-league-format').addEventListener('change', e => {
+                state.cfg.leagueFormat = e.target.value === 'single' ? 'single' : 'double';
+                generateLeagueSchedule(state.players, state.cfg.leagueFormat);
+                saveState();
+                renderSetup();
+            });
+
+            document.getElementById('killer-randomize-btn').addEventListener('click', () => {
+                randomizeKillerNumbers(state.players);
+                saveState();
+                renderKillerSetup();
+            });
+
+            document.getElementById('killer-numbers-grid').addEventListener('change', e => {
+                const input = e.target.closest('[data-killer-player]');
+                if (!input) return;
+                const playerName = input.dataset.killerPlayer;
+                const val = clampKillerNumber(input.value, 1);
+                input.value = String(val);
+                state.cfg.killerNumbers = state.cfg.killerNumbers || {};
+                state.cfg.killerNumbers[playerName] = val;
+                saveState();
+            });
+
+            document.getElementById('cancel-leave-btn').addEventListener('click', () => {
+                document.getElementById('leave-match-modal').classList.add('hidden');
+            });
+            document.getElementById('confirm-leave-btn').addEventListener('click', () => {
+                document.getElementById('leave-match-modal').classList.add('hidden');
+                game = null;
+                activeLeagueFixtureId = null;
+                showView('setup');
+            });
+
+            document.getElementById('winner-ok-btn').addEventListener('click', () => {
+                document.getElementById('winner-modal').classList.add('hidden');
+                const wasLeague = Boolean(game && game.cfg && game.cfg.leagueEnabled);
+                game = null;
+                activeLeagueFixtureId = null;
+                undoStack = [];
+                numpadBuffer = '';
+                showView(wasLeague ? 'league' : 'setup');
+            });
+
+            document.getElementById('add-player-btn').addEventListener('click', () => {
+                const input = document.getElementById('new-player-name');
+                const name = input.value.trim();
+                if (!name) return;
+                if (!state.players.includes(name)) state.players.push(name);
+                if (!state.roster.includes(name)) state.roster.push(name);
+                input.value = '';
+                saveState();
+                renderSetup();
+            });
+
+            document.getElementById('player-list').addEventListener('click', e => {
+                const up = e.target.closest('[data-move-up]');
+                const down = e.target.closest('[data-move-down]');
+                const rem = e.target.closest('[data-remove-player]');
+                if (up) {
+                    const i = Number(up.dataset.moveUp);
+                    if (i > 0) [state.players[i - 1], state.players[i]] = [state.players[i], state.players[i - 1]];
+                } else if (down) {
+                    const i = Number(down.dataset.moveDown);
+                    if (i < state.players.length - 1) [state.players[i + 1], state.players[i]] = [state.players[i], state.players[i + 1]];
+                } else if (rem) {
+                    const i = Number(rem.dataset.removePlayer);
+                    if (state.players.length > 1) state.players.splice(i, 1);
+                } else return;
+                saveState();
+                renderSetup();
+            });
+
+            const playerListEl = document.getElementById('player-list');
+            playerListEl.addEventListener('dragstart', e => {
+                const item = e.target.closest('li[data-idx]');
+                if (!item) return;
+                draggedPlayerIdx = Number(item.dataset.idx);
+                dragSnapshotPlayers = [...state.players];
+                item.classList.add('opacity-60', 'border-sky-400');
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', String(draggedPlayerIdx));
+                }
+            });
+
+            playerListEl.addEventListener('dragover', e => {
+                const item = e.target.closest('li[data-idx]');
+                if (!item || draggedPlayerIdx === null) return;
+                e.preventDefault();
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+                const targetIdx = Number(item.dataset.idx);
+                if (!Number.isInteger(targetIdx) || targetIdx < 0 || targetIdx >= state.players.length) return;
+
+                const rect = item.getBoundingClientRect();
+                const insertAfter = e.clientY > rect.top + rect.height / 2;
+                let nextIdx = insertAfter ? targetIdx + 1 : targetIdx;
+                if (draggedPlayerIdx < nextIdx) nextIdx -= 1;
+                nextIdx = Math.max(0, Math.min(state.players.length - 1, nextIdx));
+
+                if (nextIdx !== draggedPlayerIdx) {
+                    const [moved] = state.players.splice(draggedPlayerIdx, 1);
+                    state.players.splice(nextIdx, 0, moved);
+                    draggedPlayerIdx = nextIdx;
+                    renderSetup();
+                    const updatedItem = playerListEl.querySelector(`li[data-idx="${draggedPlayerIdx}"]`);
+                    if (updatedItem) updatedItem.classList.add('opacity-60', 'border-sky-400');
+                }
+            });
+
+            playerListEl.addEventListener('drop', e => {
+                e.preventDefault();
+                if (draggedPlayerIdx !== null) {
+                    saveState();
+                }
+                draggedPlayerIdx = null;
+                dragSnapshotPlayers = null;
+            });
+
+            playerListEl.addEventListener('dragend', () => {
+                if (dragSnapshotPlayers && draggedPlayerIdx !== null) {
+                    saveState();
+                }
+                draggedPlayerIdx = null;
+                dragSnapshotPlayers = null;
+                playerListEl.querySelectorAll('li[data-idx]').forEach(li => {
+                    li.classList.remove('opacity-60', 'border-sky-400', 'bg-slate-800/90');
+                });
+            });
+
+            document.getElementById('saved-roster').addEventListener('click', e => {
+                const delBtn = e.target.closest('[data-roster-delete]');
+                if (delBtn) {
+                    const name = delBtn.dataset.rosterDelete;
+                    state.roster = state.roster.filter(n => n !== name);
+                    if (state.players.length > 1) {
+                        state.players = state.players.filter(n => n !== name);
+                    }
+                    saveState();
+                    renderSetup();
+                    showToast(`"${name}" aus gespeicherten Spielern gelöscht.`);
+                    return;
+                }
+
+                const btn = e.target.closest('[data-roster-toggle]');
+                if (!btn) return;
+                const name = btn.dataset.rosterToggle;
+                const idx = state.players.indexOf(name);
+                if (idx >= 0) {
+                    if (state.players.length > 1) state.players.splice(idx, 1);
+                } else {
+                    state.players.push(name);
+                }
+                saveState();
+                renderSetup();
+            });
+
+            document.getElementById('start-match-btn').addEventListener('click', startMatch);
+            document.getElementById('undo-btn').addEventListener('click', doUndo);
+            document.getElementById('new-leg-btn').addEventListener('click', () => {
+                if (!game) return;
+                pushUndo();
+                resetLegScores();
+                renderMatch();
+            });
+
+            bindNumpadButtons();
+            document.getElementById('numpad-ok-btn').addEventListener('click', submitNumpadTurn);
+
+            document.getElementById('darts-board-grid').addEventListener('click', e => {
+                const btn = e.target.closest('[data-dart-mult]');
+                if (!btn) return;
+                addSingleDart(Number(btn.dataset.dartMult), Number(btn.dataset.dartVal));
+            });
+            document.getElementById('darts-clear-turn-btn').addEventListener('click', () => {
+                if (!game) return;
+                pushUndo();
+                const p = game.players[game.activeIdx];
+                const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                p.score += sum;
+                p.legPoints -= sum;
+                p.setPoints -= sum;
+                game.turnDarts = [];
+                renderMatch();
+            });
+            document.getElementById('darts-ok-btn').addEventListener('click', confirmDartsTurn);
+
+            document.getElementById('input-special-panel').addEventListener('click', e => {
+                if (!game || game.finished) return;
+                const p = game.players[game.activeIdx];
+
+                if (e.target.closest('[data-special-ok]')) {
+                    pushUndo();
+                    advanceTurn();
+                    renderMatch();
+                    return;
+                }
+
+                const atcBtn = e.target.closest('[data-atc]');
+                if (atcBtn) {
+                    pushUndo();
+                    const act = atcBtn.dataset.atc;
+                    const step = act === 'triple' ? 3 : act === 'double' ? 2 : act === 'hit' ? 1 : 0;
+                    if (step > 0) {
+                        p.atcTarget = Math.min(21, p.atcTarget + step);
+                        p.score = p.atcTarget > 20 ? 21 : p.atcTarget;
+                        if (p.atcTarget === 21) {
+                            awardLegWin(game.activeIdx);
+                            renderMatch();
+                            return;
+                        }
+                    }
+                    game.turnDarts.push({ label: act, pts: step });
+                    renderMatch();
+                    return;
+                }
+
+                const cBtn = e.target.closest('[data-cricket-field]');
+                if (cBtn) {
+                    const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                    if (dartsUsed >= 3) {
+                        showToast('Maximal 3 Darts pro Aufnahme bei Cricket – bitte OK drücken.', true);
+                        return;
+                    }
+                    pushUndo();
+                    const field = Number(cBtn.dataset.cricketField);
+                    const marks = Number(cBtn.dataset.cricketMarks);
+                    const req = Number(game.cfg.cricketMarks) || 3;
+                    const cur = p.marks[field] || 0;
+                    const next = cur + marks;
+                    const overflow = Math.max(0, next - req);
+                    p.marks[field] = Math.min(req, next);
+                    if (overflow > 0 && game.players.some((op, i) => i !== game.activeIdx && (op.marks[field] || 0) < req)) {
+                        p.score += overflow * field;
+                    }
+                    game.turnDarts.push({ label: `${field === 25 ? 'Bull' : field}×${marks}`, pts: marks, darts: 1 });
+                    renderMatch();
+                    return;
+                }
+
+                const sBtn = e.target.closest('[data-shanghai]');
+                if (sBtn) {
+                    pushUndo();
+                    const mult = Number(sBtn.dataset.shanghai);
+                    const target = Math.min(7, game.round);
+                    p.score += mult * target;
+                    game.turnDarts.push({ label: mult ? `${mult}×${target}` : 'Miss', pts: mult * target });
+                    renderMatch();
+                    return;
+                }
+
+                const hBtn = e.target.closest('[data-halfit-hits]');
+                if (hBtn) {
+                    const hits = Number(hBtn.dataset.halfitHits);
+                    const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                    const dartsLeft = Math.max(0, 3 - dartsUsed);
+                    const neededDarts = hits === 0 ? dartsLeft : Math.ceil(hits / 3);
+
+                    if (game.halfitUsedTarget || dartsLeft <= 0 || neededDarts > dartsLeft) {
+                        showToast('Maximal 3 Darts pro Aufnahme bei Half-It.', true);
+                        return;
+                    }
+
+                    pushUndo();
+                    const target = HALFIT_TARGETS[(game.round - 1) % HALFIT_TARGETS.length];
+                    const val = target === 'BULL' ? 25 : Number(target);
+                    if (hits === 0) {
+                        p.score = Math.ceil(p.score / 2);
+                        game.turnDarts.push({ label: 'Miss', pts: 0, darts: 3 });
+                    } else {
+                        p.score += hits * val;
+                        game.turnDarts.push({ label: `${target}×${hits}`, pts: hits * val, darts: neededDarts });
+                    }
+                    game.halfitUsedTarget = true;
+                    renderMatch();
+                    return;
+                }
+
+                if (e.target.closest('[data-halfit-numpad-ok]')) {
+                    pushUndo();
+                    const val = Number(numpadBuffer || '0');
+                    if (val === 0) {
+                        p.score = Math.ceil(p.score / 2);
+                    } else {
+                        p.score += val;
+                    }
+                    advanceTurn();
+                    renderMatch();
+                    return;
+                }
+
+                const kAct = e.target.closest('[data-killer]');
+                if (kAct) {
+                    const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                    if (dartsUsed >= 3) {
+                        showToast('Maximal 3 Darts pro Aufnahme bei Killer – bitte OK drücken.', true);
+                        return;
+                    }
+                    const kind = kAct.dataset.killer;
+                    if (kind === 'self' && !p.killerActive) {
+                        showToast('Zuerst eigenes Double aktivieren.', true);
+                        return;
+                    }
+                    pushUndo();
+                    if (kind === 'activate') p.killerActive = true;
+                    if (kind === 'self') {
+                        p.lives -= 1;
+                        if (p.lives <= 0) {
+                            p.lives = 0;
+                            p.eliminated = true;
+                        }
+                    }
+                    game.turnDarts.push({ label: kind === 'activate' ? `D${p.killerNum}` : kind === 'self' ? 'Selbst -1' : 'Miss', pts: 0, darts: 1 });
+                    if (checkKillerWinner()) {
+                        if (!game.finished) {
+                            resetLegScores();
+                        }
+                        renderMatch();
+                        return;
+                    }
+                    renderMatch();
+                    return;
+                }
+
+                const kHit = e.target.closest('[data-killer-hit]');
+                if (kHit) {
+                    if (!p.killerActive) {
+                        showToast('Zuerst eigenes Double aktivieren.', true);
+                        return;
+                    }
+                    const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                    if (dartsUsed >= 3) {
+                        showToast('Maximal 3 Darts pro Aufnahme bei Killer – bitte OK drücken.', true);
+                        return;
+                    }
+                    pushUndo();
+                    const targetIdx = Number(kHit.dataset.killerHit);
+                    const target = game.players[targetIdx];
+                    if (target) {
+                        target.lives -= 1;
+                        if (target.lives <= 0) {
+                            target.lives = 0;
+                            target.eliminated = true;
+                        }
+                        game.turnDarts.push({ label: `${target.name} -1`, pts: 0, darts: 1 });
+                    }
+                    if (checkKillerWinner()) {
+                        if (!game.finished) {
+                            resetLegScores();
+                        }
+                        renderMatch();
+                        return;
+                    }
+                    renderMatch();
+                    return;
+                }
+
+                const catchBtn = e.target.closest('[data-catch-darts]');
+                if (catchBtn) {
+                    pushUndo();
+                    const d = Number(catchBtn.dataset.catchDarts);
+                    if (d === 2) p.score += 3;
+                    else if (d === 3) p.score += 2;
+                    else if (d >= 4) p.score += 1;
+                    p.catchStage += 1;
+                    p.catchStageDarts = 0;
+                    renderMatch();
+                }
+            });
+
+            document.getElementById('league-format-select').addEventListener('change', e => {
+                state.cfg.leagueFormat = e.target.value === 'single' ? 'single' : 'double';
+                generateLeagueSchedule(state.players, state.cfg.leagueFormat);
+                saveState();
+                renderLeague();
+            });
+
+            document.getElementById('regenerate-league-btn').addEventListener('click', () => {
+                generateLeagueSchedule(state.players, state.cfg.leagueFormat || 'double');
+                saveState();
+                renderLeague();
+                showToast('1v1-Spielplan neu erstellt.');
+            });
+
+            document.getElementById('league-fixtures-list').addEventListener('click', e => {
+                const btn = e.target.closest('[data-start-fixture]');
+                if (!btn) return;
+                startLeagueFixture(btn.dataset.startFixture);
+            });
+
+            document.getElementById('reset-league-btn').addEventListener('click', () => {
+                state.league = {};
+                generateLeagueSchedule(state.players, state.cfg.leagueFormat || 'double');
+                saveState();
+                renderLeague();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verhindert Doppelklick-/Double-Tap-Zoom beim schnellen Tippen auf Buttons
+            document.addEventListener('dblclick', e => {
+                e.preventDefault();
+            }, { passive: false });
+
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', e => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    const target = e.target.closest('button, [role="button"], .mode-tile');
+                    if (target && !target.matches('[data-num], #numpad-clear-btn')) {
+                        e.preventDefault();
+                    }
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+
+            bindEvents();
+            showView('setup');
+        });
+    })();
+    </script>
+</body>
+</html>
