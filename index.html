@@ -347,6 +347,105 @@
             body.iphone-16-pro.match-active #input-special-panel .cricket-field-actions button {
                 min-height: 1.9rem;
             }
+            body.iphone-16-pro.match-active #input-numpad-panel,
+            body.iphone-16-pro.match-active #input-darts-panel,
+            body.iphone-16-pro.match-active #input-special-panel {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > *,
+            body.iphone-16-pro.match-active #input-darts-panel > *,
+            body.iphone-16-pro.match-active #input-special-panel > * {
+                margin-top: 0;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > .grid {
+                flex: 1;
+                grid-template-rows: repeat(4, minmax(2.75rem, 5rem));
+                grid-auto-rows: unset;
+                align-content: space-between;
+                align-items: center;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > .grid button {
+                height: 100%;
+                max-height: 5rem;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > .rounded-xl {
+                padding-top: 0.45rem;
+                padding-bottom: 0.45rem;
+            }
+            body.iphone-16-pro.match-active #input-darts-panel {
+                min-height: 0;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid {
+                flex: 1;
+                justify-content: space-around;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid .darts-board-row {
+                flex: 1;
+                min-height: 0;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid .darts-board-row > div:last-child {
+                height: 100%;
+                align-items: stretch;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid .darts-board-row > div:last-child > button,
+            body.iphone-16-pro.match-active #darts-board-grid > div:last-child button {
+                min-height: 2.75rem;
+                height: 100%;
+                max-height: 3.5rem;
+            }
+            body.iphone-16-pro.match-active #darts-ok-btn {
+                min-height: 2.75rem;
+                max-height: 3.5rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="atc"] > div:nth-child(2),
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="shanghai"] > div:nth-child(2),
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="catch40"] > div:nth-child(2) {
+                flex: 1;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(4, minmax(2.75rem, 1fr));
+                align-content: stretch;
+                align-items: stretch;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="halfit"] > .grid {
+                flex: 1;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-rows: repeat(4, minmax(2.75rem, 1fr));
+                align-content: stretch;
+                align-items: stretch;
+            }
+            body.iphone-16-pro.match-active #input-special-panel button {
+                max-height: 7.5rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel > .grid:not(.killer-opponents) button {
+                height: 100%;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-fields {
+                flex: 1;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(7, minmax(2.75rem, 1fr));
+                align-content: stretch;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-field {
+                display: grid;
+                grid-template-columns: 3.25rem minmax(0, 1fr);
+                align-items: center;
+                gap: 0.25rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.2rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions button {
+                height: 100%;
+                min-height: 2.5rem;
+                max-height: 3.5rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) {
+                flex: 1;
+                align-content: stretch;
+            }
         }
     </style>
 </head>
@@ -360,7 +459,7 @@
                 </div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Darts by Nico</h1>
-                    <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer · <span data-app-version>v1.1.0</span></p>
+                    <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer · <span data-app-version>v1.2.0</span></p>
                 </div>
             </div>
             <nav class="flex flex-wrap items-center gap-2">
@@ -553,7 +652,7 @@
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
                         <span id="match-mode-badge" class="rounded-xl sm:rounded-2xl bg-sky-500/20 border border-sky-400/50 px-2.5 py-1 sm:px-4 sm:py-1.5 text-sm sm:text-2xl font-black tracking-tight text-sky-100 shadow-sm shadow-sky-500/20 truncate max-w-full">501</span>
                         <span id="match-round-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-sm font-bold text-slate-300">Runde 1</span>
-                        <span data-app-version class="text-[10px] sm:text-xs font-semibold text-slate-500">v1.1.0</span>
+                        <span data-app-version class="text-[10px] sm:text-xs font-semibold text-slate-500">v1.2.0</span>
                         <span id="match-format-badge" class="text-[11px] sm:text-sm font-semibold text-slate-400">Sets 1 · Legs 1</span>
                     </div>
                     <div id="checkout-hint" class="text-[11px] sm:text-sm font-bold text-emerald-300 leading-snug"></div>
@@ -783,7 +882,7 @@
 
     <script>
     (() => {
-        const APP_VERSION = '1.1.0';
+        const APP_VERSION = '1.2.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
