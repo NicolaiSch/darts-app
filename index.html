@@ -359,117 +359,121 @@
                 flex: 0 0 auto;
                 min-width: 7rem;
             }
-            @media (min-height: 780px) {
-                body.match-active #scoreboard-grid {
-                    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-                    max-height: 18dvh;
-                }
-                body.match-active #input-numpad-panel button,
-                body.match-active #input-special-panel button {
-                    min-height: 2.75rem;
-                }
-                body.match-active #input-special-panel .cricket-field-actions button {
-                    min-height: 1.9rem;
-                }
-                body.match-active #input-numpad-panel,
-                body.match-active #input-darts-panel,
-                body.match-active #input-special-panel {
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                }
-                body.match-active #input-numpad-panel > *,
-                body.match-active #input-darts-panel > *,
-                body.match-active #input-special-panel > * {
-                    margin-top: 0;
-                }
-                body.match-active #input-numpad-panel > .grid {
-                    flex: 1;
-                    grid-template-rows: repeat(4, minmax(2.75rem, 5rem));
-                    grid-auto-rows: unset;
-                    align-content: space-between;
-                    align-items: center;
-                }
-                body.match-active #input-numpad-panel > .grid button {
-                    height: 100%;
-                    max-height: 5rem;
-                }
-                body.match-active #input-numpad-panel > .rounded-xl {
-                    padding-top: 0.45rem;
-                    padding-bottom: 0.45rem;
-                }
-                body.match-active #input-darts-panel {
-                    min-height: 0;
-                }
-                body.match-active #darts-board-grid {
-                    flex: 1;
-                    justify-content: space-around;
-                }
-                body.match-active #darts-board-grid .darts-board-row {
-                    flex: 1;
-                    min-height: 0;
-                }
-                body.match-active #darts-board-grid .darts-board-row > div:last-child {
-                    height: 100%;
-                    align-items: stretch;
-                }
-                body.match-active #darts-board-grid .darts-board-row > div:last-child > button,
-                body.match-active #darts-board-grid > div:last-child button {
-                    min-height: 2.75rem;
-                    height: 100%;
-                    max-height: 3.5rem;
-                }
-                body.match-active #darts-ok-btn {
-                    min-height: 2.75rem;
-                    max-height: 3.5rem;
-                }
-                body.match-active #input-special-panel[data-mode="atc"] > div:nth-child(2),
-                body.match-active #input-special-panel[data-mode="shanghai"] > div:nth-child(2),
-                body.match-active #input-special-panel[data-mode="catch40"] > div:nth-child(2) {
-                    flex: 1;
-                    grid-template-columns: minmax(0, 1fr);
-                    grid-template-rows: repeat(4, minmax(2.75rem, 1fr));
-                    align-content: stretch;
-                    align-items: stretch;
-                }
-                body.match-active #input-special-panel[data-mode="halfit"] > .grid {
-                    flex: 1;
-                    grid-template-columns: repeat(3, minmax(0, 1fr));
-                    grid-template-rows: repeat(4, minmax(2.75rem, 1fr));
-                    align-content: stretch;
-                    align-items: stretch;
-                }
-                body.match-active #input-special-panel button {
-                    max-height: 7.5rem;
-                }
-                body.match-active #input-special-panel > .grid:not(.killer-opponents) button {
-                    height: 100%;
-                }
-                body.match-active #input-special-panel[data-mode="cricket"] .cricket-fields {
-                    flex: 1;
-                    grid-template-columns: minmax(0, 1fr);
-                    grid-template-rows: repeat(7, minmax(2.75rem, 1fr));
-                    align-content: stretch;
-                }
-                body.match-active #input-special-panel[data-mode="cricket"] .cricket-field {
-                    display: grid;
-                    grid-template-columns: 3.25rem minmax(0, 1fr);
-                    align-items: center;
-                    gap: 0.25rem;
-                }
-                body.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions {
-                    grid-template-columns: repeat(3, minmax(0, 1fr));
-                    gap: 0.2rem;
-                }
-                body.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions button {
-                    height: 100%;
-                    min-height: 2.5rem;
-                    max-height: 3.5rem;
-                }
-                body.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) {
-                    flex: 1;
-                    align-content: stretch;
-                }
+            body.iphone-16-pro.match-active > #app {
+                width: min(100%, 402px);
+                max-width: 402px;
+                height: min(100dvh, 874px);
+                margin-inline: auto;
+            }
+            body.iphone-16-pro.match-active #scoreboard-grid {
+                grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+                max-height: 18dvh;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel button,
+            body.iphone-16-pro.match-active #input-special-panel button {
+                min-height: 2.75rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel .cricket-field-actions button {
+                min-height: 1.9rem;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel,
+            body.iphone-16-pro.match-active #input-darts-panel,
+            body.iphone-16-pro.match-active #input-special-panel {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > *,
+            body.iphone-16-pro.match-active #input-darts-panel > *,
+            body.iphone-16-pro.match-active #input-special-panel > * {
+                margin-top: 0;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > .grid {
+                flex: 1;
+                grid-template-rows: repeat(4, minmax(2.75rem, 5rem));
+                grid-auto-rows: unset;
+                align-content: space-between;
+                align-items: center;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > .grid button {
+                height: 100%;
+                max-height: 5rem;
+            }
+            body.iphone-16-pro.match-active #input-numpad-panel > .rounded-xl {
+                padding-top: 0.45rem;
+                padding-bottom: 0.45rem;
+            }
+            body.iphone-16-pro.match-active #input-darts-panel {
+                min-height: 0;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid {
+                flex: 1;
+                justify-content: space-around;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid .darts-board-row {
+                flex: 1;
+                min-height: 0;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid .darts-board-row > div:last-child {
+                height: 100%;
+                align-items: stretch;
+            }
+            body.iphone-16-pro.match-active #darts-board-grid .darts-board-row > div:last-child > button,
+            body.iphone-16-pro.match-active #darts-board-grid > div:last-child button {
+                min-height: 2.75rem;
+                height: 100%;
+                max-height: 3.5rem;
+            }
+            body.iphone-16-pro.match-active #darts-ok-btn {
+                min-height: 2.75rem;
+                max-height: 3.5rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="atc"] > div:nth-child(2),
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="shanghai"] > div:nth-child(2),
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="catch40"] > div:nth-child(2) {
+                flex: 1;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(4, minmax(2.75rem, 1fr));
+                align-content: stretch;
+                align-items: stretch;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="halfit"] > .grid {
+                flex: 1;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-rows: repeat(4, minmax(2.75rem, 1fr));
+                align-content: stretch;
+                align-items: stretch;
+            }
+            body.iphone-16-pro.match-active #input-special-panel button {
+                max-height: 7.5rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel > .grid:not(.killer-opponents) button {
+                height: 100%;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-fields {
+                flex: 1;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(7, minmax(2.75rem, 1fr));
+                align-content: stretch;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-field {
+                display: grid;
+                grid-template-columns: 3.25rem minmax(0, 1fr);
+                align-items: center;
+                gap: 0.25rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.2rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions button {
+                height: 100%;
+                min-height: 2.5rem;
+                max-height: 3.5rem;
+            }
+            body.iphone-16-pro.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) {
+                flex: 1;
+                align-content: stretch;
             }
         }
     </style>
@@ -600,16 +604,6 @@
                         </select>
                     </div>
 
-                    <div class="flex items-end">
-                        <label class="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 w-full cursor-pointer">
-                            <input id="cfg-caller-enabled" type="checkbox" class="h-4 w-4 rounded accent-sky-400">
-                            <span>
-                                <span class="block text-sm font-bold text-slate-200">Caller (English, X01)</span>
-                                <span class="block text-[11px] text-slate-400">Ansagen mit mehr Nachdruck bei hohen Scores</span>
-                            </span>
-                        </label>
-                    </div>
-
                     <div>
                         <label for="cfg-sets" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Sets zum Sieg</label>
                         <input id="cfg-sets" type="number" min="1" max="15" value="1" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
@@ -675,6 +669,13 @@
 
             <!-- Untere Startleiste -->
             <div class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <label for="cfg-iphone-16-pro" class="flex items-center gap-2.5 rounded-2xl bg-slate-900/70 border border-slate-700/80 px-3.5 py-3 sm:flex-1">
+                    <input id="cfg-iphone-16-pro" type="checkbox" class="h-4 w-4 shrink-0 rounded accent-sky-400">
+                    <span class="min-w-0">
+                        <span class="block text-sm font-bold text-slate-100">iPhone 16 Pro</span>
+                        <span class="block text-[11px] leading-snug text-slate-400">Spielansicht für 402 × 874 px optimieren</span>
+                    </span>
+                </label>
                 <button id="start-match-btn" type="button" class="w-full rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:from-emerald-300 hover:to-sky-300 px-6 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition">
                     Match Starten
                 </button>
@@ -1020,11 +1021,11 @@
                     cricketMarks: 3,
                     killerNumbers: {},
                     inputStyle: 'numpad',
-                    callerEnabled: true,
                     setsToWin: 1,
                     legsPerSet: 1,
                     leagueEnabled: false,
-                    leagueFormat: 'double'
+                    leagueFormat: 'double',
+                    iphone16Pro: false
                 },
                 players: ['Nico', 'Alex'],
                 roster: ['Nico', 'Alex', 'Max', 'Lisa'],
@@ -1342,65 +1343,10 @@
             return route;
         }
 
-        function numberToEnglish(number) {
-            const smallNumbers = [
-                'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
-                'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
-                'seventeen', 'eighteen', 'nineteen'
-            ];
-            const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-
-            if (number < 20) return smallNumbers[number];
-            if (number < 100) {
-                const remainder = number % 10;
-                return `${tens[Math.floor(number / 10)]}${remainder ? `-${smallNumbers[remainder]}` : ''}`;
-            }
-
-            const remainder = number % 100;
-            return `${smallNumbers[Math.floor(number / 100)]} hundred${remainder ? ` and ${numberToEnglish(remainder)}` : ''}`;
-        }
-
-        function announceX01Visit(score, isBust = false) {
-            if (state.cfg.callerEnabled === false) return;
-            if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-                if (!announceX01Visit.supportWarningShown) {
-                    announceX01Visit.supportWarningShown = true;
-                    showToast('Dieser Browser unterstützt keine Sprachausgabe.', true);
-                }
-                return;
-            }
-
-            const enthusiasm = isBust ? 0 : score >= 180 ? 3 : score >= 140 ? 2 : score >= 100 ? 1 : 0;
-            const phrase = isBust
-                ? 'Bust!'
-                : score === 0
-                    ? 'No score.'
-                    : `${numberToEnglish(score)}${enthusiasm ? '!' : '.'}`;
-            const utterance = new SpeechSynthesisUtterance(phrase);
-            const voices = window.speechSynthesis.getVoices();
-            const englishVoice = voices.find(voice => /^en-gb$/i.test(voice.lang))
-                || voices.find(voice => /^en/i.test(voice.lang));
-
-            if (englishVoice) {
-                utterance.voice = englishVoice;
-                utterance.lang = englishVoice.lang;
-            } else {
-                utterance.lang = 'en-GB';
-            }
-
-            utterance.pitch = [0.78, 0.92, 1.08, 1.28][enthusiasm];
-            utterance.rate = [0.9, 0.96, 1.02, 1.08][enthusiasm];
-            utterance.volume = 1;
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utterance);
-        }
-
         function showView(view) {
             currentView = view;
-            if (view !== 'match' && 'speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
             document.body.classList.toggle('match-active', view === 'match');
+            document.body.classList.toggle('iphone-16-pro', view === 'match' && Boolean(state.cfg.iphone16Pro));
             document.getElementById('view-setup').classList.toggle('hidden', view !== 'setup');
             document.getElementById('view-rules').classList.toggle('hidden', view !== 'rules');
             document.getElementById('view-match').classList.toggle('hidden', view !== 'match');
@@ -1515,11 +1461,11 @@
             document.getElementById('cfg-x01-out').value = cfg.x01Out;
             document.getElementById('cfg-cricket-marks').value = String(cfg.cricketMarks);
             document.getElementById('cfg-input-style').value = cfg.inputStyle;
-            document.getElementById('cfg-caller-enabled').checked = cfg.callerEnabled !== false;
             document.getElementById('cfg-sets').value = String(cfg.setsToWin);
             document.getElementById('cfg-legs').value = String(cfg.legsPerSet);
             document.getElementById('cfg-league').checked = Boolean(cfg.leagueEnabled);
             document.getElementById('cfg-league-format').value = cfg.leagueFormat || 'double';
+            document.getElementById('cfg-iphone-16-pro').checked = Boolean(cfg.iphone16Pro);
             syncRuleVisibility();
             renderKillerSetup();
 
@@ -2109,7 +2055,6 @@
             const p = game.players[game.activeIdx];
             const nextScore = p.score - val;
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
-            announceX01Visit(val, isBust);
 
             if (!isBust) {
                 p.score = nextScore;
@@ -2149,7 +2094,6 @@
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
 
             if (isBust) {
-                announceX01Visit(0, true);
                 p.legDarts += 1;
                 p.setDarts += 1;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -2171,7 +2115,6 @@
 
             if (nextScore === 0) {
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
-                announceX01Visit(sum);
                 triggerSub26IfNeeded(sum);
                 awardLegWin(game.activeIdx);
             }
@@ -2182,7 +2125,6 @@
         function confirmDartsTurn() {
             if (!game || game.finished || !isX01Mode()) return;
             const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
-            announceX01Visit(sum);
             triggerSub26IfNeeded(sum);
             pushUndo();
             advanceTurn();
@@ -2783,14 +2725,6 @@
                 saveState();
             });
 
-            document.getElementById('cfg-caller-enabled').addEventListener('change', e => {
-                state.cfg.callerEnabled = e.target.checked;
-                if (!state.cfg.callerEnabled && 'speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                }
-                saveState();
-            });
-
             document.getElementById('cfg-sets').addEventListener('change', e => {
                 state.cfg.setsToWin = Math.max(1, Number(e.target.value) || 1);
                 saveState();
@@ -2798,6 +2732,11 @@
 
             document.getElementById('cfg-legs').addEventListener('change', e => {
                 state.cfg.legsPerSet = Math.max(1, Number(e.target.value) || 1);
+                saveState();
+            });
+
+            document.getElementById('cfg-iphone-16-pro').addEventListener('change', e => {
+                state.cfg.iphone16Pro = e.target.checked;
                 saveState();
             });
 
