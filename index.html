@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darts by Nico</title>
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +20,17 @@
         }
         .hidden {
             display: none !important;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -26,6 +43,10 @@
         button, [role="button"], .mode-tile {
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
+        }
+        :focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 3px;
         }
         .glass-card {
             background: rgba(15, 23, 42, 0.82);
@@ -88,6 +109,14 @@
         }
         .sub-dive-anim {
             animation: subDive 1.85s cubic-bezier(0.32, 0, 0.67, 1) forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
         }
         @keyframes bubbleRise {
             0% {
@@ -459,7 +488,7 @@
                 </div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Darts by Nico</h1>
-                    <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer · <span data-app-version>v1.2.0</span></p>
+                    <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer · <span data-app-version>v1.3.0</span></p>
                 </div>
             </div>
             <nav class="flex flex-wrap items-center gap-2">
@@ -479,7 +508,7 @@
         </header>
 
         <!-- Toast / Hinweis -->
-        <div id="toast-banner" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold transition"></div>
+        <div id="toast-banner" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold transition" role="status" aria-live="polite" aria-atomic="true"></div>
 
         <!-- SETUP-ANSICHT -->
         <section id="view-setup" class="space-y-5">
@@ -626,6 +655,18 @@
                 </div>
             </div>
 
+            <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-extrabold text-white">Datensicherung</h2>
+                    <p class="text-xs text-slate-400">Spieler, Liga und Einstellungen als Datei sichern oder wiederherstellen.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="export-data-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-100">Sicherung exportieren</button>
+                    <button id="import-data-btn" type="button" class="rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3.5 py-2 text-xs font-bold text-sky-200">Sicherung importieren</button>
+                    <input id="import-data-file" type="file" accept="application/json,.json" aria-label="Sicherungsdatei auswählen" tabindex="-1" class="sr-only">
+                </div>
+            </div>
+
             <!-- Untere Startleiste -->
             <div class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <label for="cfg-iphone-16-pro" class="flex items-center gap-2.5 rounded-2xl bg-slate-900/70 border border-slate-700/80 px-3.5 py-3 sm:flex-1">
@@ -652,7 +693,7 @@
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
                         <span id="match-mode-badge" class="rounded-xl sm:rounded-2xl bg-sky-500/20 border border-sky-400/50 px-2.5 py-1 sm:px-4 sm:py-1.5 text-sm sm:text-2xl font-black tracking-tight text-sky-100 shadow-sm shadow-sky-500/20 truncate max-w-full">501</span>
                         <span id="match-round-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-sm font-bold text-slate-300">Runde 1</span>
-                        <span data-app-version class="text-[10px] sm:text-xs font-semibold text-slate-500">v1.2.0</span>
+                        <span data-app-version class="text-[10px] sm:text-xs font-semibold text-slate-500">v1.3.0</span>
                         <span id="match-format-badge" class="text-[11px] sm:text-sm font-semibold text-slate-400">Sets 1 · Legs 1</span>
                     </div>
                     <div id="checkout-hint" class="text-[11px] sm:text-sm font-bold text-emerald-300 leading-snug"></div>
@@ -669,9 +710,10 @@
                     </button>
                 </div>
             </div>
+            <p id="match-status-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
             <!-- Spieler-Scoreboard -->
-            <div id="scoreboard-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5"></div>
+            <div id="scoreboard-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5" role="region" aria-label="Spielstand"></div>
 
             <!-- Aktuelle Aufnahme (X01) -->
             <div id="turn-summary-card" class="glass-card rounded-2xl sm:rounded-3xl px-3 py-2 sm:p-4 flex flex-wrap items-center justify-between gap-2">
@@ -813,6 +855,7 @@
                     <h3 class="text-base font-extrabold text-white">1v1-Spielplan</h3>
                     <span id="league-progress-label" class="text-xs font-bold text-slate-400"></span>
                 </div>
+                <p id="league-schedule-warning" class="hidden rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200" role="status"></p>
                 <div id="league-fixtures-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
             </div>
         </section>
@@ -820,9 +863,9 @@
 
     <!-- Modal: Match verlassen -->
     <div id="leave-match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4">
-            <h3 class="text-lg font-black text-white">Spiel verlassen?</h3>
-            <p class="text-sm text-slate-300">Das laufende Match wird beendet, wenn du zum Setup wechselst.</p>
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4" role="alertdialog" aria-modal="true" aria-labelledby="leave-match-title" aria-describedby="leave-match-description" tabindex="-1">
+            <h3 id="leave-match-title" class="text-lg font-black text-white">Spiel verlassen?</h3>
+            <p id="leave-match-description" class="text-sm text-slate-300">Das laufende Match wird beendet, wenn du zum Setup wechselst.</p>
             <div class="flex items-center justify-end gap-2.5">
                 <button id="cancel-leave-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-bold text-slate-200">
                     Abbrechen
@@ -830,6 +873,17 @@
                 <button id="confirm-leave-btn" type="button" class="rounded-2xl bg-rose-500 hover:bg-rose-400 px-4 py-2.5 text-sm font-extrabold text-white">
                     Verlassen
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-action-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4" role="alertdialog" aria-modal="true" aria-labelledby="confirm-action-title" aria-describedby="confirm-action-description" tabindex="-1">
+            <h3 id="confirm-action-title" class="text-lg font-black text-white"></h3>
+            <p id="confirm-action-description" class="text-sm text-slate-300"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="cancel-confirm-action-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-bold text-slate-200">Abbrechen</button>
+                <button id="confirm-action-btn" type="button" class="rounded-2xl bg-rose-500 hover:bg-rose-400 px-4 py-2.5 text-sm font-extrabold text-white"></button>
             </div>
         </div>
     </div>
@@ -867,7 +921,7 @@
 
     <!-- Modal: Match-Sieger -->
     <div id="winner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="winner-anim glass-card rounded-3xl max-w-md w-full p-7 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20">
+        <div class="winner-anim glass-card rounded-3xl max-w-md w-full p-7 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20" role="dialog" aria-modal="true" aria-labelledby="winner-name" aria-describedby="winner-subtitle" tabindex="-1">
             <div class="trophy-anim text-6xl select-none">🏆</div>
             <div class="space-y-1.5">
                 <div class="text-xs font-black uppercase tracking-widest text-emerald-300">Match gewonnen</div>
@@ -882,7 +936,7 @@
 
     <script>
     (() => {
-        const APP_VERSION = '1.2.0';
+        const APP_VERSION = '1.3.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -936,6 +990,9 @@
         let draggedPlayerIdx = null;
         let dragSnapshotPlayers = null;
         let activeLeagueFixtureId = null;
+        let storageWarningShown = false;
+        let modalReturnFocus = null;
+        let pendingConfirmation = null;
 
         function clampKillerNumber(val, fallback = 1) {
             const n = Number(val);
@@ -977,7 +1034,10 @@
                     format: 'double',
                     players: [],
                     fixtures: []
-                }
+                },
+                activeGame: null,
+                activeUndoStack: [],
+                activeNumpadBuffer: ''
             };
         }
 
@@ -987,12 +1047,35 @@
                 if (!raw) return defaultState();
                 const parsed = JSON.parse(raw);
                 const def = defaultState();
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return def;
+                const savedConfig = parsed.cfg && typeof parsed.cfg === 'object' && !Array.isArray(parsed.cfg)
+                    ? parsed.cfg
+                    : {};
+                const savedSchedule = parsed.leagueSchedule && typeof parsed.leagueSchedule === 'object'
+                    ? parsed.leagueSchedule
+                    : {};
                 return {
                     ...def,
                     ...parsed,
-                    cfg: { ...def.cfg, ...(parsed.cfg || {}) },
-                    league: parsed.league || {},
-                    leagueSchedule: { ...def.leagueSchedule, ...(parsed.leagueSchedule || {}) }
+                    cfg: { ...def.cfg, ...savedConfig },
+                    players: Array.isArray(parsed.players)
+                        ? parsed.players.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim())
+                        : def.players,
+                    roster: Array.isArray(parsed.roster)
+                        ? parsed.roster.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim())
+                        : def.roster,
+                    league: parsed.league && typeof parsed.league === 'object' && !Array.isArray(parsed.league)
+                        ? parsed.league
+                        : {},
+                    leagueSchedule: {
+                        ...def.leagueSchedule,
+                        ...savedSchedule,
+                        players: Array.isArray(savedSchedule.players) ? savedSchedule.players : [],
+                        fixtures: Array.isArray(savedSchedule.fixtures) ? savedSchedule.fixtures : []
+                    },
+                    activeGame: parsed.activeGame || null,
+                    activeUndoStack: Array.isArray(parsed.activeUndoStack) ? parsed.activeUndoStack : [],
+                    activeNumpadBuffer: typeof parsed.activeNumpadBuffer === 'string' ? parsed.activeNumpadBuffer : ''
                 };
             } catch {
                 return defaultState();
@@ -1000,9 +1083,163 @@
         }
 
         function saveState() {
+            state.activeGame = game;
+            state.activeUndoStack = undoStack.slice(-60);
+            state.activeNumpadBuffer = numpadBuffer;
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch {}
+                storageWarningShown = false;
+            } catch (error) {
+                console.error('App-Daten konnten nicht im Browser gespeichert werden.', error);
+                if (!storageWarningShown && document.getElementById('toast-banner')) {
+                    storageWarningShown = true;
+                    showToast('Speichern fehlgeschlagen. Prüfe den verfügbaren Browser-Speicher.', true);
+                }
+            }
+        }
+
+        function parseBackup(payload) {
+            if (!payload || payload.schemaVersion !== 1 || !payload.data || typeof payload.data !== 'object') {
+                throw new Error('Die Sicherungsdatei hat kein unterstütztes Format.');
+            }
+            const data = payload.data;
+            if (!Array.isArray(data.players) || !Array.isArray(data.roster) ||
+                !data.cfg || typeof data.cfg !== 'object' || Array.isArray(data.cfg) ||
+                !data.league || typeof data.league !== 'object' || Array.isArray(data.league) ||
+                !data.leagueSchedule || typeof data.leagueSchedule !== 'object' || Array.isArray(data.leagueSchedule)) {
+                throw new Error('Die Sicherungsdatei enthält unvollständige App-Daten.');
+            }
+            if (!['501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'].includes(data.cfg.mode) ||
+                !['numpad', 'darts'].includes(data.cfg.inputStyle) ||
+                !['single', 'double'].includes(data.leagueSchedule.format)) {
+                throw new Error('Die Sicherungsdatei enthält ungültige Einstellungen.');
+            }
+
+            const uniqueNames = names => [...new Set(names
+                .filter(name => typeof name === 'string' && name.trim())
+                .map(name => name.trim()))];
+            const players = uniqueNames(data.players);
+            if (!players.length) throw new Error('Die Sicherung muss mindestens einen Spieler enthalten.');
+            if (!Array.isArray(data.leagueSchedule.players) || !Array.isArray(data.leagueSchedule.fixtures)) {
+                throw new Error('Der Liga-Spielplan in der Sicherung ist ungültig.');
+            }
+            if (data.leagueSchedule.fixtures.some(fixture =>
+                !fixture || typeof fixture !== 'object' ||
+                typeof fixture.id !== 'string' ||
+                typeof fixture.home !== 'string' ||
+                typeof fixture.away !== 'string' ||
+                typeof fixture.completed !== 'boolean'
+            )) {
+                throw new Error('Ein Spiel im Liga-Spielplan ist ungültig.');
+            }
+            if (Object.values(data.league).some(row =>
+                !row || typeof row !== 'object' ||
+                !['played', 'wins', 'legsFor', 'legsAgainst', 'points'].every(key => Number.isFinite(Number(row[key])) && Number(row[key]) >= 0)
+            )) {
+                throw new Error('Die Ligastände in der Sicherung sind ungültig.');
+            }
+            if (data.activeUndoStack !== undefined && !Array.isArray(data.activeUndoStack)) {
+                throw new Error('Die Undo-Historie in der Sicherung ist ungültig.');
+            }
+            if (data.activeGame && !isValidSavedGame(data.activeGame)) {
+                throw new Error('Der gespeicherte Spielstand in der Sicherung ist ungültig.');
+            }
+            const undoHistory = [];
+            for (const entry of data.activeUndoStack || []) {
+                if (typeof entry !== 'string') throw new Error('Die Undo-Historie in der Sicherung ist ungültig.');
+                let snapshot;
+                try {
+                    snapshot = JSON.parse(entry);
+                } catch {
+                    throw new Error('Die Undo-Historie in der Sicherung ist beschädigt.');
+                }
+                if (!isValidSavedGame(snapshot.game) || typeof snapshot.numpadBuffer !== 'string') {
+                    throw new Error('Ein Spielstand in der Undo-Historie ist ungültig.');
+                }
+                undoHistory.push(entry);
+            }
+
+            const defaults = defaultState();
+            const buffer = typeof data.activeNumpadBuffer === 'string' &&
+                /^\d{0,3}$/.test(data.activeNumpadBuffer) &&
+                Number(data.activeNumpadBuffer || 0) <= 180
+                ? data.activeNumpadBuffer
+                : '';
+            return {
+                ...defaults,
+                ...data,
+                cfg: { ...defaults.cfg, ...data.cfg },
+                players,
+                roster: uniqueNames(data.roster),
+                league: data.league,
+                leagueSchedule: {
+                    ...defaults.leagueSchedule,
+                    ...data.leagueSchedule,
+                    players: uniqueNames(data.leagueSchedule.players),
+                    fixtures: data.leagueSchedule.fixtures
+                },
+                activeGame: data.activeGame || null,
+                activeUndoStack: undoHistory.slice(-60),
+                activeNumpadBuffer: buffer
+            };
+        }
+
+        function exportBackup() {
+            const backupData = {
+                ...state,
+                activeGame: game,
+                activeUndoStack: undoStack.slice(-60),
+                activeNumpadBuffer: numpadBuffer
+            };
+            const payload = {
+                schemaVersion: 1,
+                appVersion: APP_VERSION,
+                exportedAt: new Date().toISOString(),
+                data: backupData
+            };
+            const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {
+                type: 'application/json'
+            }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `darts-by-nico-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Sicherung wurde exportiert.');
+        }
+
+        async function importBackupFile(file) {
+            try {
+                if (file.size > 5 * 1024 * 1024) {
+                    throw new Error('Die Sicherungsdatei ist größer als 5 MB.');
+                }
+                const text = await file.text();
+                const backup = parseBackup(JSON.parse(text));
+                requestConfirmation(
+                    'Sicherung importieren?',
+                    'Die aktuellen Spieler-, Liga- und Matchdaten werden durch die Daten aus der Datei ersetzt.',
+                    'Importieren',
+                    () => {
+                        state = backup;
+                        game = null;
+                        undoStack = [];
+                        numpadBuffer = '';
+                        activeLeagueFixtureId = null;
+                        if (!restoreActiveGame(false)) showView('setup');
+                        saveState();
+                        showToast(game ? 'Sicherung importiert und Match wiederhergestellt.' : 'Sicherung importiert.');
+                        const focusId = game ? (game.finished ? 'winner-ok-btn' : 'undo-btn') : 'start-match-btn';
+                        document.getElementById(focusId).focus();
+                    }
+                );
+            } catch (error) {
+                console.error('Sicherung konnte nicht importiert werden.', error);
+                showToast(error instanceof SyntaxError
+                    ? 'Die Sicherungsdatei enthält kein gültiges JSON.'
+                    : error.message || 'Die Sicherungsdatei konnte nicht gelesen werden.', true);
+            }
         }
 
         function escapeHtml(str) {
@@ -1013,7 +1250,13 @@
 
         function showToast(msg, isError = false) {
             const el = document.getElementById('toast-banner');
+            if (!el) {
+                console.error(msg);
+                return;
+            }
             el.textContent = msg;
+            el.setAttribute('role', isError ? 'alert' : 'status');
+            el.setAttribute('aria-live', isError ? 'assertive' : 'polite');
             el.className = `rounded-2xl border px-4 py-3 text-sm font-semibold transition ${
                 isError
                     ? 'bg-rose-500/15 border-rose-400/40 text-rose-200'
@@ -1022,6 +1265,69 @@
             el.classList.remove('hidden');
             clearTimeout(showToast._t);
             showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function openModal(id, focusSelector) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modalReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            modal.classList.remove('hidden');
+            const focusTarget = modal.querySelector(focusSelector) || modal.querySelector('[aria-modal="true"]');
+            focusTarget?.focus();
+        }
+
+        function closeModal(id, restoreFocus = true) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+            const focusTarget = modalReturnFocus;
+            modalReturnFocus = null;
+            if (restoreFocus && focusTarget?.isConnected) focusTarget.focus();
+        }
+
+        function requestConfirmation(title, description, confirmLabel, onConfirm) {
+            document.getElementById('confirm-action-title').textContent = title;
+            document.getElementById('confirm-action-description').textContent = description;
+            document.getElementById('confirm-action-btn').textContent = confirmLabel;
+            pendingConfirmation = onConfirm;
+            openModal('confirm-action-modal', '#cancel-confirm-action-btn');
+        }
+
+        function isActiveDialog(modal) {
+            return modal && !modal.classList.contains('hidden');
+        }
+
+        function bindDialogAccessibility() {
+            document.addEventListener('keydown', event => {
+                const modal = ['leave-match-modal', 'confirm-action-modal', 'winner-modal']
+                    .map(id => document.getElementById(id))
+                    .find(isActiveDialog);
+                if (!modal) return;
+
+                if (event.key === 'Escape' && modal.id !== 'winner-modal') {
+                    event.preventDefault();
+                    if (modal.id === 'confirm-action-modal') cancelConfirmation();
+                    else closeModal(modal.id);
+                    return;
+                }
+
+                if (event.key !== 'Tab') return;
+                const dialog = modal.querySelector('[aria-modal="true"]');
+                const focusable = [...dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+                if (!focusable.length) {
+                    event.preventDefault();
+                    dialog.focus();
+                    return;
+                }
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            });
         }
 
         function isX01Mode() {
@@ -1058,10 +1364,66 @@
 
         function requestNavigateToSetup() {
             if (currentView === 'match' && game) {
-                document.getElementById('leave-match-modal').classList.remove('hidden');
+                openModal('leave-match-modal', '#cancel-leave-btn');
             } else {
                 showView('setup');
             }
+        }
+
+        function isValidSavedGame(saved) {
+            const supportedModes = ['501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'];
+            return Boolean(
+                saved &&
+                typeof saved === 'object' &&
+                saved.cfg &&
+                supportedModes.includes(saved.cfg.mode) &&
+                Array.isArray(saved.players) &&
+                saved.players.length > 0 &&
+                Number.isInteger(saved.activeIdx) &&
+                saved.activeIdx >= 0 &&
+                saved.activeIdx < saved.players.length &&
+                Array.isArray(saved.turnDarts) &&
+                saved.players.every(player =>
+                    player &&
+                    typeof player.name === 'string' &&
+                    Number.isFinite(Number(player.score)) &&
+                    (saved.cfg.mode !== 'cricket' || (player.marks && typeof player.marks === 'object'))
+                )
+            );
+        }
+
+        function restoreActiveGame(announce = true) {
+            if (!isValidSavedGame(state.activeGame)) {
+                if (state.activeGame) {
+                    state.activeGame = null;
+                    state.activeUndoStack = [];
+                    state.activeNumpadBuffer = '';
+                    saveState();
+                }
+                return false;
+            }
+
+            game = state.activeGame;
+            undoStack = state.activeUndoStack.filter(entry => typeof entry === 'string').slice(-60);
+            numpadBuffer = state.activeNumpadBuffer;
+            activeLeagueFixtureId = game.fixtureId || null;
+            showView('match');
+
+            if (game.finished) {
+                const winner = game.players.find(player => player.name === game.winner);
+                if (winner) showWinnerModal(winner);
+            } else if (announce) {
+                showToast('Das laufende Match wurde wiederhergestellt.');
+            }
+            return true;
+        }
+
+        function clearActiveGame() {
+            game = null;
+            undoStack = [];
+            numpadBuffer = '';
+            activeLeagueFixtureId = null;
+            saveState();
         }
 
         function syncRuleVisibility() {
@@ -1276,21 +1638,42 @@
             state.leagueSchedule = { format, players: uniquePlayers, fixtures };
         }
 
+        function leagueHasResults() {
+            return (state.leagueSchedule.fixtures || []).some(fixture => fixture.completed) ||
+                Object.values(state.league || {}).some(row => Number(row.played) > 0);
+        }
+
+        function leagueScheduleMatchesSelection() {
+            const scheduledPlayers = state.leagueSchedule.players || [];
+            const selectedPlayers = Array.from(new Set(state.players.map(name => String(name).trim()).filter(Boolean)));
+            return state.leagueSchedule.format === (state.cfg.leagueFormat || 'double') &&
+                scheduledPlayers.length === selectedPlayers.length &&
+                scheduledPlayers.every(name => selectedPlayers.includes(name));
+        }
+
         function ensureLeagueSchedule(force = false) {
             const format = state.cfg.leagueFormat || 'double';
-            const players = state.players.length >= 2 ? [...state.players] : (state.leagueSchedule.players || []);
-            const samePlayers =
-                Array.isArray(state.leagueSchedule.players) &&
-                state.leagueSchedule.players.length === players.length &&
-                state.leagueSchedule.players.every((p, i) => p === players[i]);
-
-            if (force || !state.leagueSchedule.fixtures?.length || state.leagueSchedule.format !== format || !samePlayers) {
+            const players = Array.from(new Set(state.players.map(name => String(name).trim()).filter(Boolean)));
+            const hasFixtures = Boolean(state.leagueSchedule.fixtures?.length);
+            if (force || (!hasFixtures && !leagueHasResults() && players.length >= 2)) {
                 generateLeagueSchedule(players, format);
                 saveState();
+                return true;
             }
+            if (!hasFixtures && !leagueHasResults() && players.length < 2) return true;
+            return leagueScheduleMatchesSelection();
         }
 
         function startLeagueFixture(fixtureId) {
+            if (game && !game.finished) {
+                showToast('Beende zuerst das laufende Match, bevor du ein anderes Ligaspiel startest.', true);
+                return;
+            }
+            if (!ensureLeagueSchedule(false)) {
+                showView('league');
+                showToast('Der Spielplan passt nicht zur Spielerauswahl. Bitte erstelle ihn neu.', true);
+                return;
+            }
             const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === fixtureId);
             if (!fix) return;
 
@@ -1383,7 +1766,11 @@
                     showToast('Für den 1v1-Ligamodus werden mindestens 2 Spieler benötigt.', true);
                     return;
                 }
-                ensureLeagueSchedule(false);
+                if (!ensureLeagueSchedule(false)) {
+                    showView('league');
+                    showToast('Der Spielplan passt nicht zur Spielerauswahl. Bitte erstelle ihn neu.', true);
+                    return;
+                }
                 const nextFix = (state.leagueSchedule.fixtures || []).find(f => !f.completed);
                 if (!nextFix) {
                     showView('league');
@@ -1626,7 +2013,7 @@
             if (!modal || !nameEl || !subEl) return;
             nameEl.textContent = winner.name;
             subEl.textContent = `${winner.sets} von ${game.cfg.setsToWin} Sets gewonnen`;
-            modal.classList.remove('hidden');
+            openModal('winner-modal', '#winner-ok-btn');
         }
 
         function updateNumpadLivePreview() {
@@ -1920,18 +2307,19 @@
 
             // Catch 40 (61-100)
             const target = p.catchStage >= 40 ? 'Abgeschlossen' : 61 + p.catchStage;
+            const resultRecorded = game.turnDarts.length > 0;
             panel.innerHTML = `
                 <div class="flex items-center justify-between">
                     <span class="text-sm font-black text-white">Hasenjagd (Catch 40) · ${escapeHtml(p.name)} (Ziel: ${target})</span>
                     <span class="text-xs text-slate-400">Darts am Ziel: ${p.catchStageDarts}/6</span>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <button type="button" data-catch-darts="2" class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-sm font-black text-slate-950">In 2 Darts (3 Pkt)</button>
-                    <button type="button" data-catch-darts="3" class="rounded-2xl bg-sky-500 hover:bg-sky-400 py-3.5 text-sm font-black text-slate-950">In 3 Darts (2 Pkt)</button>
-                    <button type="button" data-catch-darts="6" class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 py-3.5 text-sm font-black text-white">In 4–6 Darts (1 Pkt)</button>
-                    <button type="button" data-catch-darts="0" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3.5 text-sm font-bold text-slate-200">Nicht geschafft</button>
+                    <button type="button" data-catch-darts="2" ${resultRecorded ? 'disabled' : ''} class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 py-3.5 text-sm font-black text-slate-950">In 2 Darts (3 Pkt)</button>
+                    <button type="button" data-catch-darts="3" ${resultRecorded ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3.5 text-sm font-black text-slate-950">In 3 Darts (2 Pkt)</button>
+                    <button type="button" data-catch-darts="6" ${resultRecorded ? 'disabled' : ''} class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-40 py-3.5 text-sm font-black text-white">In 4–6 Darts (1 Pkt)</button>
+                    <button type="button" data-catch-darts="0" ${resultRecorded ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Nicht geschafft</button>
                 </div>
-                <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                <button type="button" data-special-ok ${resultRecorded ? '' : 'disabled'} class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 py-3.5 text-base font-black text-slate-950">OK</button>
             `;
         }
 
@@ -1982,6 +2370,10 @@
             document.getElementById('match-round-badge').textContent = `Runde ${game.round}`;
             document.getElementById('match-format-badge').textContent = `Sets ${game.cfg.setsToWin} · Legs ${game.cfg.legsPerSet}`;
             document.getElementById('undo-btn').disabled = undoStack.length === 0;
+            const announcement = document.getElementById('match-status-announcement');
+            if (announcement && active) {
+                announcement.textContent = `${active.name} am Zug. Punktestand ${active.score}. Runde ${game.round}.`;
+            }
 
             const hintEl = document.getElementById('checkout-hint');
             if (isX01 && active) {
@@ -2070,13 +2462,19 @@
                 bindNumpadButtons();
                 updateNumpadLivePreview();
             }
+            saveState();
         }
 
         function renderLeague() {
-            ensureLeagueSchedule(false);
+            const scheduleCurrent = ensureLeagueSchedule(false);
             const format = state.cfg.leagueFormat || 'double';
             const formatSelect = document.getElementById('league-format-select');
             if (formatSelect) formatSelect.value = format;
+            const warningEl = document.getElementById('league-schedule-warning');
+            if (warningEl) {
+                warningEl.textContent = 'Der gespeicherte Spielplan passt nicht mehr zur aktuellen Spielerauswahl oder zum Spielformat. Erstelle den Spielplan neu, um fortzufahren.';
+                warningEl.classList.toggle('hidden', scheduleCurrent);
+            }
 
             const subtitle = document.getElementById('league-format-subtitle');
             if (subtitle) {
@@ -2134,7 +2532,7 @@
                                 ${escapeHtml(f.home)} <span class="text-slate-500 font-semibold">vs</span> ${escapeHtml(f.away)}
                             </div>
                         </div>
-                        <button type="button" data-start-fixture="${escapeHtml(f.id)}" class="shrink-0 rounded-xl ${
+                        <button type="button" data-start-fixture="${escapeHtml(f.id)}" ${scheduleCurrent ? '' : 'disabled'} class="shrink-0 rounded-xl disabled:opacity-40 disabled:cursor-not-allowed ${
                             f.completed
                                 ? 'bg-slate-800 hover:bg-slate-700 text-slate-200'
                                 : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
@@ -2144,6 +2542,93 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        function refreshLeagueViews() {
+            renderSetup();
+            if (currentView === 'league') renderLeague();
+        }
+
+        function changeLeagueFormat(format) {
+            const nextFormat = format === 'single' ? 'single' : 'double';
+            if (nextFormat === state.cfg.leagueFormat) return;
+            if (game && game.cfg.leagueEnabled) {
+                showToast('Das Ligaformat kann während eines Ligaspiels nicht geändert werden.', true);
+                refreshLeagueViews();
+                return;
+            }
+
+            const applyChange = () => {
+                state.cfg.leagueFormat = nextFormat;
+                state.league = {};
+                generateLeagueSchedule(state.players, nextFormat);
+                saveState();
+                refreshLeagueViews();
+            };
+            if (leagueHasResults()) {
+                requestConfirmation(
+                    'Ligaformat ändern?',
+                    'Der Spielplan und alle bisherigen Ligaergebnisse werden gelöscht.',
+                    'Format ändern',
+                    applyChange
+                );
+            } else {
+                applyChange();
+            }
+        }
+
+        function regenerateLeagueSchedule() {
+            if (game && game.cfg.leagueEnabled) {
+                showToast('Der Spielplan kann während eines Ligaspiels nicht geändert werden.', true);
+                return;
+            }
+            const regenerate = () => {
+                state.league = {};
+                generateLeagueSchedule(state.players, state.cfg.leagueFormat || 'double');
+                saveState();
+                renderLeague();
+                showToast('Spielplan neu erstellt; bisherige Ligaergebnisse wurden gelöscht.');
+            };
+            if (leagueHasResults()) {
+                requestConfirmation(
+                    'Spielplan neu erstellen?',
+                    'Dabei werden der aktuelle Spielplan und alle gespeicherten Ligaergebnisse gelöscht.',
+                    'Neu erstellen',
+                    regenerate
+                );
+            } else {
+                regenerate();
+            }
+        }
+
+        function resetLeague() {
+            if (game && game.cfg.leagueEnabled) {
+                showToast('Die Liga kann während eines Ligaspiels nicht zurückgesetzt werden.', true);
+                return;
+            }
+            const reset = () => {
+                state.league = {};
+                generateLeagueSchedule(state.players, state.cfg.leagueFormat || 'double');
+                saveState();
+                renderLeague();
+                showToast('Liga und Ergebnisse wurden zurückgesetzt.');
+            };
+            if (leagueHasResults()) {
+                requestConfirmation(
+                    'Liga zurücksetzen?',
+                    'Alle Ligastände und abgeschlossenen Spiele werden unwiderruflich gelöscht.',
+                    'Liga zurücksetzen',
+                    reset
+                );
+            } else {
+                reset();
+            }
+        }
+
+        function cancelConfirmation() {
+            pendingConfirmation = null;
+            closeModal('confirm-action-modal');
+            refreshLeagueViews();
         }
 
         function bindNumpadButtons() {
@@ -2200,6 +2685,16 @@
             document.getElementById('nav-league-btn').addEventListener('click', () => showView('league'));
             document.getElementById('setup-league-btn').addEventListener('click', () => showView('league'));
             document.getElementById('nav-match-btn').addEventListener('click', () => showView('match'));
+            document.getElementById('export-data-btn').addEventListener('click', exportBackup);
+            document.getElementById('import-data-btn').addEventListener('click', () => {
+                document.getElementById('import-data-file').click();
+            });
+            document.getElementById('import-data-file').addEventListener('change', async event => {
+                const input = event.target;
+                const file = input.files?.[0];
+                input.value = '';
+                if (file) await importBackupFile(file);
+            });
 
             document.getElementById('mode-tiles').addEventListener('click', e => {
                 const tile = e.target.closest('[data-mode]');
@@ -2255,10 +2750,7 @@
             });
 
             document.getElementById('cfg-league-format').addEventListener('change', e => {
-                state.cfg.leagueFormat = e.target.value === 'single' ? 'single' : 'double';
-                generateLeagueSchedule(state.players, state.cfg.leagueFormat);
-                saveState();
-                renderSetup();
+                changeLeagueFormat(e.target.value);
             });
 
             document.getElementById('killer-randomize-btn').addEventListener('click', () => {
@@ -2279,23 +2771,29 @@
             });
 
             document.getElementById('cancel-leave-btn').addEventListener('click', () => {
-                document.getElementById('leave-match-modal').classList.add('hidden');
+                closeModal('leave-match-modal');
             });
             document.getElementById('confirm-leave-btn').addEventListener('click', () => {
-                document.getElementById('leave-match-modal').classList.add('hidden');
-                game = null;
-                activeLeagueFixtureId = null;
+                closeModal('leave-match-modal', false);
+                clearActiveGame();
                 showView('setup');
+                document.getElementById('start-match-btn').focus();
             });
 
             document.getElementById('winner-ok-btn').addEventListener('click', () => {
-                document.getElementById('winner-modal').classList.add('hidden');
+                closeModal('winner-modal', false);
                 const wasLeague = Boolean(game && game.cfg && game.cfg.leagueEnabled);
-                game = null;
-                activeLeagueFixtureId = null;
-                undoStack = [];
-                numpadBuffer = '';
+                clearActiveGame();
                 showView(wasLeague ? 'league' : 'setup');
+                document.getElementById(wasLeague ? 'league-format-select' : 'start-match-btn').focus();
+            });
+
+            document.getElementById('cancel-confirm-action-btn').addEventListener('click', cancelConfirmation);
+            document.getElementById('confirm-action-btn').addEventListener('click', () => {
+                const action = pendingConfirmation;
+                pendingConfirmation = null;
+                closeModal('confirm-action-modal');
+                action?.();
             });
 
             document.getElementById('add-player-btn').addEventListener('click', () => {
@@ -2644,13 +3142,21 @@
 
                 const catchBtn = e.target.closest('[data-catch-darts]');
                 if (catchBtn) {
+                    if (game.turnDarts.length > 0) {
+                        showToast('Pro Zug ist nur ein Catch-40-Ergebnis möglich. Bitte OK drücken.', true);
+                        return;
+                    }
                     pushUndo();
                     const d = Number(catchBtn.dataset.catchDarts);
-                    if (d === 2) p.score += 3;
-                    else if (d === 3) p.score += 2;
-                    else if (d >= 4) p.score += 1;
+                    const points = d === 2 ? 3 : d === 3 ? 2 : d >= 4 ? 1 : 0;
+                    p.score += points;
                     p.catchStageDarts = d === 0 ? 0 : (d >= 4 ? 6 : d);
                     p.catchStage += 1;
+                    game.turnDarts.push({
+                        label: d === 0 ? 'Nicht geschafft' : `${d} Darts`,
+                        pts: points,
+                        darts: d || 6
+                    });
                     if (p.catchStage >= 40) {
                         const winnerIdx = game.players.reduce((best, player, idx, all) =>
                             player.score > all[best].score ? idx : best, 0);
@@ -2663,18 +3169,10 @@
             });
 
             document.getElementById('league-format-select').addEventListener('change', e => {
-                state.cfg.leagueFormat = e.target.value === 'single' ? 'single' : 'double';
-                generateLeagueSchedule(state.players, state.cfg.leagueFormat);
-                saveState();
-                renderLeague();
+                changeLeagueFormat(e.target.value);
             });
 
-            document.getElementById('regenerate-league-btn').addEventListener('click', () => {
-                generateLeagueSchedule(state.players, state.cfg.leagueFormat || 'double');
-                saveState();
-                renderLeague();
-                showToast('1v1-Spielplan neu erstellt.');
-            });
+            document.getElementById('regenerate-league-btn').addEventListener('click', regenerateLeagueSchedule);
 
             document.getElementById('league-fixtures-list').addEventListener('click', e => {
                 const btn = e.target.closest('[data-start-fixture]');
@@ -2682,12 +3180,7 @@
                 startLeagueFixture(btn.dataset.startFixture);
             });
 
-            document.getElementById('reset-league-btn').addEventListener('click', () => {
-                state.league = {};
-                generateLeagueSchedule(state.players, state.cfg.leagueFormat || 'double');
-                saveState();
-                renderLeague();
-            });
+            document.getElementById('reset-league-btn').addEventListener('click', resetLeague);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -2695,25 +3188,14 @@
                 el.textContent = `v${APP_VERSION}`;
             });
 
-            // Verhindert Doppelklick-/Double-Tap-Zoom beim schnellen Tippen auf Buttons
-            document.addEventListener('dblclick', e => {
-                e.preventDefault();
-            }, { passive: false });
-
-            let lastTouchEnd = 0;
-            document.addEventListener('touchend', e => {
-                const now = Date.now();
-                if (now - lastTouchEnd <= 300) {
-                    const target = e.target.closest('button, [role="button"], .mode-tile');
-                    if (target && !target.matches('[data-num], #numpad-clear-btn')) {
-                        e.preventDefault();
-                    }
-                }
-                lastTouchEnd = now;
-            }, { passive: false });
-
             bindEvents();
-            showView('setup');
+            bindDialogAccessibility();
+            if (!restoreActiveGame()) showView('setup');
+
+            if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+                navigator.serviceWorker.register('./sw.js')
+                    .catch(error => console.error('Offline-Modus konnte nicht aktiviert werden.', error));
+            }
         });
     })();
     </script>
