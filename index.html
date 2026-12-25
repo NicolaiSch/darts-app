@@ -12,6 +12,9 @@
         :root {
             color-scheme: dark;
         }
+        .hidden {
+            display: none !important;
+        }
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background: radial-gradient(circle at top, #0f172a 0%, #020617 65%);
@@ -101,6 +104,232 @@
         }
         .bubble-anim {
             animation: bubbleRise 1.35s ease-out infinite;
+        }
+        @media (max-width: 640px) {
+            html, body {
+                min-height: 100%;
+            }
+            body.match-active {
+                height: 100vh;
+                height: 100dvh;
+                margin: 0;
+                overflow: hidden;
+            }
+            body.match-active > #app {
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 0.35rem;
+                width: 100%;
+                max-width: none;
+                height: 100vh;
+                height: 100dvh;
+                min-height: 0;
+                overflow: hidden;
+                padding: calc(env(safe-area-inset-top) + 0.35rem) 0.5rem calc(env(safe-area-inset-bottom) + 0.35rem);
+            }
+            body.match-active > #app > header {
+                display: none;
+            }
+            body.match-active > #app > * {
+                margin-top: 0;
+            }
+            body.match-active #toast-banner {
+                position: fixed;
+                z-index: 40;
+                top: calc(env(safe-area-inset-top) + 0.4rem);
+                left: 0.5rem;
+                right: 0.5rem;
+            }
+            body.match-active #view-match {
+                box-sizing: border-box;
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                gap: 0.35rem;
+                min-height: 0;
+                overflow: hidden;
+            }
+            body.match-active #view-match > * {
+                margin-top: 0;
+            }
+            body.match-active #view-match > .glass-card:first-child {
+                flex: 0 0 auto;
+                flex-wrap: nowrap;
+                gap: 0.35rem;
+                padding: 0.4rem 0.5rem;
+            }
+            body.match-active #match-mode-badge {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.45rem;
+            }
+            body.match-active #match-round-badge {
+                font-size: 0.65rem;
+                padding: 0.15rem 0.4rem;
+            }
+            body.match-active #match-format-badge,
+            body.match-active #checkout-hint {
+                display: none;
+            }
+            body.match-active #undo-btn,
+            body.match-active #new-leg-btn,
+            body.match-active #match-exit-btn {
+                white-space: nowrap;
+                padding: 0.35rem 0.45rem;
+                font-size: 0.65rem;
+            }
+            body.match-active #scoreboard-grid {
+                display: grid;
+                flex: 0 0 auto;
+                grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+                gap: 0.3rem;
+                max-height: 20dvh;
+                overflow-y: auto;
+            }
+            body.match-active #scoreboard-grid > div {
+                min-width: 0;
+                padding: 0.35rem;
+                border-radius: 0.8rem;
+            }
+            body.match-active #scoreboard-grid > div > div:nth-child(2) {
+                margin-top: 0.1rem;
+                font-size: 1.25rem;
+            }
+            body.match-active #scoreboard-grid > div > div:nth-child(3) {
+                display: none;
+            }
+            body.match-active #turn-summary-card {
+                flex: 0 0 auto;
+                gap: 0.25rem;
+                padding: 0.3rem 0.5rem;
+            }
+            body.match-active #input-numpad-panel,
+            body.match-active #input-darts-panel,
+            body.match-active #input-special-panel {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                padding: 0.5rem;
+                gap: 0.35rem;
+            }
+            body.match-active #input-numpad-panel > .grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                flex: 1;
+                grid-auto-rows: minmax(2.35rem, 1fr);
+                gap: 0.3rem;
+            }
+            body.match-active #input-numpad-panel button {
+                min-height: 2.35rem;
+                padding-top: 0.2rem;
+                padding-bottom: 0.2rem;
+            }
+            body.match-active #input-darts-panel {
+                gap: 0.3rem;
+            }
+            body.match-active #darts-board-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+            body.match-active #darts-board-grid .darts-board-row {
+                min-width: 0;
+                display: grid;
+                grid-template-columns: 2.4rem minmax(0, 1fr);
+                align-items: center;
+                gap: 0.25rem;
+            }
+            body.match-active #darts-board-grid .darts-board-row > div:last-child {
+                display: grid;
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 0.15rem;
+            }
+            body.match-active #darts-board-grid > div:last-child {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.2rem;
+            }
+            body.match-active #darts-board-grid .darts-board-row > div:last-child > button {
+                min-height: 2rem;
+                padding: 0.1rem 0;
+                font-size: 0.58rem;
+            }
+            body.match-active #darts-board-grid .darts-board-row > div:first-child {
+                font-size: 0.58rem;
+            }
+            body.match-active #darts-board-grid > div:last-child button {
+                min-height: 2rem;
+                padding: 0.2rem;
+            }
+            body.match-active #input-special-panel > div:first-child {
+                gap: 0.25rem;
+                font-size: 0.75rem;
+            }
+            body.match-active #input-special-panel[data-mode="atc"] > div:nth-child(2),
+            body.match-active #input-special-panel[data-mode="shanghai"] > div:nth-child(2),
+            body.match-active #input-special-panel[data-mode="catch40"] > div:nth-child(2) {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.25rem;
+            }
+            body.match-active #input-special-panel[data-mode="cricket"] .cricket-fields {
+                display: grid;
+            }
+            body.match-active #input-special-panel[data-mode="cricket"] .cricket-field-actions {
+                display: grid;
+            }
+            body.match-active #input-special-panel[data-mode="halfit"] > .grid {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 0.2rem;
+            }
+            body.match-active #input-special-panel[data-input-type="numpad"] > .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            body.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.25rem;
+            }
+            body.match-active #input-special-panel button {
+                min-height: 2.5rem;
+                padding: 0.35rem;
+                font-size: 0.7rem;
+            }
+            body.match-active #input-special-panel .cricket-fields {
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+                gap: 0.2rem;
+            }
+            body.match-active #input-special-panel .cricket-field {
+                min-width: 0;
+                padding: 0.2rem;
+                gap: 0.15rem;
+                border-radius: 0.6rem;
+            }
+            body.match-active #input-special-panel .cricket-field-title {
+                font-size: 0.68rem;
+                white-space: nowrap;
+            }
+            body.match-active #input-special-panel .cricket-field-actions {
+                grid-template-columns: 1fr;
+                gap: 0.15rem;
+            }
+            body.match-active #input-special-panel .cricket-field-actions button {
+                min-height: 1.75rem;
+                padding: 0.1rem;
+                font-size: 0.65rem;
+            }
+            body.match-active #input-special-panel .killer-opponents {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.25rem;
+                padding-bottom: 0.2rem;
+            }
+            body.match-active #input-special-panel .killer-opponents button {
+                flex: 0 0 auto;
+                min-width: 7rem;
+            }
         }
     </style>
 </head>
@@ -310,6 +539,9 @@
                     </button>
                     <button id="new-leg-btn" type="button" class="rounded-xl sm:rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-sky-200 transition">
                         Neues Leg
+                    </button>
+                    <button id="match-exit-btn" type="button" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-slate-100 transition">
+                        Setup
                     </button>
                 </div>
             </div>
@@ -681,6 +913,7 @@
 
         function showView(view) {
             currentView = view;
+            document.body.classList.toggle('match-active', view === 'match');
             document.getElementById('view-setup').classList.toggle('hidden', view !== 'setup');
             document.getElementById('view-rules').classList.toggle('hidden', view !== 'rules');
             document.getElementById('view-match').classList.toggle('hidden', view !== 'match');
@@ -933,6 +1166,35 @@
             const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === fixtureId);
             if (!fix) return;
 
+            if (fix.completed && fix.winner) {
+                const winnerName = fix.winner;
+                const loserName = fix.home === winnerName ? fix.away : fix.home;
+                const score = String(fix.legsScore || '0:0').split(':');
+                const winnerLegs = Number(score[0]) || 0;
+                const loserLegs = Number(score[1]) || 0;
+
+                const winRow = state.league[winnerName];
+                if (winRow) {
+                    winRow.played = Math.max(0, (winRow.played || 0) - 1);
+                    winRow.wins = Math.max(0, (winRow.wins || 0) - 1);
+                    winRow.points = Math.max(0, (winRow.points || 0) - 1);
+                    winRow.legsFor = Math.max(0, (winRow.legsFor || 0) - winnerLegs);
+                    winRow.legsAgainst = Math.max(0, (winRow.legsAgainst || 0) - loserLegs);
+                }
+
+                const loseRow = state.league[loserName];
+                if (loseRow) {
+                    loseRow.played = Math.max(0, (loseRow.played || 0) - 1);
+                    loseRow.legsFor = Math.max(0, (loseRow.legsFor || 0) - loserLegs);
+                    loseRow.legsAgainst = Math.max(0, (loseRow.legsAgainst || 0) - winnerLegs);
+                }
+
+                fix.completed = false;
+                fix.winner = null;
+                fix.legsScore = null;
+                saveState();
+            }
+
             activeLeagueFixtureId = fixtureId;
             const cfg = { ...state.cfg, leagueEnabled: true };
             undoStack = [];
@@ -947,6 +1209,7 @@
                 halfitUsedTarget: false,
                 finished: false,
                 winner: null,
+                matchLegs: {},
                 players: [fix.home, fix.away].map((p, i) => createPlayerState(p, i, cfg))
             };
 
@@ -980,7 +1243,8 @@
                 lives: 3,
                 eliminated: false,
                 catchStage: 0,
-                catchStageDarts: 0
+                catchStageDarts: 0,
+                shanghaiHits: {}
             };
         }
 
@@ -1016,6 +1280,7 @@
                 halfitUsedTarget: false,
                 finished: false,
                 winner: null,
+                matchLegs: {},
                 players: players.map((p, i) => createPlayerState(p, i, cfg))
             };
 
@@ -1043,6 +1308,10 @@
 
         function awardLegWin(winnerIdx) {
             const winner = game.players[winnerIdx];
+            const loser = game.players.find((_, idx) => idx !== winnerIdx);
+            game.matchLegs = game.matchLegs || {};
+            game.matchLegs[winner.name] = (game.matchLegs[winner.name] || 0) + 1;
+            game.matchLegs[loser ? loser.name : ''] = game.matchLegs[loser ? loser.name : ''] || 0;
             winner.legs += 1;
 
             if (winner.legs >= game.cfg.legsPerSet) {
@@ -1057,22 +1326,24 @@
             if (winner.sets >= game.cfg.setsToWin) {
                 game.finished = true;
                 game.winner = winner.name;
+                const winnerMatchLegs = game.matchLegs[winner.name] || 0;
+                const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
+                game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
                 if (game.cfg.leagueEnabled) {
-                    const loser = game.players.find((_, idx) => idx !== winnerIdx);
                     ensureLeague(winner.name);
                     const winRow = state.league[winner.name];
                     winRow.played += 1;
                     winRow.wins += 1;
                     winRow.points += 1;
-                    winRow.legsFor += winner.legs;
-                    winRow.legsAgainst += loser ? loser.legs : 0;
+                    winRow.legsFor += game.legsAtMatchEnd?.winnerLegs ?? 1;
+                    winRow.legsAgainst += game.legsAtMatchEnd?.loserLegs ?? 0;
 
                     if (loser) {
                         ensureLeague(loser.name);
                         const loseRow = state.league[loser.name];
                         loseRow.played += 1;
-                        loseRow.legsFor += loser.legs;
-                        loseRow.legsAgainst += winner.legs;
+                        loseRow.legsFor += game.legsAtMatchEnd?.loserLegs ?? 0;
+                        loseRow.legsAgainst += game.legsAtMatchEnd?.winnerLegs ?? 1;
                     }
 
                     if (game.fixtureId) {
@@ -1080,7 +1351,7 @@
                         if (fix) {
                             fix.completed = true;
                             fix.winner = winner.name;
-                            fix.legsScore = `${winner.legs}:${loser ? loser.legs : 0}`;
+                            fix.legsScore = `${game.legsAtMatchEnd?.winnerLegs ?? 1}:${game.legsAtMatchEnd?.loserLegs ?? 0}`;
                         }
                     }
                     saveState();
@@ -1106,6 +1377,7 @@
                 p.eliminated = false;
                 p.catchStage = 0;
                 p.catchStageDarts = 0;
+                p.shanghaiHits = {};
             });
             game.turnDarts = [];
             game.halfitUsedTarget = false;
@@ -1152,6 +1424,14 @@
                 game.round += 1;
             }
             game.activeIdx = nextIdx;
+
+            if (game.cfg.mode === 'shanghai' || game.cfg.mode === 'halfit') {
+                if (game.round > 7) {
+                    const winnerIdx = game.players.reduce((best, p, idx, all) =>
+                        p.score > all[best].score ? idx : best, 0);
+                    awardLegWin(winnerIdx);
+                }
+            }
         }
 
         function checkKillerWinner() {
@@ -1162,6 +1442,34 @@
             if (alive.length === 1) {
                 game.activeIdx = alive[0].idx;
                 awardLegWin(alive[0].idx);
+                return true;
+            }
+            return false;
+        }
+
+        function checkCricketWinner() {
+            if (!game || game.cfg.mode !== 'cricket' || game.finished) return false;
+            const req = Number(game.cfg.cricketMarks) || 3;
+            for (let idx = 0; idx < game.players.length; idx++) {
+                const p = game.players[idx];
+                const closed = CRICKET_FIELDS.every(f => (p.marks[f] || 0) >= req);
+                const leads = game.players.every((op, opIdx) =>
+                    opIdx === idx || p.score >= op.score);
+                if (closed && leads) {
+                    game.activeIdx = idx;
+                    awardLegWin(idx);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function checkShanghaiWinner() {
+            if (!game || game.cfg.mode !== 'shanghai' || game.finished) return false;
+            const p = game.players[game.activeIdx];
+            const target = Math.min(7, game.round);
+            if (p.shanghaiHits && p.shanghaiHits[target] && [1, 2, 3].every(v => p.shanghaiHits[target][v])) {
+                awardLegWin(game.activeIdx);
                 return true;
             }
             return false;
@@ -1271,6 +1579,8 @@
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
 
             if (isBust) {
+                p.legDarts += 1;
+                p.setDarts += 1;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
                 p.legPoints -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
                 p.setPoints -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -1314,19 +1624,23 @@
         function renderSpecialPanel() {
             const panel = document.getElementById('input-special-panel');
             const mode = game.cfg.mode;
+            panel.dataset.mode = mode;
+            panel.dataset.inputType = '';
             const p = game.players[game.activeIdx];
 
             if (mode === 'atc') {
+                const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                const locked = dartsUsed >= 3;
                 panel.innerHTML = `
                     <div class="flex items-center justify-between">
                         <span class="text-sm font-black text-white">Around the Clock · ${escapeHtml(p.name)} (Ziel: ${p.atcTarget > 20 ? 'Bull' : p.atcTarget})</span>
-                        <span class="text-xs text-slate-400">Darts im Zug: ${game.turnDarts.length}</span>
+                        <span class="text-xs text-slate-400">Darts übrig: ${Math.max(0, 3 - dartsUsed)}/3</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <button type="button" data-atc="hit" class="rounded-2xl bg-sky-500 hover:bg-sky-400 py-3.5 text-sm font-black text-slate-950">Ziel getroffen</button>
-                        <button type="button" data-atc="double" class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 py-3.5 text-sm font-black text-white">Double (+2)</button>
-                        <button type="button" data-atc="triple" class="rounded-2xl bg-violet-500 hover:bg-violet-400 py-3.5 text-sm font-black text-white">Triple (+3)</button>
-                        <button type="button" data-atc="miss" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3.5 text-sm font-bold text-slate-200">Miss</button>
+                        <button type="button" data-atc="hit" ${locked ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3.5 text-sm font-black text-slate-950">Ziel getroffen</button>
+                        <button type="button" data-atc="double" ${locked ? 'disabled' : ''} class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-40 py-3.5 text-sm font-black text-white">Double (+2)</button>
+                        <button type="button" data-atc="triple" ${locked ? 'disabled' : ''} class="rounded-2xl bg-violet-500 hover:bg-violet-400 disabled:opacity-40 py-3.5 text-sm font-black text-white">Triple (+3)</button>
+                        <button type="button" data-atc="miss" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Miss</button>
                     </div>
                     <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
                 `;
@@ -1350,14 +1664,14 @@
                         <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Aktuelle Aufnahme:</span>
                         ${turnChips}
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                    <div class="cricket-fields grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
                         ${CRICKET_FIELDS.map(f => {
                             const dead = isCricketFieldDead(f);
                             const label = f === 25 ? 'Bull' : String(f);
                             return `
-                                <div class="rounded-2xl bg-slate-900 border border-slate-700 p-2.5 space-y-1.5 ${dead ? 'cricket-dead' : ''}">
-                                    <div class="text-center text-sm font-black text-white">${label} ${dead ? '· ZU' : ''}</div>
-                                    <div class="grid grid-cols-3 gap-1">
+                                <div class="cricket-field rounded-2xl bg-slate-900 border border-slate-700 p-2.5 space-y-1.5 ${dead ? 'cricket-dead' : ''}">
+                                    <div class="cricket-field-title text-center text-sm font-black text-white">${label} ${dead ? '· ZU' : ''}</div>
+                                    <div class="cricket-field-actions grid grid-cols-3 gap-1">
                                         <button type="button" data-cricket-field="${f}" data-cricket-marks="1" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">1×</button>
                                         <button type="button" data-cricket-field="${f}" data-cricket-marks="2" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">2×</button>
                                         <button type="button" data-cricket-field="${f}" data-cricket-marks="3" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">3×</button>
@@ -1373,16 +1687,18 @@
 
             if (mode === 'shanghai') {
                 const target = Math.min(7, game.round);
+                const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                const locked = dartsUsed >= 3;
                 panel.innerHTML = `
                     <div class="flex items-center justify-between">
                         <span class="text-sm font-black text-white">Shanghai · ${escapeHtml(p.name)} (Ziel: ${target})</span>
-                        <span class="text-xs text-slate-400">Darts: ${game.turnDarts.length}</span>
+                        <span class="text-xs text-slate-400">Darts übrig: ${Math.max(0, 3 - dartsUsed)}/3</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <button type="button" data-shanghai="1" class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-3.5 text-sm font-black">Single (${target})</button>
-                        <button type="button" data-shanghai="2" class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-3.5 text-sm font-black">Double (${target * 2})</button>
-                        <button type="button" data-shanghai="3" class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-3.5 text-sm font-black">Triple (${target * 3})</button>
-                        <button type="button" data-shanghai="0" class="rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 py-3.5 text-sm font-bold">Miss</button>
+                        <button type="button" data-shanghai="1" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-3.5 text-sm font-black">Single (${target})</button>
+                        <button type="button" data-shanghai="2" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-3.5 text-sm font-black">Double (${target * 2})</button>
+                        <button type="button" data-shanghai="3" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-3.5 text-sm font-black">Triple (${target * 3})</button>
+                        <button type="button" data-shanghai="0" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold">Miss</button>
                     </div>
                     <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
                 `;
@@ -1392,6 +1708,7 @@
             if (mode === 'halfit') {
                 const target = HALFIT_TARGETS[(game.round - 1) % HALFIT_TARGETS.length];
                 const isSpecial = target === 'D' || target === 'T';
+                panel.dataset.inputType = isSpecial ? 'numpad' : '';
                 const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                 const dartsLeft = Math.max(0, 3 - dartsUsed);
 
@@ -1449,7 +1766,7 @@
                     : '';
                 const actionColsClass = p.killerActive ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2';
                 const opponentsHtml = p.killerActive
-                    ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    ? `<div class="killer-opponents grid grid-cols-2 sm:grid-cols-4 gap-2">
                         ${game.players.map((op, i) => i === game.activeIdx || op.eliminated ? '' : `
                             <button type="button" data-killer-hit="${i}" ${locked ? 'disabled' : ''} class="rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 disabled:opacity-40 py-2.5 text-xs font-black text-amber-200">
                                 Treffer ${escapeHtml(op.name)} (-1)
@@ -1474,7 +1791,7 @@
             }
 
             // Catch 40 (61-100)
-            const target = 61 + (p.catchStage % 40);
+            const target = p.catchStage >= 40 ? 'Abgeschlossen' : 61 + p.catchStage;
             panel.innerHTML = `
                 <div class="flex items-center justify-between">
                     <span class="text-sm font-black text-white">Hasenjagd (Catch 40) · ${escapeHtml(p.name)} (Ziel: ${target})</span>
@@ -1499,7 +1816,7 @@
             ];
 
             grid.innerHTML = rows.map(r => `
-                <div class="space-y-1.5">
+                <div class="darts-board-row space-y-1.5">
                     <div class="text-xs font-bold text-slate-400">${r.title}</div>
                     <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                         ${Array.from({ length: 20 }, (_, i) => i + 1).map(n => `
@@ -1749,6 +2066,7 @@
 
         function bindEvents() {
             document.getElementById('nav-setup-btn').addEventListener('click', requestNavigateToSetup);
+            document.getElementById('match-exit-btn').addEventListener('click', requestNavigateToSetup);
             document.getElementById('nav-rules-btn').addEventListener('click', () => showView('rules'));
             document.getElementById('rules-back-btn').addEventListener('click', requestNavigateToSetup);
             document.getElementById('nav-league-btn').addEventListener('click', () => showView('league'));
@@ -2004,6 +2322,11 @@
 
                 const atcBtn = e.target.closest('[data-atc]');
                 if (atcBtn) {
+                    const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                    if (dartsUsed >= 3) {
+                        showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
+                        return;
+                    }
                     pushUndo();
                     const act = atcBtn.dataset.atc;
                     const step = act === 'triple' ? 3 : act === 'double' ? 2 : act === 'hit' ? 1 : 0;
@@ -2016,7 +2339,7 @@
                             return;
                         }
                     }
-                    game.turnDarts.push({ label: act, pts: step });
+                    game.turnDarts.push({ label: act, pts: step, darts: 1 });
                     renderMatch();
                     return;
                 }
@@ -2040,17 +2363,35 @@
                         p.score += overflow * field;
                     }
                     game.turnDarts.push({ label: `${field === 25 ? 'Bull' : field}×${marks}`, pts: marks, darts: 1 });
+                    if (checkCricketWinner()) {
+                        renderMatch();
+                        return;
+                    }
                     renderMatch();
                     return;
                 }
 
                 const sBtn = e.target.closest('[data-shanghai]');
                 if (sBtn) {
+                    const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
+                    if (dartsUsed >= 3) {
+                        showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
+                        return;
+                    }
                     pushUndo();
                     const mult = Number(sBtn.dataset.shanghai);
                     const target = Math.min(7, game.round);
                     p.score += mult * target;
-                    game.turnDarts.push({ label: mult ? `${mult}×${target}` : 'Miss', pts: mult * target });
+                    game.turnDarts.push({ label: mult ? `${mult}×${target}` : 'Miss', pts: mult * target, darts: 1 });
+                    if (mult > 0) {
+                        p.shanghaiHits = p.shanghaiHits || {};
+                        p.shanghaiHits[target] = p.shanghaiHits[target] || {};
+                        p.shanghaiHits[target][mult] = true;
+                    }
+                    if (checkShanghaiWinner()) {
+                        renderMatch();
+                        return;
+                    }
                     renderMatch();
                     return;
                 }
@@ -2085,11 +2426,18 @@
                 if (e.target.closest('[data-halfit-numpad-ok]')) {
                     pushUndo();
                     const val = Number(numpadBuffer || '0');
+                    if (val > 180) {
+                        showToast('Maximal 180 Punkte pro Aufnahme.', true);
+                        return;
+                    }
                     if (val === 0) {
                         p.score = Math.ceil(p.score / 2);
                     } else {
                         p.score += val;
                     }
+                    game.turnDarts.push({ label: val === 0 ? 'Miss' : `${val} Pkt`, pts: val, darts: 3 });
+                    game.halfitUsedTarget = true;
+                    numpadBuffer = '';
                     advanceTurn();
                     renderMatch();
                     return;
@@ -2168,8 +2516,15 @@
                     if (d === 2) p.score += 3;
                     else if (d === 3) p.score += 2;
                     else if (d >= 4) p.score += 1;
+                    p.catchStageDarts = d === 0 ? 0 : (d >= 4 ? 6 : d);
                     p.catchStage += 1;
-                    p.catchStageDarts = 0;
+                    if (p.catchStage >= 40) {
+                        const winnerIdx = game.players.reduce((best, player, idx, all) =>
+                            player.score > all[best].score ? idx : best, 0);
+                        awardLegWin(winnerIdx);
+                        renderMatch();
+                        return;
+                    }
                     renderMatch();
                 }
             });
