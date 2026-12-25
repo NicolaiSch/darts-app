@@ -600,6 +600,16 @@
                         </select>
                     </div>
 
+                    <div class="flex items-end">
+                        <label class="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 w-full cursor-pointer">
+                            <input id="cfg-caller-enabled" type="checkbox" class="h-4 w-4 rounded accent-sky-400">
+                            <span>
+                                <span class="block text-sm font-bold text-slate-200">Caller (English, X01)</span>
+                                <span class="block text-[11px] text-slate-400">Ansagen mit mehr Nachdruck bei hohen Scores</span>
+                            </span>
+                        </label>
+                    </div>
+
                     <div>
                         <label for="cfg-sets" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Sets zum Sieg</label>
                         <input id="cfg-sets" type="number" min="1" max="15" value="1" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
@@ -1010,6 +1020,7 @@
                     cricketMarks: 3,
                     killerNumbers: {},
                     inputStyle: 'numpad',
+                    callerEnabled: true,
                     setsToWin: 1,
                     legsPerSet: 1,
                     leagueEnabled: false,
@@ -1331,8 +1342,64 @@
             return route;
         }
 
+        function numberToEnglish(number) {
+            const smallNumbers = [
+                'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+                'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+                'seventeen', 'eighteen', 'nineteen'
+            ];
+            const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+            if (number < 20) return smallNumbers[number];
+            if (number < 100) {
+                const remainder = number % 10;
+                return `${tens[Math.floor(number / 10)]}${remainder ? `-${smallNumbers[remainder]}` : ''}`;
+            }
+
+            const remainder = number % 100;
+            return `${smallNumbers[Math.floor(number / 100)]} hundred${remainder ? ` and ${numberToEnglish(remainder)}` : ''}`;
+        }
+
+        function announceX01Visit(score, isBust = false) {
+            if (state.cfg.callerEnabled === false) return;
+            if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+                if (!announceX01Visit.supportWarningShown) {
+                    announceX01Visit.supportWarningShown = true;
+                    showToast('Dieser Browser unterstützt keine Sprachausgabe.', true);
+                }
+                return;
+            }
+
+            const enthusiasm = isBust ? 0 : score >= 180 ? 3 : score >= 140 ? 2 : score >= 100 ? 1 : 0;
+            const phrase = isBust
+                ? 'Bust!'
+                : score === 0
+                    ? 'No score.'
+                    : `${numberToEnglish(score)}${enthusiasm ? '!' : '.'}`;
+            const utterance = new SpeechSynthesisUtterance(phrase);
+            const voices = window.speechSynthesis.getVoices();
+            const englishVoice = voices.find(voice => /^en-gb$/i.test(voice.lang))
+                || voices.find(voice => /^en/i.test(voice.lang));
+
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+                utterance.lang = englishVoice.lang;
+            } else {
+                utterance.lang = 'en-GB';
+            }
+
+            utterance.pitch = [0.78, 0.92, 1.08, 1.28][enthusiasm];
+            utterance.rate = [0.9, 0.96, 1.02, 1.08][enthusiasm];
+            utterance.volume = 1;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+
         function showView(view) {
             currentView = view;
+            if (view !== 'match' && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
             document.body.classList.toggle('match-active', view === 'match');
             document.getElementById('view-setup').classList.toggle('hidden', view !== 'setup');
             document.getElementById('view-rules').classList.toggle('hidden', view !== 'rules');
@@ -1448,6 +1515,7 @@
             document.getElementById('cfg-x01-out').value = cfg.x01Out;
             document.getElementById('cfg-cricket-marks').value = String(cfg.cricketMarks);
             document.getElementById('cfg-input-style').value = cfg.inputStyle;
+            document.getElementById('cfg-caller-enabled').checked = cfg.callerEnabled !== false;
             document.getElementById('cfg-sets').value = String(cfg.setsToWin);
             document.getElementById('cfg-legs').value = String(cfg.legsPerSet);
             document.getElementById('cfg-league').checked = Boolean(cfg.leagueEnabled);
@@ -2041,6 +2109,7 @@
             const p = game.players[game.activeIdx];
             const nextScore = p.score - val;
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
+            announceX01Visit(val, isBust);
 
             if (!isBust) {
                 p.score = nextScore;
@@ -2080,6 +2149,7 @@
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
 
             if (isBust) {
+                announceX01Visit(0, true);
                 p.legDarts += 1;
                 p.setDarts += 1;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -2101,6 +2171,7 @@
 
             if (nextScore === 0) {
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                announceX01Visit(sum);
                 triggerSub26IfNeeded(sum);
                 awardLegWin(game.activeIdx);
             }
@@ -2111,6 +2182,7 @@
         function confirmDartsTurn() {
             if (!game || game.finished || !isX01Mode()) return;
             const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+            announceX01Visit(sum);
             triggerSub26IfNeeded(sum);
             pushUndo();
             advanceTurn();
@@ -2708,6 +2780,14 @@
 
             document.getElementById('cfg-input-style').addEventListener('change', e => {
                 state.cfg.inputStyle = e.target.value;
+                saveState();
+            });
+
+            document.getElementById('cfg-caller-enabled').addEventListener('change', e => {
+                state.cfg.callerEnabled = e.target.checked;
+                if (!state.cfg.callerEnabled && 'speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
                 saveState();
             });
 
