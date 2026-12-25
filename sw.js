@@ -1,4 +1,4 @@
-const CACHE_NAME = 'darts-by-nico-v1.3.0';
+const CACHE_NAME = 'darts-by-nico-v2.0.0';
 const APP_SHELL = ['./', './manifest.webmanifest', './icon.svg'];
 const OPTIONAL_ASSETS = [
     new Request('https://cdn.tailwindcss.com/', { mode: 'no-cors' }),
