@@ -4,16 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darts by Nico</title>
-    <meta name="theme-color" content="#020617">
+    <meta name="theme-color" content="#0e1114">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./icon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{
+        slate:{700:'#3a424d',800:'#252b33',900:'#1b2027',950:'#0e1114'},
+        sky:{100:'#e3f7ee',200:'#c4eedc',300:'#7fdcb4',400:'#34c48a',500:'#1fa971'},
+        emerald:{300:'#7fdcb4',400:'#34c48a',500:'#1fa971'},
+        rose:{400:'#ee6a6e',500:'#e5484d'}}}}}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: dark;
@@ -212,7 +217,7 @@
                 flex: 0 0 auto;
                 grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
                 gap: 0.3rem;
-                max-height: 20dvh;
+                max-height: 28dvh;
                 overflow-y: auto;
             }
             body.match-active #scoreboard-grid > div {
@@ -225,7 +230,7 @@
                 font-size: 1.25rem;
             }
             body.match-active #scoreboard-grid > div > div:nth-child(3) {
-                display: none;
+                display: flex; margin-top: 0; font-size: .65rem;
             }
             body.match-active #turn-summary-card {
                 flex: 0 0 auto;
@@ -367,7 +372,7 @@
             }
             body.iphone-16-pro.match-active #scoreboard-grid {
                 grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-                max-height: 18dvh;
+                max-height: 26dvh;
             }
             body.iphone-16-pro.match-active #input-numpad-panel button,
             body.iphone-16-pro.match-active #input-special-panel button {
@@ -476,6 +481,29 @@
                 align-content: stretch;
             }
         }
+    body { background:#0e1114; }
+        .glass-card { background:#171b20; border-color:#2a3038; backdrop-filter:none; border-radius:1rem !important; }
+        .board-mark { width:2.5rem; height:2.5rem; flex:none; border-radius:50%; box-shadow:0 0 0 3px #2a3038;
+            background:radial-gradient(circle,#e5484d 0 14%,#1fa971 0 28%,transparent 0), repeating-conic-gradient(from -9deg,#0e1114 0 18deg,#f4eddc 0 36deg); }
+        h1, #numpad-display, #winner-name, .score-num { font-family:'Barlow Condensed',Inter,sans-serif; }
+        .score-num { font-size:3.5rem; line-height:1; color:#f4eddc; }
+        .player-active { border-color:#1fa971 !important; box-shadow:inset 0 4px 0 #1fa971; background:#1a2420; }
+        .mode-tile.active { border-color:#1fa971; background:#16302a; box-shadow:0 0 0 1px #1fa971; }
+        :focus-visible { outline-color:#f4eddc; }
+        #app button:active:not(:disabled) { transform:scale(.97); }
+        #checkout-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:.45rem .6rem; border-radius:1rem; background:#e5484d; color:#fff; font-weight:800; }
+        #checkout-bar span { flex:1; }
+        #checkout-bar button { background:#f4eddc; color:#0e1114; padding:.45rem .7rem; border-radius:.7rem; font-size:.8rem; font-weight:800; }
+        #quick-scores { display:grid; grid-template-columns:repeat(4,1fr); gap:.35rem; }
+        #quick-scores button { background:#252b33; border:1px solid #3a424d; border-radius:.7rem; color:#f4eddc; font-weight:800; padding:.4rem; }
+        #quick-scores button:disabled { opacity:.35; }
+        .stat-table { width:100%; border-collapse:collapse; font-size:.75rem; }
+        .stat-table th, .stat-table td { padding:.3rem .45rem; border-bottom:1px solid #2a3038; text-align:right; white-space:nowrap; }
+        .stat-table th:first-child { text-align:left; color:#9aa3ad; }
+        @media (max-width:640px) {
+            body.match-active #scoreboard-grid > div > div.score-num { font-size:2.5rem; }
+            body.match-active #quick-scores button { min-height:2.1rem; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
@@ -483,9 +511,7 @@
         <!-- Kopfzeile -->
         <header class="glass-card rounded-3xl px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-sky-500/20">
-                    D
-                </div>
+                <div class="board-mark" aria-hidden="true"></div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Darts by Nico</h1>
                     <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer · <span data-app-version>v2.0.0</span></p>
@@ -667,6 +693,12 @@
                 </div>
             </div>
 
+            <details class="glass-card p-4 sm:p-5">
+                <summary class="cursor-pointer text-sm font-extrabold text-white">Spielerstatistik</summary>
+                <div id="stats-table" class="mt-3 overflow-x-auto"></div>
+                <button id="reset-stats-btn" type="button" class="mt-3 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-2 text-xs font-bold text-rose-200">Statistik zurücksetzen</button>
+            </details>
+
             <!-- Untere Startleiste -->
             <div class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <label for="cfg-iphone-16-pro" class="flex items-center gap-2.5 rounded-2xl bg-slate-900/70 border border-slate-700/80 px-3.5 py-3 sm:flex-1">
@@ -676,7 +708,7 @@
                         <span class="block text-[11px] leading-snug text-slate-400">Spielansicht für 402 × 874 px optimieren</span>
                     </span>
                 </label>
-                <button id="start-match-btn" type="button" class="w-full rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:from-emerald-300 hover:to-sky-300 px-6 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition">
+                <button id="start-match-btn" type="button" class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-6 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition">
                     Match Starten
                 </button>
                 <button id="setup-league-btn" type="button" class="hidden sm:w-auto rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 px-6 py-3.5 text-sm font-extrabold text-amber-200 transition">
@@ -726,6 +758,8 @@
                 </div>
             </div>
 
+            <div id="checkout-bar" class="hidden"></div>
+
             <!-- Numpad-Eingabe (X01) -->
             <div id="input-numpad-panel" class="glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-2.5 sm:space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -738,6 +772,7 @@
                     <span id="numpad-display" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</span>
                 </div>
 
+                <div id="quick-scores" aria-label="Häufigste Würfe"></div>
                 <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
                     <button type="button" data-num="1" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">1</button>
                     <button type="button" data-num="2" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">2</button>
@@ -802,7 +837,7 @@
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Half-It</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Start mit 40 Punkten. Die Zielsequenz lautet 15, 16, Double, 17, 18, Triple, Bull. Bei Zahlenzielen ist pro Aufnahme nur eine Auswahl (1×–9×, max. 3 Darts) möglich; Miss halbiert den Punktestand (aufgerundet).</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Start mit 40 Punkten. Die Zielsequenz lautet 15, 16, Double, 17, 18, Triple, Bull. Bei Zahlenzielen ist pro Aufnahme nur eine Auswahl (1×–9×, bei Bull max. 6×) möglich; Miss halbiert den Punktestand (aufgerundet).</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Killer</h3>
@@ -921,13 +956,14 @@
 
     <!-- Modal: Match-Sieger -->
     <div id="winner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="winner-anim glass-card rounded-3xl max-w-md w-full p-7 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20" role="dialog" aria-modal="true" aria-labelledby="winner-name" aria-describedby="winner-subtitle" tabindex="-1">
+        <div class="winner-anim glass-card rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20" role="dialog" aria-modal="true" aria-labelledby="winner-name" aria-describedby="winner-subtitle" tabindex="-1">
             <div class="trophy-anim text-6xl select-none">🏆</div>
             <div class="space-y-1.5">
                 <div class="text-xs font-black uppercase tracking-widest text-emerald-300">Match gewonnen</div>
                 <h3 id="winner-name" class="text-3xl sm:text-4xl font-black text-white tracking-tight"></h3>
                 <p id="winner-subtitle" class="text-sm font-semibold text-slate-300"></p>
             </div>
+            <div id="winner-stats" class="overflow-x-auto"></div>
             <button id="winner-ok-btn" type="button" class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/25 transition">
                 OK
             </button>
@@ -936,7 +972,7 @@
 
     <script>
     (() => {
-        const APP_VERSION = '2.0.0';
+        const APP_VERSION = '2.1.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -1030,6 +1066,7 @@
                 players: ['Nico', 'Alex'],
                 roster: ['Nico', 'Alex', 'Max', 'Lisa'],
                 league: {},
+                stats: {},
                 leagueSchedule: {
                     format: 'double',
                     players: [],
@@ -1485,6 +1522,7 @@
                 </li>
             `).join('');
 
+            renderStats();
             const rosterEl = document.getElementById('saved-roster');
             rosterEl.innerHTML = roster.map(name => {
                 const active = players.includes(name);
@@ -1816,6 +1854,120 @@
             renderMatch();
         }
 
+        const SCORES = new Set([25, 50]);
+        const DOUBLES = new Set([50]);
+        for (let n = 1; n <= 20; n++) { [n, 2 * n, 3 * n].forEach(v => SCORES.add(v)); DOUBLES.add(2 * n); }
+
+        function minDarts(score, doubleOut) {
+            const last = doubleOut ? DOUBLES : SCORES, all = [...SCORES];
+            if (last.has(score)) return 1;
+            if (all.some(a => last.has(score - a))) return 2;
+            return all.some(a => all.some(b => last.has(score - a - b))) ? 3 : 0;
+        }
+
+        const stOf = p => p.st || (p.st = { pts: 0, darts: 0, best: 0, t60: 0, t100: 0, t140: 0, t180: 0, co: 0, bl: 0, marks: 0, turns: 0, freq: {} });
+        const num = v => Number(v) || 0;
+        const mpr = a => num(a.turns) ? (num(a.marks) / num(a.turns)).toFixed(2) : '–';
+
+        function recordTurn(p, pts, darts, finish = false) {
+            const s = stOf(p);
+            s.pts += pts;
+            s.darts += darts;
+            s.best = Math.max(s.best, pts);
+            const tier = pts === 180 ? 't180' : pts >= 140 ? 't140' : pts >= 100 ? 't100' : pts >= 60 ? 't60' : '';
+            if (tier) s[tier] += 1;
+            if (finish) {
+                s.co = Math.max(s.co, pts);
+                s.bl = s.bl ? Math.min(s.bl, p.legDarts) : p.legDarts;
+            } else if (pts > 0) {
+                s.freq[pts] = (s.freq[pts] || 0) + 1;
+            }
+        }
+
+        function saveMatchStats() {
+            const mode = game.cfg.mode;
+            state.stats = state.stats || {};
+            game.players.forEach(p => {
+                const a = state.stats[p.name] || (state.stats[p.name] = { matches: 0, wins: 0, freq: {} });
+                const s = stOf(p);
+                a.matches += 1;
+                if (p.name === game.winner) a.wins += 1;
+                ['pts', 'darts', 't60', 't100', 't140', 't180', 'marks', 'turns'].forEach(k => { a[k] = num(a[k]) + s[k]; });
+                a.best = Math.max(num(a.best), s.best);
+                a.co = Math.max(num(a.co), s.co);
+                if (isX01Mode() && s.bl) a['bl' + mode] = a['bl' + mode] ? Math.min(a['bl' + mode], s.bl) : s.bl;
+                a.freq = a.freq || {};
+                Object.entries(s.freq).forEach(([k, v]) => { a.freq[k] = num(a.freq[k]) + v; });
+            });
+            saveState();
+        }
+
+        function topScores(p) {
+            const freq = { ...((state.stats || {})[p.name] || {}).freq };
+            Object.entries(stOf(p).freq).forEach(([k, v]) => { freq[k] = num(freq[k]) + v; });
+            const top = Object.keys(freq).sort((a, b) => freq[b] - freq[a]).map(Number).filter(v => v > 0 && v <= 180).slice(0, 4);
+            [60, 45, 41, 26].forEach(v => { if (top.length < 4 && !top.includes(v)) top.push(v); });
+            return top;
+        }
+
+        function renderAssist() {
+            const bar = document.getElementById('checkout-bar');
+            const p = game.players[game.activeIdx];
+            const dbl = game.cfg.x01Out === 'double';
+            const left = game.cfg.inputStyle === 'darts' ? 3 - game.turnDarts.length : 3;
+            const min = isX01Mode() && !game.finished ? minDarts(p.score, dbl) : 0;
+            const show = min > 0 && min <= left;
+            bar.classList.toggle('hidden', !show);
+            bar.innerHTML = show ? `<span>Checkout ${p.score}</span>` + [1, 2, 3].filter(d => d >= min && d <= left)
+                .map(d => `<button type="button" data-co="${d}">mit ${d} Dart${d > 1 ? 's' : ''}</button>`).join('') : '';
+            document.getElementById('quick-scores').innerHTML = isX01Mode() ? topScores(p)
+                .map(v => `<button type="button" data-q="${v}" ${p.score - v < (dbl ? 2 : 1) ? 'disabled' : ''}>${v}</button>`).join('') : '';
+        }
+
+        function checkout(d) {
+            if (!game || game.finished || !isX01Mode()) return;
+            const p = game.players[game.activeIdx];
+            if (game.cfg.inputStyle !== 'darts') {
+                numpadBuffer = String(p.score);
+                submitNumpadTurn(d);
+                numpadBuffer = '';
+                renderMatch();
+                return;
+            }
+            pushUndo();
+            const rest = p.score;
+            const sum = rest + game.turnDarts.reduce((t, x) => t + x.pts, 0);
+            p.score = 0;
+            p.legPoints += rest;
+            p.setPoints += rest;
+            p.legDarts += d;
+            p.setDarts += d;
+            recordTurn(p, sum, game.turnDarts.length + d, true);
+            awardLegWin(game.activeIdx);
+            renderMatch();
+        }
+
+        function renderWinnerStats() {
+            const rows = [['Legs', p => num(game.matchLegs[p.name])]];
+            if (isX01Mode()) rows.push(
+                ['Match Ø', p => calcAvg(stOf(p).pts, stOf(p).darts)],
+                ['Höchste Aufnahme', p => stOf(p).best],
+                ['60+', p => stOf(p).t60], ['100+', p => stOf(p).t100], ['140+', p => stOf(p).t140], ['180', p => stOf(p).t180],
+                ['Höchstes Checkout', p => stOf(p).co || '–'],
+                ['Bestes Leg (Darts)', p => stOf(p).bl || '–']);
+            if (game.cfg.mode === 'cricket') rows.push(['Marks pro Runde', p => mpr(stOf(p))]);
+            document.getElementById('winner-stats').innerHTML = `<table class="stat-table"><tr><th></th>${game.players.map(p => `<th>${escapeHtml(p.name)}</th>`).join('')}</tr>${rows
+                .map(([label, f]) => `<tr><th>${label}</th>${game.players.map(p => `<td>${f(p)}</td>`).join('')}</tr>`).join('')}</table>`;
+        }
+
+        function renderStats() {
+            const rows = Object.entries(state.stats || {});
+            const head = ['Spieler', 'Spiele', 'Siege', 'Ø', 'Best', '100+', '140+', '180', 'Checkout', 'Leg 501', 'Leg 301', 'Marks/R.'];
+            document.getElementById('stats-table').innerHTML = rows.length
+                ? `<table class="stat-table"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(([name, a]) => `<tr><th>${escapeHtml(name)}</th>${[num(a.matches), num(a.wins), calcAvg(num(a.pts), num(a.darts)), num(a.best), num(a.t100), num(a.t140), num(a.t180), num(a.co) || '–', num(a.bl501) || '–', num(a.bl301) || '–', mpr(a)].map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table>`
+                : '<p class="text-xs text-slate-400">Noch keine Daten. Die Statistik entsteht nach dem ersten beendeten Match.</p>';
+        }
+
         function calcAvg(pts, darts) {
             if (!darts) return '0.0';
             return ((pts / darts) * 3).toFixed(1);
@@ -1844,6 +1996,7 @@
                 const winnerMatchLegs = game.matchLegs[winner.name] || 0;
                 const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
                 game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
+                saveMatchStats();
                 if (game.cfg.leagueEnabled) {
                     ensureLeague(winner.name);
                     const winRow = state.league[winner.name];
@@ -2013,6 +2166,7 @@
             if (!modal || !nameEl || !subEl) return;
             nameEl.textContent = winner.name;
             subEl.textContent = `${winner.sets} von ${game.cfg.setsToWin} Sets gewonnen`;
+            renderWinnerStats();
             openModal('winner-modal', '#winner-ok-btn');
         }
 
@@ -2043,7 +2197,7 @@
             }
         }
 
-        function submitNumpadTurn() {
+        function submitNumpadTurn(darts = 3) {
             if (!game || game.finished || !isX01Mode()) return;
             const val = Number(numpadBuffer || '0');
             if (val > 180) {
@@ -2059,9 +2213,10 @@
             if (!isBust) {
                 p.score = nextScore;
                 p.legPoints += val;
-                p.legDarts += 3;
+                p.legDarts += darts;
                 p.setPoints += val;
-                p.setDarts += 3;
+                p.setDarts += darts;
+                recordTurn(p, val, darts, nextScore === 0);
                 triggerSub26IfNeeded(val);
 
                 if (nextScore === 0) {
@@ -2072,6 +2227,7 @@
             } else {
                 p.legDarts += 3;
                 p.setDarts += 3;
+                recordTurn(p, 0, 3);
                 showToast(`Bust bei ${p.name}!`, true);
             }
 
@@ -2094,6 +2250,7 @@
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
 
             if (isBust) {
+                recordTurn(p, 0, game.turnDarts.length + 1);
                 p.legDarts += 1;
                 p.setDarts += 1;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -2116,6 +2273,7 @@
             if (nextScore === 0) {
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
                 triggerSub26IfNeeded(sum);
+                recordTurn(p, sum, game.turnDarts.length, true);
                 awardLegWin(game.activeIdx);
             }
 
@@ -2127,6 +2285,7 @@
             const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
             triggerSub26IfNeeded(sum);
             pushUndo();
+            if (game.turnDarts.length) recordTurn(game.players[game.activeIdx], sum, game.turnDarts.length);
             advanceTurn();
             renderMatch();
         }
@@ -2186,10 +2345,10 @@
                             return `
                                 <div class="cricket-field rounded-2xl bg-slate-900 border border-slate-700 p-2.5 space-y-1.5 ${dead ? 'cricket-dead' : ''}">
                                     <div class="cricket-field-title text-center text-sm font-black text-white">${label} ${dead ? '· ZU' : ''}</div>
-                                    <div class="cricket-field-actions grid grid-cols-3 gap-1">
+                                    <div class="cricket-field-actions grid ${f === 25 ? 'grid-cols-2' : 'grid-cols-3'} gap-1">
                                         <button type="button" data-cricket-field="${f}" data-cricket-marks="1" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">1×</button>
                                         <button type="button" data-cricket-field="${f}" data-cricket-marks="2" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">2×</button>
-                                        <button type="button" data-cricket-field="${f}" data-cricket-marks="3" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">3×</button>
+                                        ${f === 25 ? '' : `<button type="button" data-cricket-field="${f}" data-cricket-marks="3" ${locked ? 'disabled' : ''} class="rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-1.5 text-xs font-black">3×</button>`}
                                     </div>
                                 </div>
                             `;
@@ -2232,11 +2391,11 @@
                     panel.innerHTML = `
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-black text-white">Half-It · ${escapeHtml(p.name)} (Ziel: ${target})</span>
-                            <span class="text-xs text-slate-400">1×–9× Treffer</span>
+                            <span class="text-xs text-slate-400">1×–${target === 'BULL' ? 6 : 9}× Treffer</span>
                         </div>
                         <div class="grid grid-cols-5 gap-2">
-                            ${[1,2,3,4,5,6,7,8,9].map(n => {
-                                const neededDarts = Math.ceil(n / 3);
+                            ${Array.from({ length: target === 'BULL' ? 6 : 9 }, (_, i) => i + 1).map(n => {
+                                const neededDarts = Math.ceil(n / (target === 'BULL' ? 2 : 3));
                                 const tooManyDarts = neededDarts > dartsLeft;
                                 return `
                                     <button type="button" data-halfit-hits="${n}" ${locked || tooManyDarts ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3 text-sm font-black text-slate-950">${n}×</button>
@@ -2421,10 +2580,9 @@
                             <span class="text-xs sm:text-base font-extrabold text-white truncate">${escapeHtml(p.name)}</span>
                             <span class="text-[10px] sm:text-xs font-bold text-slate-400 shrink-0">S:${p.sets} L:${p.legs}</span>
                         </div>
-                        <div class="mt-1 sm:mt-2 text-2xl sm:text-3xl font-black text-white tabular-nums leading-tight">${p.score}</div>
-                        <div class="mt-1 sm:mt-2 flex items-center justify-between text-[10px] sm:text-xs text-slate-400">
-                            <span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span>
-                            <span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>
+                        <div class="score-num mt-1 font-bold tabular-nums">${p.score}</div>
+                        <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[11px] sm:text-xs text-slate-400">
+                            ${isX01 ? `<span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span><span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>` : game.cfg.mode === 'cricket' ? `<span>Marks/Runde ${mpr(stOf(p))}</span>` : ''}
                         </div>
                         ${cricketMini}
                         ${killerMini}
@@ -2462,6 +2620,7 @@
                 bindNumpadButtons();
                 updateNumpadLivePreview();
             }
+            renderAssist();
             saveState();
         }
 
@@ -2920,7 +3079,20 @@
             });
 
             bindNumpadButtons();
-            document.getElementById('numpad-ok-btn').addEventListener('click', submitNumpadTurn);
+            document.getElementById('numpad-ok-btn').addEventListener('click', () => submitNumpadTurn());
+            document.getElementById('quick-scores').addEventListener('click', e => {
+                const btn = e.target.closest('[data-q]');
+                if (!btn || !game || game.finished) return;
+                numpadBuffer = btn.dataset.q;
+                submitNumpadTurn();
+            });
+            document.getElementById('checkout-bar').addEventListener('click', e => {
+                const btn = e.target.closest('[data-co]');
+                if (btn) checkout(Number(btn.dataset.co));
+            });
+            document.getElementById('reset-stats-btn').addEventListener('click', () => requestConfirmation(
+                'Statistik zurücksetzen?', 'Alle Spielerstatistiken werden gelöscht.', 'Zurücksetzen',
+                () => { state.stats = {}; saveState(); renderStats(); }));
 
             document.getElementById('darts-board-grid').addEventListener('click', e => {
                 const btn = e.target.closest('[data-dart-mult]');
@@ -2946,6 +3118,7 @@
 
                 if (e.target.closest('[data-special-ok]')) {
                     pushUndo();
+                    if (game.cfg.mode === 'cricket' && !game.turnDarts.length) stOf(p).turns += 1;
                     advanceTurn();
                     renderMatch();
                     return;
@@ -2993,6 +3166,8 @@
                     if (overflow > 0 && game.players.some((op, i) => i !== game.activeIdx && (op.marks[field] || 0) < req)) {
                         p.score += overflow * field;
                     }
+                    stOf(p).marks += marks;
+                    if (!game.turnDarts.length) stOf(p).turns += 1;
                     game.turnDarts.push({ label: `${field === 25 ? 'Bull' : field}×${marks}`, pts: marks, darts: 1 });
                     if (checkCricketWinner()) {
                         renderMatch();
@@ -3032,7 +3207,8 @@
                     const hits = Number(hBtn.dataset.halfitHits);
                     const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                     const dartsLeft = Math.max(0, 3 - dartsUsed);
-                    const neededDarts = hits === 0 ? dartsLeft : Math.ceil(hits / 3);
+                    const perDart = HALFIT_TARGETS[(game.round - 1) % HALFIT_TARGETS.length] === 'BULL' ? 2 : 3;
+                    const neededDarts = hits === 0 ? dartsLeft : Math.ceil(hits / perDart);
 
                     if (game.halfitUsedTarget || dartsLeft <= 0 || neededDarts > dartsLeft) {
                         showToast('Maximal 3 Darts pro Aufnahme bei Half-It.', true);
