@@ -7,9 +7,10 @@
     <meta name="theme-color" content="#0e1114">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="./icon.svg">
+    <meta name="apple-mobile-web-app-title" content="Darts Nico">
+    <link rel="manifest" id="app-manifest">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23020617%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22176%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%2224%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22116%22%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%2222%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%2256%22%20fill%3D%22%2322c55e%22/%3E%0A%20%20%3Cpath%20d%3D%22M288%20224%20394%20118l-32%20119-75%2075-30-30%2075-75%20119-32Z%22%20fill%3D%22%23f8fafc%22/%3E%0A%20%20%3Cpath%20d%3D%22m257%20255%2030%2030%22%20stroke%3D%22%23020617%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -491,6 +492,7 @@
         .stat-table th, .stat-table td { padding:.3rem .45rem; border-bottom:1px solid #2a3038; text-align:right; white-space:nowrap; }
         .stat-table th:first-child { text-align:left; color:#9aa3ad; }
         body.bot-turn :is(#input-numpad-panel, #input-darts-panel, #checkout-bar, #input-toggle-btn) { opacity:.4; pointer-events:none; }
+        @media (prefers-reduced-motion:no-preference) { #setup-config { animation:slide-in .18s ease-out; } @keyframes slide-in { from { transform:translateX(24px); opacity:0; } } }
         @media (max-width:640px) and (max-height:699px) {
             #checkout-bar { padding:.25rem .4rem; font-size:.75rem; }
             #checkout-bar button { padding:.25rem .5rem; font-size:.7rem; }
@@ -852,6 +854,9 @@ height: calc(var(--spacing) * 3.5);
 .h-4 {
 height: calc(var(--spacing) * 4);
 }
+.h-11 {
+height: calc(var(--spacing) * 11);
+}
 .h-auto {
 height: auto;
 }
@@ -872,6 +877,9 @@ width: calc(var(--spacing) * 4);
 }
 .w-5 {
 width: calc(var(--spacing) * 5);
+}
+.w-11 {
+width: calc(var(--spacing) * 11);
 }
 .w-16 {
 width: calc(var(--spacing) * 16);
@@ -1452,6 +1460,10 @@ line-height: var(--tw-leading, var(--text-lg--line-height));
 font-size: var(--text-sm);
 line-height: var(--tw-leading, var(--text-sm--line-height));
 }
+.text-xl {
+font-size: var(--text-xl);
+line-height: var(--tw-leading, var(--text-xl--line-height));
+}
 .text-xs {
 font-size: var(--text-xs);
 line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -1902,9 +1914,6 @@ grid-template-columns: repeat(4, minmax(0, 1fr));
 .lg\:grid-cols-7 {
 grid-template-columns: repeat(7, minmax(0, 1fr));
 }
-.lg\:grid-cols-9 {
-grid-template-columns: repeat(9, minmax(0, 1fr));
-}
 }
 *, ::after, ::before, ::backdrop {
 border-color: #e5e7eb;
@@ -2205,26 +2214,18 @@ inherits: false;
 
         <!-- SETUP-ANSICHT -->
         <section id="view-setup" class="space-y-5">
+            <div id="setup-select" class="space-y-5">
             <!-- Spielmodus & Regeln -->
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-base sm:text-lg font-extrabold text-white">Spielmodus &amp; Regeln</h2>
-                    <span class="text-xs font-semibold text-slate-400">Wähle zuerst einen Modus</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">Spiel auswählen</h2>
                 </div>
 
                 <!-- Spielmodi nebeneinander -->
-                <div id="mode-tiles" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-2.5">
-                    <button type="button" data-mode="501" class="mode-tile active rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
-                        <div class="text-sm font-black text-white">501</div>
-                        <div class="text-[11px] text-slate-400">X01</div>
-                    </button>
-                    <button type="button" data-mode="301" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
-                        <div class="text-sm font-black text-white">301</div>
-                        <div class="text-[11px] text-slate-400">X01</div>
-                    </button>
-<button type="button" data-mode="701" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
-                        <div class="text-sm font-black text-white">701</div>
-                        <div class="text-[11px] text-slate-400">X01</div>
+                <div id="mode-tiles" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                    <button type="button" data-mode="x01" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
+                        <div class="text-sm font-black text-white">X01</div>
+                        <div class="text-[11px] text-slate-400">301 · 501 · 701</div>
                     </button>
                     <button type="button" data-mode="atc" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
                         <div class="text-sm font-black text-white">ATC</div>
@@ -2251,20 +2252,37 @@ inherits: false;
                         <div class="text-[11px] text-slate-400">61–100</div>
                     </button>
                 </div>
+            </div>
 
-                <div id="cfg-settings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div>
-                        <label for="cfg-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Modus</label>
-                        <select id="cfg-mode" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
-                            <option value="501">501</option>
-                            <option value="301">301</option>
-                        <option value="701">701</option>
-                            <option value="atc">Around the Clock (ATC)</option>
-                            <option value="cricket">Cricket</option>
-                            <option value="shanghai">Shanghai</option>
-                            <option value="halfit">Half-It</option>
-                            <option value="killer">Killer</option>
-                            <option value="catch40">Hasenjagd (Catch 40)</option>
+            <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-extrabold text-white">Datensicherung</h2>
+                    <p class="text-xs text-slate-400">Spieler, Liga und Einstellungen als Datei sichern oder wiederherstellen.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="export-data-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-100">Sicherung exportieren</button>
+                    <button id="import-data-btn" type="button" class="rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3.5 py-2 text-xs font-bold text-sky-200">Sicherung importieren</button>
+                    <input id="import-data-file" type="file" accept="application/json,.json" aria-label="Sicherungsdatei auswählen" tabindex="-1" class="sr-only">
+                </div>
+            </div>
+
+            <details class="glass-card p-4 sm:p-5">
+                <summary class="cursor-pointer text-sm font-extrabold text-white">Spielerstatistik</summary>
+                <div id="stats-table" class="mt-3 overflow-x-auto"></div>
+                <button id="reset-stats-btn" type="button" class="mt-3 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-2 text-xs font-bold text-rose-200">Statistik zurücksetzen</button>
+            </details>
+            </div>
+
+            <div id="setup-config" class="hidden space-y-5">
+            <div class="flex items-center gap-3">
+                <button id="setup-back-btn" type="button" aria-label="Zurück zur Spielauswahl" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                <h2 id="setup-title" class="text-lg font-extrabold text-white"></h2>
+            </div>
+            <div class="glass-card rounded-3xl p-4 sm:p-6">
+            <div id="cfg-settings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div id="cfg-mode-wrap">
+                        <label for="cfg-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Startpunkte</label>
+                        <select id="cfg-mode" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white"><option value="301">301</option><option value="501">501</option><option value="701">701</option>
                         </select>
                     </div>
 
@@ -2317,7 +2335,7 @@ inherits: false;
 
                     <div>
                         <label for="cfg-legs" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Legs pro Set</label>
-                        <input id="cfg-legs" type="number" min="1" max="15" value="1" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                        <input id="cfg-legs" type="number" min="1" max="15" value="3" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
                     </div>
 
                     <div class="flex items-end">
@@ -2361,24 +2379,6 @@ inherits: false;
                 </div>
             </div>
 
-            <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-sm font-extrabold text-white">Datensicherung</h2>
-                    <p class="text-xs text-slate-400">Spieler, Liga und Einstellungen als Datei sichern oder wiederherstellen.</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button id="export-data-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-100">Sicherung exportieren</button>
-                    <button id="import-data-btn" type="button" class="rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3.5 py-2 text-xs font-bold text-sky-200">Sicherung importieren</button>
-                    <input id="import-data-file" type="file" accept="application/json,.json" aria-label="Sicherungsdatei auswählen" tabindex="-1" class="sr-only">
-                </div>
-            </div>
-
-            <details class="glass-card p-4 sm:p-5">
-                <summary class="cursor-pointer text-sm font-extrabold text-white">Spielerstatistik</summary>
-                <div id="stats-table" class="mt-3 overflow-x-auto"></div>
-                <button id="reset-stats-btn" type="button" class="mt-3 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-2 text-xs font-bold text-rose-200">Statistik zurücksetzen</button>
-            </details>
-
             <!-- Untere Startleiste -->
             <div id="setup-start" class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 
@@ -2388,6 +2388,7 @@ inherits: false;
                 <button id="setup-league-btn" type="button" class="hidden sm:w-auto rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 px-6 py-3.5 text-sm font-extrabold text-amber-200 transition">
                     Liga anzeigen
                 </button>
+            </div>
             </div>
         </section>
 
@@ -2495,8 +2496,8 @@ inherits: false;
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
-                    <h3 class="text-sm font-black text-sky-300">501 / 301 (X01)</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Startpunkt 501 bzw. 301 auf exakt 0 herunterspielen. Je nach Einstellung gilt Double Out oder Straight Out. Bei Überwurf (Bust) bleibt der Punktestand des Zuges ungültig.</p>
+                    <h3 class="text-sm font-black text-sky-300">X01 (301 / 501 / 701)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Die gewählten Startpunkte (301, 501 oder 701) auf exakt 0 herunterspielen. Je nach Einstellung gilt Double Out oder Straight Out. Bei Überwurf (Bust) bleibt der Punktestand des Zuges ungültig.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
@@ -2649,7 +2650,7 @@ inherits: false;
 
     <script>
     (() => {
-        const APP_VERSION = '2.3.0';
+        const APP_VERSION = '2.4.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -2714,6 +2715,7 @@ inherits: false;
         const X01 = ['301', '501', '701'];
         let wakeLock = null;
         let botTimer = null;
+        let lastUpdateCheck = 0;
 
         function clampKillerNumber(val, fallback = 1) {
             const n = Number(val);
@@ -2743,7 +2745,8 @@ inherits: false;
                     killerNumbers: {},
                     inputStyle: 'numpad',
                     setsToWin: 1,
-                    legsPerSet: 1,
+                    legsPerSet: 3,
+                    x01Start: '501',
                     leagueEnabled: false,
                     leagueFormat: 'double',
                     x01In: 'straight',
@@ -2754,6 +2757,7 @@ inherits: false;
                 roster: ['Nico', 'Alex', 'Max', 'Lisa'],
                 league: {},
                 stats: {},
+                defaultsV: 2,
                 leagueSchedule: {
                     format: 'double',
                     players: [],
@@ -2763,6 +2767,13 @@ inherits: false;
                 activeUndoStack: [],
                 activeNumpadBuffer: ''
             };
+        }
+
+        function applyNewDefaults(saved, cfg) {
+            // einmalig für vorhandene Installationen; eine laufende Liga bleibt unverändert
+            if (saved.defaultsV || cfg.leagueEnabled) return cfg;
+            const mode = ['301', '701'].includes(cfg.mode) ? '501' : cfg.mode;
+            return { ...cfg, mode, x01Start: '501', legsPerSet: 3, setsToWin: 1 };
         }
 
         function loadState() {
@@ -2781,7 +2792,8 @@ inherits: false;
                 return {
                     ...def,
                     ...parsed,
-                    cfg: { ...def.cfg, ...savedConfig },
+                    cfg: applyNewDefaults(parsed, { ...def.cfg, ...savedConfig }),
+                    defaultsV: 2,
                     players: Array.isArray(parsed.players)
                         ? parsed.players.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim())
                         : def.players,
@@ -3082,7 +3094,11 @@ inherits: false;
             document.getElementById('setup-league-btn').classList.toggle('hidden', !leagueActive);
             document.getElementById('nav-match-btn').classList.toggle('hidden', !game);
 
-            if (view === 'setup') renderSetup();
+            if (view === 'setup') {
+                modeChosen = false;
+                renderSetup();
+                checkForUpdate();
+            }
             if (view === 'match') renderMatch();
             if (view === 'league') renderLeague();
         }
@@ -3160,7 +3176,10 @@ inherits: false;
             document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
             document.getElementById('cfg-league-format-wrap').classList.toggle('hidden', !state.cfg.leagueEnabled);
 
-            ['cfg-settings', 'setup-players', 'setup-start'].forEach(id => document.getElementById(id).classList.toggle('hidden', !modeChosen));
+            document.getElementById('setup-select').classList.toggle('hidden', modeChosen);
+            document.getElementById('setup-config').classList.toggle('hidden', !modeChosen);
+            document.getElementById('cfg-mode-wrap').classList.toggle('hidden', !X01.includes(mode));
+            document.getElementById('setup-title').textContent = X01.includes(mode) ? 'X01' : document.querySelector(`#mode-tiles [data-mode="${mode}"] div`).textContent;
             document.querySelectorAll('#mode-tiles [data-mode]').forEach(tile => {
                 tile.classList.toggle('active', modeChosen && tile.dataset.mode === mode);
             });
@@ -3716,6 +3735,52 @@ inherits: false;
                 }
             } catch {
                 wakeLock = null;
+            }
+        }
+
+        function installManifest() {
+            const page = location.href.split(/[?#]/)[0];
+            const folder = new URL('./', page).href;
+            const manifest = {
+                name: 'Darts by Nico', short_name: 'Darts Nico',
+                description: 'Darts-Scorer für X01, Cricket und weitere Spielmodi.',
+                id: folder, start_url: page, scope: folder, display: 'standalone',
+                background_color: '#0e1114', theme_color: '#0e1114',
+                icons: [{ src: 'data:image/png;base64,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', sizes: '192x192 512x512', type: 'image/png', purpose: 'any maskable' }]
+            };
+            document.getElementById('app-manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+        }
+
+        // Frühere Versionen nutzten sw.js: nur den Service Worker dieser App abmelden
+        async function removeServiceWorker() {
+            try {
+                const scope = new URL('./', location.href).href;
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(registrations.filter(r => r.scope === scope).map(r => r.unregister()));
+                const keys = await caches.keys();
+                await Promise.all(keys.filter(k => k.startsWith('darts-by-nico-')).map(k => caches.delete(k)));
+            } catch {
+                // Browser ohne Service Worker: nichts zu tun
+            }
+        }
+
+        // Neue Version auf dem Server? Dann neu laden, aber nie während eines Matches
+        async function checkForUpdate() {
+            if (location.protocol === 'file:' || document.visibilityState !== 'visible' || game) return;
+            if (Date.now() - lastUpdateCheck < 60000) return;
+            lastUpdateCheck = Date.now();
+            try {
+                const url = location.href.split(/[?#]/)[0];
+                const response = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+                if (!response.ok) return;
+                const latest = ((await response.text()).match(/const APP_VERSION = '([\d.]+)'/) || [])[1];
+                if (!latest || latest.localeCompare(APP_VERSION, undefined, { numeric: true }) <= 0) return;
+                if (game || sessionStorage.getItem('dartsUpdate') === latest) return;
+                sessionStorage.setItem('dartsUpdate', latest);
+                await fetch(url, { cache: 'reload' });
+                location.reload();
+            } catch {
+                // offline: beim nächsten Mal erneut prüfen
             }
         }
 
@@ -4606,14 +4671,15 @@ inherits: false;
             document.getElementById('mode-tiles').addEventListener('click', e => {
                 const tile = e.target.closest('[data-mode]');
                 if (!tile) return;
-                state.cfg.mode = tile.dataset.mode;
+                state.cfg.mode = tile.dataset.mode === 'x01' ? state.cfg.x01Start : tile.dataset.mode;
                 modeChosen = true;
                 saveState();
                 renderSetup();
-                document.getElementById('cfg-settings').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                window.scrollTo(0, 0);
             });
 
             document.getElementById('cfg-mode').addEventListener('change', e => {
+                state.cfg.x01Start = e.target.value;
                 state.cfg.mode = e.target.value;
                 saveState();
                 renderSetup();
@@ -4829,6 +4895,11 @@ inherits: false;
             bindNumpadButtons();
             document.getElementById('numpad-ok-btn').addEventListener('click', () => submitNumpadTurn());
             document.getElementById('input-toggle-btn').addEventListener('click', toggleInput);
+            document.getElementById('setup-back-btn').addEventListener('click', () => {
+                modeChosen = false;
+                renderSetup();
+                window.scrollTo(0, 0);
+            });
             document.addEventListener('visibilitychange', syncWakeLock);
             document.getElementById('winner-rematch-btn').addEventListener('click', () => {
                 closeModal('winner-modal', false);
@@ -5139,10 +5210,15 @@ inherits: false;
             bindDialogAccessibility();
             if (!restoreActiveGame()) showView('setup');
 
-            if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-                navigator.serviceWorker.register('./sw.js')
-                    .catch(error => console.error('Offline-Modus konnte nicht aktiviert werden.', error));
+            installManifest();
+            removeServiceWorker();
+            if (sessionStorage.getItem('dartsUpdate') === APP_VERSION) {
+                sessionStorage.removeItem('dartsUpdate');
+                showToast(`App auf v${APP_VERSION} aktualisiert.`);
             }
+            checkForUpdate();
+            document.addEventListener('visibilitychange', checkForUpdate);
+            setInterval(checkForUpdate, 15 * 60 * 1000);
         });
     })();
     </script>
