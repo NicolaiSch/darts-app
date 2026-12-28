@@ -542,7 +542,7 @@
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base sm:text-lg font-extrabold text-white">Spielmodus &amp; Regeln</h2>
-                    <span class="text-xs font-semibold text-slate-400">Direktwahl oder Dropdown</span>
+                    <span class="text-xs font-semibold text-slate-400">Wähle zuerst einen Modus</span>
                 </div>
 
                 <!-- Spielmodi nebeneinander -->
@@ -581,7 +581,7 @@
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div id="cfg-settings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
                         <label for="cfg-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Modus</label>
                         <select id="cfg-mode" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
@@ -658,7 +658,7 @@
             </div>
 
             <!-- Spieler & Reihenfolge -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div id="setup-players" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 <div class="glass-card rounded-3xl p-4 sm:p-6 lg:col-span-2 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-base sm:text-lg font-extrabold text-white">Spieler &amp; Wurfreihenfolge</h2>
@@ -700,7 +700,7 @@
             </details>
 
             <!-- Untere Startleiste -->
-            <div class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div id="setup-start" class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <label for="cfg-iphone-16-pro" class="flex items-center gap-2.5 rounded-2xl bg-slate-900/70 border border-slate-700/80 px-3.5 py-3 sm:flex-1">
                     <input id="cfg-iphone-16-pro" type="checkbox" class="h-4 w-4 shrink-0 rounded accent-sky-400">
                     <span class="min-w-0">
@@ -753,6 +753,7 @@
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 shrink-0">Aufnahme</span>
                     <div id="turn-darts-pills" class="flex flex-wrap gap-1 text-xs sm:text-sm font-bold text-slate-200">—</div>
                 </div>
+                <button id="input-toggle-btn" type="button" class="ml-auto rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-sky-300"></button>
                 <div class="text-xs sm:text-sm font-extrabold text-slate-300 shrink-0">
                     Summe <span id="turn-sum" class="text-white text-sm sm:text-lg ml-1">0</span>
                 </div>
@@ -964,6 +965,7 @@
                 <p id="winner-subtitle" class="text-sm font-semibold text-slate-300"></p>
             </div>
             <div id="winner-stats" class="overflow-x-auto"></div>
+            <button id="winner-undo-btn" type="button" class="w-full rounded-2xl bg-slate-800 border border-slate-700 py-2.5 text-sm font-bold text-slate-200">Letzte Eingabe zurücknehmen</button>
             <button id="winner-ok-btn" type="button" class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/25 transition">
                 OK
             </button>
@@ -972,7 +974,7 @@
 
     <script>
     (() => {
-        const APP_VERSION = '2.1.0';
+        const APP_VERSION = '2.2.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -991,7 +993,7 @@
             136: 'T20 · T20 · D8', 135: 'T20 · T17 · D12', 134: 'T20 · T14 · D16',
             133: 'T20 · T19 · D8', 132: 'T20 · T16 · D12', 131: 'T20 · T13 · D16',
             130: 'T20 · T18 · D8', 129: 'T19 · T16 · D12', 128: 'T18 · T14 · D16',
-            127: 'T20 · T17 · D8', 126: 'T19 · T19 · D6', 125: 'Bull · T20 · D20',
+            127: 'T20 · T17 · D8', 126: 'T19 · T19 · D6', 125: '25 · T20 · D20',
             124: 'T20 · T16 · D8', 123: 'T19 · T16 · D9', 122: 'T18 · T20 · D4',
             121: 'T20 · T11 · D14', 120: 'T20 · 20 · D20', 119: 'T19 · T12 · D13',
             118: 'T20 · 18 · D20', 117: 'T20 · 17 · D20', 116: 'T20 · 16 · D20',
@@ -1017,6 +1019,10 @@
             24: 'D12', 22: 'D11', 20: 'D10', 18: 'D9', 16: 'D8', 14: 'D7',
             12: 'D6', 10: 'D5', 8: 'D4', 6: 'D3', 4: 'D2', 2: 'D1'
         };
+        for (let n = 3; n < 50; n++) {
+            const d = n < 5 ? 1 : n < 9 ? 2 : n < 17 ? 4 : n < 33 ? 8 : 16;
+            if (!OFFICIAL_CHECKOUTS[n]) OFFICIAL_CHECKOUTS[n] = `${n - 2 * d} · D${d}`;
+        }
 
         let state = loadState();
         let game = null;
@@ -1029,6 +1035,7 @@
         let storageWarningShown = false;
         let modalReturnFocus = null;
         let pendingConfirmation = null;
+        let modeChosen = false;
 
         function clampKillerNumber(val, fallback = 1) {
             const n = Number(val);
@@ -1471,8 +1478,9 @@
             document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
             document.getElementById('cfg-league-format-wrap').classList.toggle('hidden', !state.cfg.leagueEnabled);
 
+            ['cfg-settings', 'setup-players', 'setup-start'].forEach(id => document.getElementById(id).classList.toggle('hidden', !modeChosen));
             document.querySelectorAll('#mode-tiles [data-mode]').forEach(tile => {
-                tile.classList.toggle('active', tile.dataset.mode === mode);
+                tile.classList.toggle('active', modeChosen && tile.dataset.mode === mode);
             });
         }
 
@@ -1715,35 +1723,6 @@
             const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === fixtureId);
             if (!fix) return;
 
-            if (fix.completed && fix.winner) {
-                const winnerName = fix.winner;
-                const loserName = fix.home === winnerName ? fix.away : fix.home;
-                const score = String(fix.legsScore || '0:0').split(':');
-                const winnerLegs = Number(score[0]) || 0;
-                const loserLegs = Number(score[1]) || 0;
-
-                const winRow = state.league[winnerName];
-                if (winRow) {
-                    winRow.played = Math.max(0, (winRow.played || 0) - 1);
-                    winRow.wins = Math.max(0, (winRow.wins || 0) - 1);
-                    winRow.points = Math.max(0, (winRow.points || 0) - 1);
-                    winRow.legsFor = Math.max(0, (winRow.legsFor || 0) - winnerLegs);
-                    winRow.legsAgainst = Math.max(0, (winRow.legsAgainst || 0) - loserLegs);
-                }
-
-                const loseRow = state.league[loserName];
-                if (loseRow) {
-                    loseRow.played = Math.max(0, (loseRow.played || 0) - 1);
-                    loseRow.legsFor = Math.max(0, (loseRow.legsFor || 0) - loserLegs);
-                    loseRow.legsAgainst = Math.max(0, (loseRow.legsAgainst || 0) - winnerLegs);
-                }
-
-                fix.completed = false;
-                fix.winner = null;
-                fix.legsScore = null;
-                saveState();
-            }
-
             activeLeagueFixtureId = fixtureId;
             const cfg = { ...state.cfg, leagueEnabled: true };
             undoStack = [];
@@ -1918,6 +1897,9 @@
             const min = isX01Mode() && !game.finished ? minDarts(p.score, dbl) : 0;
             const show = min > 0 && min <= left;
             bar.classList.toggle('hidden', !show);
+            const toggle = document.getElementById('input-toggle-btn');
+            toggle.classList.toggle('hidden', !isX01Mode());
+            toggle.textContent = game.cfg.inputStyle === 'darts' ? '⇄ Numpad' : '⇄ Einzelpfeile';
             bar.innerHTML = show ? `<span>Checkout ${p.score}</span>` + [1, 2, 3].filter(d => d >= min && d <= left)
                 .map(d => `<button type="button" data-co="${d}">mit ${d} Dart${d > 1 ? 's' : ''}</button>`).join('') : '';
             document.getElementById('quick-scores').innerHTML = isX01Mode() ? topScores(p)
@@ -1968,6 +1950,52 @@
                 : '<p class="text-xs text-slate-400">Noch keine Daten. Die Statistik entsteht nach dem ersten beendeten Match.</p>';
         }
 
+        function revertFixture(fix) {
+            const [wl, ll] = String(fix.legsScore || '0:0').split(':').map(Number);
+            const loser = fix.home === fix.winner ? fix.away : fix.home;
+            const sub = (name, d) => {
+                const row = state.league[name];
+                if (row) Object.entries(d).forEach(([k, v]) => { row[k] = Math.max(0, num(row[k]) - num(v)); });
+            };
+            sub(fix.winner, { played: 1, wins: 1, points: 1, legsFor: wl, legsAgainst: ll });
+            sub(loser, { played: 1, legsFor: ll, legsAgainst: wl });
+        }
+
+        function commitResult() {
+            if (!game || !game.pending) return;
+            game.pending = false;
+            if (game.cfg.leagueEnabled) {
+                const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === game.fixtureId);
+                if (fix && fix.completed) revertFixture(fix);
+                const { winnerLegs, loserLegs } = game.legsAtMatchEnd;
+                const loser = game.players.find(p => p.name !== game.winner);
+                const add = (name, d) => {
+                    ensureLeague(name);
+                    Object.entries(d).forEach(([k, v]) => { state.league[name][k] += v; });
+                };
+                add(game.winner, { played: 1, wins: 1, points: 1, legsFor: winnerLegs, legsAgainst: loserLegs });
+                if (loser) add(loser.name, { played: 1, legsFor: loserLegs, legsAgainst: winnerLegs });
+                if (fix) Object.assign(fix, { completed: true, winner: game.winner, legsScore: `${winnerLegs}:${loserLegs}` });
+            }
+            saveMatchStats();
+        }
+
+        function toggleInput() {
+            if (!game || game.finished || !isX01Mode()) return;
+            const toDarts = game.cfg.inputStyle !== 'darts';
+            let sum = 0;
+            if (!toDarts && game.turnDarts.length) {
+                const p = game.players[game.activeIdx];
+                sum = game.turnDarts.reduce((t, x) => t + x.pts, 0);
+                p.score += sum; p.legPoints -= sum; p.setPoints -= sum;
+                p.legDarts -= game.turnDarts.length; p.setDarts -= game.turnDarts.length;
+                game.turnDarts = [];
+            }
+            numpadBuffer = sum ? String(sum) : '';
+            game.cfg.inputStyle = state.cfg.inputStyle = toDarts ? 'darts' : 'numpad';
+            renderMatch();
+        }
+
         function calcAvg(pts, darts) {
             if (!darts) return '0.0';
             return ((pts / darts) * 3).toFixed(1);
@@ -1996,38 +2024,12 @@
                 const winnerMatchLegs = game.matchLegs[winner.name] || 0;
                 const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
                 game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
-                saveMatchStats();
-                if (game.cfg.leagueEnabled) {
-                    ensureLeague(winner.name);
-                    const winRow = state.league[winner.name];
-                    winRow.played += 1;
-                    winRow.wins += 1;
-                    winRow.points += 1;
-                    winRow.legsFor += game.legsAtMatchEnd?.winnerLegs ?? 1;
-                    winRow.legsAgainst += game.legsAtMatchEnd?.loserLegs ?? 0;
-
-                    if (loser) {
-                        ensureLeague(loser.name);
-                        const loseRow = state.league[loser.name];
-                        loseRow.played += 1;
-                        loseRow.legsFor += game.legsAtMatchEnd?.loserLegs ?? 0;
-                        loseRow.legsAgainst += game.legsAtMatchEnd?.winnerLegs ?? 1;
-                    }
-
-                    if (game.fixtureId) {
-                        const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === game.fixtureId);
-                        if (fix) {
-                            fix.completed = true;
-                            fix.winner = winner.name;
-                            fix.legsScore = `${game.legsAtMatchEnd?.winnerLegs ?? 1}:${game.legsAtMatchEnd?.loserLegs ?? 0}`;
-                        }
-                    }
-                    saveState();
-                }
+                game.pending = true;
                 showWinnerModal(winner);
                 return;
             }
 
+            game.legStarter = ((game.legStarter || 0) + 1) % game.players.length;
             resetLegScores();
             showToast(`Leg geht an ${winner.name}.`);
         }
@@ -2051,12 +2053,15 @@
             game.halfitUsedTarget = false;
             game.finished = false;
             game.winner = null;
+            game.round = 1;
+            game.activeIdx = game.legStarter || 0;
         }
 
         function advanceTurn() {
             game.turnDarts = [];
             game.halfitUsedTarget = false;
             numpadBuffer = '';
+            const rel = i => (i - (game.legStarter || 0) + game.players.length) % game.players.length;
 
             if (game.cfg.mode === 'killer') {
                 const aliveIndices = game.players
@@ -2080,7 +2085,7 @@
                     nextIdx = (nextIdx + 1) % game.players.length;
                     if (!game.players[nextIdx].eliminated) break;
                 }
-                if (nextIdx <= game.activeIdx) {
+                if (rel(nextIdx) <= rel(game.activeIdx)) {
                     game.round += 1;
                 }
                 game.activeIdx = nextIdx;
@@ -2088,7 +2093,7 @@
             }
 
             let nextIdx = (game.activeIdx + 1) % game.players.length;
-            if (nextIdx <= game.activeIdx) {
+            if (rel(nextIdx) <= rel(game.activeIdx)) {
                 game.round += 1;
             }
             game.activeIdx = nextIdx;
@@ -2167,6 +2172,7 @@
             nameEl.textContent = winner.name;
             subEl.textContent = `${winner.sets} von ${game.cfg.setsToWin} Sets gewonnen`;
             renderWinnerStats();
+            document.getElementById('winner-undo-btn').classList.toggle('hidden', !game.pending);
             openModal('winner-modal', '#winner-ok-btn');
         }
 
@@ -2205,6 +2211,12 @@
                 return;
             }
 
+            const own = game.players[game.activeIdx].score;
+            if (val > 0 && (!minDarts(val, false) || (val === own && !minDarts(val, game.cfg.x01Out === 'double')))) {
+                showToast(`${val} ist mit 3 Darts nicht möglich.`, true);
+                return;
+            }
+
             pushUndo();
             const p = game.players[game.activeIdx];
             const nextScore = p.score - val;
@@ -2220,6 +2232,7 @@
                 triggerSub26IfNeeded(val);
 
                 if (nextScore === 0) {
+                    numpadBuffer = '';
                     awardLegWin(game.activeIdx);
                     renderMatch();
                     return;
@@ -2247,12 +2260,12 @@
             const pts = mult * val;
             const label = val === 25 ? (mult === 2 ? 'Bull' : '25') : `${mult === 3 ? 'T' : mult === 2 ? 'D' : 'S'}${val}`;
             const nextScore = p.score - pts;
-            const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
+            const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && (nextScore === 1 || (nextScore === 0 && mult !== 2)));
 
             if (isBust) {
-                recordTurn(p, 0, game.turnDarts.length + 1);
-                p.legDarts += 1;
-                p.setDarts += 1;
+                recordTurn(p, 0, 3);
+                p.legDarts += 3 - game.turnDarts.length;
+                p.setDarts += 3 - game.turnDarts.length;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
                 p.legPoints -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
                 p.setPoints -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -2285,7 +2298,10 @@
             const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
             triggerSub26IfNeeded(sum);
             pushUndo();
-            if (game.turnDarts.length) recordTurn(game.players[game.activeIdx], sum, game.turnDarts.length);
+            const p = game.players[game.activeIdx];
+            p.legDarts += 3 - game.turnDarts.length;
+            p.setDarts += 3 - game.turnDarts.length;
+            recordTurn(p, sum, 3);
             advanceTurn();
             renderMatch();
         }
@@ -2313,7 +2329,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         <button type="button" data-atc="hit" ${locked ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3.5 text-sm font-black text-slate-950">Ziel getroffen</button>
                         <button type="button" data-atc="double" ${locked ? 'disabled' : ''} class="rounded-2xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-40 py-3.5 text-sm font-black text-white">Double (+2)</button>
-                        <button type="button" data-atc="triple" ${locked ? 'disabled' : ''} class="rounded-2xl bg-violet-500 hover:bg-violet-400 disabled:opacity-40 py-3.5 text-sm font-black text-white">Triple (+3)</button>
+                        <button type="button" data-atc="triple" ${locked || p.atcTarget > 20 ? 'disabled' : ''} class="rounded-2xl bg-violet-500 hover:bg-violet-400 disabled:opacity-40 py-3.5 text-sm font-black text-white">Triple (+3)</button>
                         <button type="button" data-atc="miss" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Miss</button>
                     </div>
                     <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
@@ -2859,8 +2875,10 @@
                 const tile = e.target.closest('[data-mode]');
                 if (!tile) return;
                 state.cfg.mode = tile.dataset.mode;
+                modeChosen = true;
                 saveState();
                 renderSetup();
+                document.getElementById('cfg-settings').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             });
 
             document.getElementById('cfg-mode').addEventListener('change', e => {
@@ -2942,6 +2960,7 @@
             document.getElementById('winner-ok-btn').addEventListener('click', () => {
                 closeModal('winner-modal', false);
                 const wasLeague = Boolean(game && game.cfg && game.cfg.leagueEnabled);
+                commitResult();
                 clearActiveGame();
                 showView(wasLeague ? 'league' : 'setup');
                 document.getElementById(wasLeague ? 'league-format-select' : 'start-match-btn').focus();
@@ -3080,6 +3099,11 @@
 
             bindNumpadButtons();
             document.getElementById('numpad-ok-btn').addEventListener('click', () => submitNumpadTurn());
+            document.getElementById('input-toggle-btn').addEventListener('click', toggleInput);
+            document.getElementById('winner-undo-btn').addEventListener('click', () => {
+                closeModal('winner-modal', false);
+                doUndo();
+            });
             document.getElementById('quick-scores').addEventListener('click', e => {
                 const btn = e.target.closest('[data-q]');
                 if (!btn || !game || game.finished) return;
@@ -3107,6 +3131,8 @@
                 p.score += sum;
                 p.legPoints -= sum;
                 p.setPoints -= sum;
+                p.legDarts -= game.turnDarts.length;
+                p.setDarts -= game.turnDarts.length;
                 game.turnDarts = [];
                 renderMatch();
             });
@@ -3119,6 +3145,7 @@
                 if (e.target.closest('[data-special-ok]')) {
                     pushUndo();
                     if (game.cfg.mode === 'cricket' && !game.turnDarts.length) stOf(p).turns += 1;
+                    if (game.cfg.mode === 'halfit' && !game.halfitUsedTarget) p.score = Math.ceil(p.score / 2);
                     advanceTurn();
                     renderMatch();
                     return;
@@ -3135,9 +3162,9 @@
                     const act = atcBtn.dataset.atc;
                     const step = act === 'triple' ? 3 : act === 'double' ? 2 : act === 'hit' ? 1 : 0;
                     if (step > 0) {
-                        p.atcTarget = Math.min(21, p.atcTarget + step);
-                        p.score = p.atcTarget > 20 ? 21 : p.atcTarget;
-                        if (p.atcTarget === 21) {
+                        p.atcTarget = p.atcTarget > 20 ? 22 : Math.min(21, p.atcTarget + step);
+                        p.score = Math.min(21, p.atcTarget);
+                        if (p.atcTarget === 22) {
                             awardLegWin(game.activeIdx);
                             renderMatch();
                             return;
@@ -3273,9 +3300,6 @@
                     }
                     game.turnDarts.push({ label: kind === 'activate' ? `D${p.killerNum}` : kind === 'self' ? 'Selbst -1' : 'Miss', pts: 0, darts: 1 });
                     if (checkKillerWinner()) {
-                        if (!game.finished) {
-                            resetLegScores();
-                        }
                         renderMatch();
                         return;
                     }
@@ -3306,9 +3330,6 @@
                         game.turnDarts.push({ label: `${target.name} -1`, pts: 0, darts: 1 });
                     }
                     if (checkKillerWinner()) {
-                        if (!game.finished) {
-                            resetLegScores();
-                        }
                         renderMatch();
                         return;
                     }
@@ -3333,7 +3354,7 @@
                         pts: points,
                         darts: d || 6
                     });
-                    if (p.catchStage >= 40) {
+                    if (game.players.every(pl => pl.catchStage >= 40)) {
                         const winnerIdx = game.players.reduce((best, player, idx, all) =>
                             player.score > all[best].score ? idx : best, 0);
                         awardLegWin(winnerIdx);
