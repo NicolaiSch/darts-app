@@ -493,6 +493,25 @@
         .stat-table th:first-child { text-align:left; color:#9aa3ad; }
         body.bot-turn :is(#input-numpad-panel, #input-darts-panel, #checkout-bar, #input-toggle-btn) { opacity:.4; pointer-events:none; }
         @media (prefers-reduced-motion:no-preference) { #setup-config { animation:slide-in .18s ease-out; } @keyframes slide-in { from { transform:translateX(24px); opacity:0; } } }
+        @media (max-width:640px) {
+            body.match-active #view-match > div:first-child { padding:.35rem .5rem; flex-wrap:nowrap; }
+            body.match-active #scoreboard-grid { display:flex; max-height:none; gap:.3rem; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-snap-type:x mandatory; }
+            body.match-active #scoreboard-grid > div { flex:1 0 calc((100% - .9rem) / 4); scroll-snap-align:start; }
+            body.match-active #scoreboard-grid > div > div:first-child { flex-wrap:wrap; }
+            body.match-active #checkout-bar { flex:0 0 auto; gap:.3rem; padding:.25rem .5rem; font-size:.8rem; }
+            body.match-active #checkout-bar button { padding:.3rem .55rem; font-size:.75rem; }
+            body.match-active :is(#input-numpad-panel, #input-darts-panel) { display:flex; flex-direction:column; justify-content:flex-start; gap:.3rem; min-height:0; }
+            body.match-active #input-numpad-panel > .grid { flex:1; min-height:0; grid-auto-rows:auto; grid-template-rows:repeat(4, minmax(0, 1fr)); }
+            body.match-active #input-numpad-panel > .grid button { min-height:0; height:100%; }
+            body.match-active #darts-board-grid { flex:1; min-height:0; }
+            body.match-active #darts-board-grid .darts-board-row { flex:1; min-height:0; overflow:hidden; }
+            body.match-active #darts-board-grid .darts-board-row > div:last-child { grid-template-rows:repeat(2, minmax(0, 1fr)); height:100%; align-self:stretch; align-items:stretch; }
+            body.match-active #darts-board-grid > div:last-child { flex:0 0 2.2rem; }
+            body.match-active #darts-board-grid button { min-height:0 !important; height:100%; }
+            body.match-active #input-darts-panel > div:first-child > span { display:none; }
+            body.match-active #input-darts-panel > div:first-child > button { white-space:nowrap; }
+            body.match-active #darts-ok-btn { flex:0 0 2.4rem; min-height:0; }
+        }
         @media (max-width:640px) and (max-height:699px) {
             #checkout-bar { padding:.25rem .4rem; font-size:.75rem; }
             #checkout-bar button { padding:.25rem .5rem; font-size:.7rem; }
@@ -572,6 +591,8 @@ monospace;
 --text-4xl--line-height: calc(2.5 / 2.25);
 --text-6xl: 3.75rem;
 --text-6xl--line-height: 1;
+--text-7xl: 4.5rem;
+--text-7xl--line-height: 1;
 --font-weight-semibold: 600;
 --font-weight-bold: 700;
 --font-weight-extrabold: 800;
@@ -588,6 +609,7 @@ monospace;
 --radius-3xl: 1.5rem;
 --ease-out: cubic-bezier(0, 0, 0.2, 1);
 --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+--animate-bounce: bounce 1s infinite;
 --blur-sm: 8px;
 --blur-md: 12px;
 --default-transition-duration: 150ms;
@@ -815,6 +837,9 @@ margin-top: calc(var(--spacing) * 1.5);
 .mt-3 {
 margin-top: calc(var(--spacing) * 3);
 }
+.mr-2 {
+margin-right: calc(var(--spacing) * 2);
+}
 .mb-1\.5 {
 margin-bottom: calc(var(--spacing) * 1.5);
 }
@@ -896,9 +921,6 @@ max-width: var(--container-6xl);
 .max-w-\[360px\] {
 max-width: 360px;
 }
-.max-w-full {
-max-width: 100%;
-}
 .max-w-md {
 max-width: var(--container-md);
 }
@@ -916,6 +938,9 @@ flex: 1;
 }
 .shrink-0 {
 flex-shrink: 0;
+}
+.animate-bounce {
+animation: var(--animate-bounce);
 }
 .cursor-grab {
 cursor: grab;
@@ -1340,6 +1365,12 @@ background-color: color-mix(in srgb, #0e1114 90%, transparent);
 background-color: color-mix(in oklab, var(--color-slate-950) 90%, transparent);
 }
 }
+.bg-slate-950\/95 {
+background-color: color-mix(in srgb, #0e1114 95%, transparent);
+@supports (color: color-mix(in lab, red, red)) {
+background-color: color-mix(in oklab, var(--color-slate-950) 95%, transparent);
+}
+}
 .bg-violet-500 {
 background-color: var(--color-violet-500);
 }
@@ -1444,9 +1475,17 @@ line-height: var(--tw-leading, var(--text-2xl--line-height));
 font-size: var(--text-3xl);
 line-height: var(--tw-leading, var(--text-3xl--line-height));
 }
+.text-4xl {
+font-size: var(--text-4xl);
+line-height: var(--tw-leading, var(--text-4xl--line-height));
+}
 .text-6xl {
 font-size: var(--text-6xl);
 line-height: var(--tw-leading, var(--text-6xl--line-height));
+}
+.text-7xl {
+font-size: var(--text-7xl);
+line-height: var(--tw-leading, var(--text-7xl--line-height));
 }
 .text-base {
 font-size: var(--text-base);
@@ -1528,9 +1567,6 @@ color: var(--color-rose-300);
 .text-rose-400 {
 color: var(--color-rose-400);
 }
-.text-sky-100 {
-color: var(--color-sky-100);
-}
 .text-sky-200 {
 color: var(--color-sky-200);
 }
@@ -1589,10 +1625,6 @@ box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-o
 --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
 box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
-.shadow-sm {
---tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-}
 .shadow-emerald-500\/20 {
 --tw-shadow-color: color-mix(in srgb, #1fa971 20%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
@@ -1603,12 +1635,6 @@ box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-o
 --tw-shadow-color: color-mix(in srgb, #1fa971 25%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
 --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500) 25%, transparent) var(--tw-shadow-alpha), transparent);
-}
-}
-.shadow-sky-500\/20 {
---tw-shadow-color: color-mix(in srgb, #1fa971 20%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
---tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-sky-500) 20%, transparent) var(--tw-shadow-alpha), transparent);
 }
 }
 .drop-shadow-\[0_12px_24px_rgba\(14\,165\,233\,0\.45\)\] {
@@ -1833,9 +1859,6 @@ padding-inline: calc(var(--spacing) * 6);
 .sm\:py-1 {
 padding-block: var(--spacing);
 }
-.sm\:py-1\.5 {
-padding-block: calc(var(--spacing) * 1.5);
-}
 .sm\:py-2 {
 padding-block: calc(var(--spacing) * 2);
 }
@@ -1850,10 +1873,6 @@ padding-block: calc(var(--spacing) * 4);
 }
 .sm\:py-6 {
 padding-block: calc(var(--spacing) * 6);
-}
-.sm\:text-2xl {
-font-size: var(--text-2xl);
-line-height: var(--tw-leading, var(--text-2xl--line-height));
 }
 .sm\:text-3xl {
 font-size: var(--text-3xl);
@@ -1911,8 +1930,8 @@ grid-template-columns: repeat(3, minmax(0, 1fr));
 .lg\:grid-cols-4 {
 grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.lg\:grid-cols-7 {
-grid-template-columns: repeat(7, minmax(0, 1fr));
+.lg\:grid-cols-8 {
+grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 }
 *, ::after, ::before, ::backdrop {
@@ -2126,6 +2145,16 @@ inherits: false;
 syntax: "*";
 inherits: false;
 }
+@keyframes bounce {
+0%, 100% {
+transform: translateY(-25%);
+animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+}
+50% {
+transform: none;
+animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+}
 @layer properties {
 @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
 *, ::before, ::after, ::backdrop {
@@ -2222,7 +2251,7 @@ inherits: false;
                 </div>
 
                 <!-- Spielmodi nebeneinander -->
-                <div id="mode-tiles" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                <div id="mode-tiles" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
                     <button type="button" data-mode="x01" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition">
                         <div class="text-sm font-black text-white">X01</div>
                         <div class="text-[11px] text-slate-400">301 · 501 · 701</div>
@@ -2251,6 +2280,7 @@ inherits: false;
                         <div class="text-sm font-black text-white">Catch 40</div>
                         <div class="text-[11px] text-slate-400">61–100</div>
                     </button>
+<button type="button" data-mode="elim" class="mode-tile rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 text-center transition"><div class="text-sm font-black text-white">Elimination</div><div class="text-[11px] text-slate-400">bis 301</div></button>
                 </div>
             </div>
 
@@ -2338,6 +2368,7 @@ inherits: false;
                         <input id="cfg-legs" type="number" min="1" max="15" value="3" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
                     </div>
 
+                    <div id="cfg-handicap-wrap" class="flex items-end"><label class="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 w-full cursor-pointer"><input id="cfg-handicap" type="checkbox" class="h-4 w-4 rounded accent-sky-400"><span class="text-sm font-semibold text-white">Handicap aktivieren</span></label></div>
                     <div class="flex items-end">
                         <label class="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 w-full cursor-pointer">
                             <input id="cfg-league" type="checkbox" class="h-4 w-4 rounded accent-sky-400">
@@ -2398,7 +2429,7 @@ inherits: false;
             <div class="glass-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-1 min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
-                        <span id="match-mode-badge" class="rounded-xl sm:rounded-2xl bg-sky-500/20 border border-sky-400/50 px-2.5 py-1 sm:px-4 sm:py-1.5 text-sm sm:text-2xl font-black tracking-tight text-sky-100 shadow-sm shadow-sky-500/20 truncate max-w-full">501</span>
+                        
                         <span id="match-round-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-sm font-bold text-slate-300">Runde 1</span>
                         <span data-app-version class="text-[10px] sm:text-xs font-semibold text-slate-500">v2.0.0</span>
                         <span id="match-format-badge" class="text-[11px] sm:text-sm font-semibold text-slate-400">Sets 1 · Legs 1</span>
@@ -2443,12 +2474,15 @@ inherits: false;
                     <span id="numpad-live-preview" class="text-[11px] sm:text-sm font-extrabold text-sky-300"></span>
                 </div>
 
-                <div class="rounded-xl sm:rounded-2xl bg-slate-950/90 border border-slate-800 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center justify-between">
+                <div class="flex gap-2">
+<div class="flex-1 rounded-xl sm:rounded-2xl bg-slate-950/90 border border-slate-800 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center justify-between">
                     <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Eingabe</span>
                     <span id="numpad-display" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</span>
                 </div>
+<button id="numpad-noscore-btn" type="button" class="shrink-0 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 text-xs sm:text-sm font-black text-rose-200">No Score</button>
+</div>
 
-                <div id="quick-scores" aria-label="Häufigste Würfe"></div>
+                
                 <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
                     <button type="button" data-num="1" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">1</button>
                     <button type="button" data-num="2" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">2</button>
@@ -2469,7 +2503,8 @@ inherits: false;
             <div id="input-darts-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4">
                 <div class="flex items-center justify-between">
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400">Einzel-Pfeile (S / D / T)</span>
-                    <button id="darts-clear-turn-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200">
+                    <button id="darts-noscore-btn" type="button" class="ml-auto mr-2 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-1 text-xs font-black text-rose-200">No Score</button>
+<button id="darts-clear-turn-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200">
                         Aufnahme leeren
                     </button>
                 </div>
@@ -2498,6 +2533,10 @@ inherits: false;
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">X01 (301 / 501 / 701)</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">Die gewählten Startpunkte (301, 501 oder 701) auf exakt 0 herunterspielen. Je nach Einstellung gilt Double Out oder Straight Out. Bei Überwurf (Bust) bleibt der Punktestand des Zuges ungültig.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Elimination</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Alle starten bei 0 und zählen ihre Aufnahmen nach oben. Wer genau 301 erreicht, gewinnt das Leg. Triffst du mit deiner Aufnahme genau den Punktestand eines Gegners, fällt dieser auf 0 zurück. Kommst du über 301, ist die Aufnahme ungültig.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
@@ -2631,7 +2670,17 @@ inherits: false;
     </div>
 
     <!-- Modal: Match-Sieger -->
-    <div id="winner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="champion-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 p-4">
+        <div role="dialog" aria-modal="true" aria-labelledby="champion-name" class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto p-6 text-center space-y-4">
+            <div class="text-7xl animate-bounce" aria-hidden="true">👑</div>
+            <div class="text-xs font-black uppercase tracking-wider text-slate-400">Liga-Sieger</div>
+            <h2 id="champion-name" class="text-4xl font-black text-white"></h2>
+            <div id="champion-table" class="overflow-x-auto"></div>
+            <button id="champion-ok-btn" type="button" class="w-full rounded-2xl bg-emerald-500 py-3 text-sm font-black text-slate-950">Zum Startbildschirm</button>
+        </div>
+    </div>
+
+<div id="winner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="winner-anim glass-card rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20" role="dialog" aria-modal="true" aria-labelledby="winner-name" aria-describedby="winner-subtitle" tabindex="-1">
             <div class="trophy-anim text-6xl select-none">🏆</div>
             <div class="space-y-1.5">
@@ -2650,7 +2699,7 @@ inherits: false;
 
     <script>
     (() => {
-        const APP_VERSION = '2.4.0';
+        const APP_VERSION = '2.5.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -2715,7 +2764,7 @@ inherits: false;
         const X01 = ['301', '501', '701'];
         let wakeLock = null;
         let botTimer = null;
-        let lastUpdateCheck = 0;
+        let audio = null;
 
         function clampKillerNumber(val, fallback = 1) {
             const n = Number(val);
@@ -2751,6 +2800,7 @@ inherits: false;
                     leagueFormat: 'double',
                     x01In: 'straight',
                     bot: '0',
+                    handicap: false,
                     starts: {}
                 },
                 players: ['Nico', 'Alex'],
@@ -2845,7 +2895,7 @@ inherits: false;
                 !data.leagueSchedule || typeof data.leagueSchedule !== 'object' || Array.isArray(data.leagueSchedule)) {
                 throw new Error('Die Sicherungsdatei enthält unvollständige App-Daten.');
             }
-            if (!['701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'].includes(data.cfg.mode) ||
+            if (!['elim', '701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'].includes(data.cfg.mode) ||
                 !['numpad', 'darts'].includes(data.cfg.inputStyle) ||
                 !['single', 'double'].includes(data.leagueSchedule.format)) {
                 throw new Error('Die Sicherungsdatei enthält ungültige Einstellungen.');
@@ -3034,7 +3084,7 @@ inherits: false;
 
         function bindDialogAccessibility() {
             document.addEventListener('keydown', event => {
-                const modal = ['leave-match-modal', 'confirm-action-modal', 'winner-modal']
+                const modal = ['leave-match-modal', 'confirm-action-modal', 'winner-modal', 'champion-modal']
                     .map(id => document.getElementById(id))
                     .find(isActiveDialog);
                 if (!modal) return;
@@ -3095,9 +3145,7 @@ inherits: false;
             document.getElementById('nav-match-btn').classList.toggle('hidden', !game);
 
             if (view === 'setup') {
-                modeChosen = false;
                 renderSetup();
-                checkForUpdate();
             }
             if (view === 'match') renderMatch();
             if (view === 'league') renderLeague();
@@ -3107,12 +3155,13 @@ inherits: false;
             if (currentView === 'match' && game) {
                 openModal('leave-match-modal', '#cancel-leave-btn');
             } else {
+                modeChosen = false;
                 showView('setup');
             }
         }
 
         function isValidSavedGame(saved) {
-            const supportedModes = ['701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'];
+            const supportedModes = ['elim', '701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'];
             return Boolean(
                 saved &&
                 typeof saved === 'object' &&
@@ -3170,7 +3219,7 @@ inherits: false;
         function syncRuleVisibility() {
             const mode = state.cfg.mode;
             const isX01 = X01.includes(mode);
-            ['cfg-x01-in-wrap', 'cfg-bot-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isX01));
+            ['cfg-x01-in-wrap', 'cfg-bot-wrap', 'cfg-handicap-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isX01));
             document.getElementById('cfg-x01-out-wrap').classList.toggle('hidden', !isX01);
             document.getElementById('cfg-cricket-wrap').classList.toggle('hidden', mode !== 'cricket');
             document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
@@ -3207,6 +3256,7 @@ inherits: false;
             document.getElementById('cfg-x01-out').value = cfg.x01Out;
             document.getElementById('cfg-x01-in').value = cfg.x01In;
             document.getElementById('cfg-bot').value = cfg.bot;
+            document.getElementById('cfg-handicap').checked = Boolean(cfg.handicap);
             document.getElementById('cfg-cricket-marks').value = String(cfg.cricketMarks);
             document.getElementById('cfg-input-style').value = cfg.inputStyle;
             document.getElementById('cfg-sets').value = String(cfg.setsToWin);
@@ -3226,7 +3276,7 @@ inherits: false;
                         <span class="font-bold text-white truncate">${escapeHtml(name)}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        ${X01.includes(state.cfg.mode) ? `<input type="number" data-start="${idx}" min="2" max="1001" value="${Number((state.cfg.starts || {})[name]) || ''}" placeholder="${state.cfg.mode}" aria-label="Startpunkte (Handicap) für ${escapeHtml(name)}" class="w-16 rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-xs font-bold text-white">` : ''}
+                        ${state.cfg.handicap && X01.includes(state.cfg.mode) ? `<input type="number" data-start="${idx}" min="2" max="1001" value="${Number((state.cfg.starts || {})[name]) || ''}" placeholder="${state.cfg.mode}" aria-label="Startpunkte (Handicap) für ${escapeHtml(name)}" class="w-16 rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-xs font-bold text-white">` : ''}
                         <button type="button" data-move-up="${idx}" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200" ${idx === 0 ? 'disabled' : ''}>↑</button>
                         <button type="button" data-move-down="${idx}" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200" ${idx === players.length - 1 ? 'disabled' : ''}>↓</button>
                         <button type="button" data-remove-player="${idx}" class="rounded-xl bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-200">✕</button>
@@ -3384,7 +3434,8 @@ inherits: false;
                 matchNumber: idx + 1
             }));
 
-            uniquePlayers.forEach(ensureLeague);
+            balanceHomeGames(fixtures);
+uniquePlayers.forEach(ensureLeague);
             state.leagueSchedule = { format, players: uniquePlayers, fixtures };
         }
 
@@ -3450,7 +3501,7 @@ inherits: false;
 
         function createPlayerState(name, idx, cfg) {
             const startScore = X01.includes(cfg.mode)
-                ? (Number((cfg.starts || {})[name]) || Number(cfg.mode))
+                ? ((cfg.handicap && Number((cfg.starts || {})[name])) || Number(cfg.mode))
                 : (cfg.mode === 'halfit' ? 40 : 0);
 
             const marks = {};
@@ -3589,13 +3640,7 @@ inherits: false;
             saveState();
         }
 
-        function topScores(p) {
-            const freq = { ...((state.stats || {})[p.name] || {}).freq };
-            Object.entries(stOf(p).freq).forEach(([k, v]) => { freq[k] = num(freq[k]) + v; });
-            const top = Object.keys(freq).sort((a, b) => freq[b] - freq[a]).map(Number).filter(v => v > 0 && v <= 180).slice(0, 4);
-            [60, 45, 41, 26].forEach(v => { if (top.length < 4 && !top.includes(v)) top.push(v); });
-            return top;
-        }
+        
 
         function renderAssist() {
             const bar = document.getElementById('checkout-bar');
@@ -3611,8 +3656,7 @@ inherits: false;
             toggle.textContent = game.cfg.inputStyle === 'darts' ? '⇄ Numpad' : '⇄ Einzelpfeile';
             bar.innerHTML = show ? `<span>Checkout ${p.score}${route ? ' · ' + route : ''}</span>` + [1, 2, 3].filter(d => d >= min && d <= left)
                 .map(d => `<button type="button" data-co="${d}">${d} Dart${d > 1 ? 's' : ''}</button>`).join('') : '';
-            document.getElementById('quick-scores').innerHTML = isX01Mode() ? topScores(p)
-                .map(v => `<button type="button" data-q="${v}" ${p.score - v < (dbl ? 2 : 1) ? 'disabled' : ''}>${v}</button>`).join('') : '';
+            
         }
 
         function checkout(d) {
@@ -3766,16 +3810,14 @@ inherits: false;
 
         // Neue Version auf dem Server? Dann neu laden, aber nie während eines Matches
         async function checkForUpdate() {
-            if (location.protocol === 'file:' || document.visibilityState !== 'visible' || game) return;
-            if (Date.now() - lastUpdateCheck < 60000) return;
-            lastUpdateCheck = Date.now();
+            if (location.protocol === 'file:') return;
             try {
                 const url = location.href.split(/[?#]/)[0];
                 const response = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
                 if (!response.ok) return;
                 const latest = ((await response.text()).match(/const APP_VERSION = '([\d.]+)'/) || [])[1];
                 if (!latest || latest.localeCompare(APP_VERSION, undefined, { numeric: true }) <= 0) return;
-                if (game || sessionStorage.getItem('dartsUpdate') === latest) return;
+                if (sessionStorage.getItem('dartsUpdate') === latest) return;
                 sessionStorage.setItem('dartsUpdate', latest);
                 await fetch(url, { cache: 'reload' });
                 location.reload();
@@ -3784,7 +3826,133 @@ inherits: false;
             }
         }
 
-        function calcAvg(pts, darts) {
+        function eliminationTurn(val) {
+            if (val && !minDarts(val, false)) {
+                showToast(`${val} ist mit 3 Darts nicht möglich.`, true);
+                return;
+            }
+            pushUndo();
+            const p = game.players[game.activeIdx];
+            const total = p.score + val;
+            numpadBuffer = '';
+            game.turnDarts = [{ label: total > 301 ? 'Bust' : String(val), pts: val, darts: 3 }];
+            if (total > 301) {
+                showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
+            } else {
+                p.score = total;
+                if (total === 301) {
+                    awardLegWin(game.activeIdx);
+                    renderMatch();
+                    return;
+                }
+                game.players.forEach(o => {
+                    if (o !== p && val > 0 && o.score === total) {
+                        o.score = 0;
+                        showToast(`${o.name} fällt auf 0 zurück!`);
+                    }
+                });
+            }
+            advanceTurn();
+            renderMatch();
+        }
+
+        // Heimrecht und Reihenfolge so anpassen, dass möglichst niemand zweimal nacheinander Heimspiel hat
+        function balanceHomeGames(fixtures) {
+            const measure = () => {
+                const home = {};
+                let doubles = 0;
+                let backToBack = 0;
+                fixtures.forEach((f, i) => {
+                    if (home[f.home]) doubles += 1;
+                    home[f.home] = true;
+                    home[f.away] = false;
+                    const prev = fixtures[i - 1];
+                    if (prev && [prev.home, prev.away].some(name => name === f.home || name === f.away)) backToBack += 1;
+                });
+                return [doubles, backToBack];
+            };
+            const pairs = {};
+            fixtures.forEach(f => {
+                const key = [f.home, f.away].sort().join('|');
+                (pairs[key] = pairs[key] || []).push(f);
+            });
+            const lists = Object.values(pairs);
+            const flip = list => list.forEach(f => { [f.home, f.away] = [f.away, f.home]; });
+            const swap = (i, j) => { [fixtures[i], fixtures[j]] = [fixtures[j], fixtures[i]]; };
+            const random = n => Math.floor(Math.random() * n);
+            let [doubles, limit] = measure();
+            const start = Date.now();
+            while (doubles > 0 && Date.now() - start < 300) {
+                let undo;
+                if (Math.random() < 0.5) {
+                    const list = lists[random(lists.length)];
+                    flip(list);
+                    undo = () => flip(list);
+                } else {
+                    const i = random(fixtures.length);
+                    const j = random(fixtures.length);
+                    if (fixtures[i].leg !== fixtures[j].leg) continue;
+                    swap(i, j);
+                    undo = () => swap(i, j);
+                }
+                const [next, backToBack] = measure();
+                if (next <= doubles && backToBack <= limit) doubles = next;
+                else undo();
+            }
+            fixtures.forEach((f, i) => { f.matchNumber = i + 1; });
+        }
+
+        function showChampion() {
+            const names = state.leagueSchedule.players || [];
+            const rows = Object.entries(state.league)
+                .filter(([name]) => names.includes(name))
+                .map(([name, r]) => ({ name, ...r, diff: r.legsFor - r.legsAgainst }))
+                .sort((a, b) => b.points - a.points || b.wins - a.wins || b.diff - a.diff);
+            if (!rows.length) return;
+            const same = r => r.points === rows[0].points && r.wins === rows[0].wins && r.diff === rows[0].diff;
+            document.getElementById('champion-name').textContent = rows.filter(same).map(r => r.name).join(' & ');
+            document.getElementById('champion-table').innerHTML = `<table class="stat-table"><tr><th>Spieler</th><th>Sp</th><th>S</th><th>Legs</th><th>Pkt</th></tr>${rows
+                .map((r, i) => `<tr><th>${i + 1}. ${escapeHtml(r.name)}</th><td>${Number(r.played) || 0}</td><td>${Number(r.wins) || 0}</td><td>${Number(r.legsFor) || 0}:${Number(r.legsAgainst) || 0}</td><td>${Number(r.points) || 0}</td></tr>`).join('')}</table>`;
+            openModal('champion-modal', '#champion-ok-btn');
+        }
+
+        function unlockAudio() {
+            try {
+                audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+                if (audio.state === 'suspended') audio.resume();
+            } catch {
+                audio = null;
+            }
+        }
+
+        // U-Boot: Tauchalarm "A-UU-GA", Sonar-Ping und Blubbern, so lang wie das Bild
+        function playSubmarine(seconds) {
+            unlockAudio();
+            if (!audio) return;
+            const tone = (type, at, length, from, to, volume) => {
+                const osc = audio.createOscillator();
+                const gain = audio.createGain();
+                const t = audio.currentTime + at;
+                osc.type = type;
+                osc.frequency.setValueAtTime(from, t);
+                osc.frequency.exponentialRampToValueAtTime(to, t + Math.min(length, 0.2));
+                gain.gain.setValueAtTime(volume, t);
+                gain.gain.setValueAtTime(volume, t + length * 0.6);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + length);
+                osc.connect(gain).connect(audio.destination);
+                osc.start(t);
+                osc.stop(t + length);
+            };
+            [0, 0.62].forEach(at => {
+                tone('sawtooth', at, 0.18, 170, 440, 0.16);
+                tone('sawtooth', at + 0.17, 0.4, 440, 260, 0.14);
+            });
+            tone('sine', 1.22, seconds - 1.22, 1450, 1400, 0.3);
+            for (let at = 1.15; at < seconds - 0.1; at += 0.08) {
+                tone('sine', at, 0.07, 220 + Math.random() * 350, 800 + Math.random() * 800, 0.12);
+            }
+        }
+function calcAvg(pts, darts) {
             if (!darts) return '0.0';
             return ((pts / darts) * 3).toFixed(1);
         }
@@ -3938,11 +4106,12 @@ inherits: false;
         }
 
         function triggerSub26IfNeeded(points) {
-            if (points === 26 && game && game.cfg && game.cfg.mode === '501') {
+            if (points === 26 && game && game.cfg && X01.includes(game.cfg.mode)) {
                 const modal = document.getElementById('sub26-modal');
                 const diver = modal ? modal.querySelector('.sub-dive-anim') : null;
                 if (!modal) return;
                 modal.classList.remove('hidden');
+                playSubmarine(1.9);
                 if (diver) {
                     diver.classList.remove('sub-dive-anim');
                     void diver.offsetWidth;
@@ -3989,15 +4158,20 @@ inherits: false;
                     previewEl.textContent = `Rest: ${nextScore}${co ? ` · CO: ${co}` : ''}`;
                 }
             } else {
-                previewEl.textContent = `Neu: ${active.score + typed}`;
+                const total = active.score + typed;
+                previewEl.textContent = `Neu: ${total}${game.cfg.mode === 'elim' && total > 301 ? ' (Bust)' : ''}`;
             }
         }
 
         function submitNumpadTurn(darts = 3) {
-            if (!game || game.finished || !isX01Mode()) return;
+            if (!game || game.finished || !(isX01Mode() || game.cfg.mode === 'elim')) return;
             const val = Number(numpadBuffer || '0');
             if (val > 180) {
                 showToast('Maximal 180 Punkte.', true);
+                return;
+            }
+            if (game.cfg.mode === 'elim') {
+                eliminationTurn(val);
                 return;
             }
 
@@ -4149,7 +4323,7 @@ inherits: false;
                         <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Aktuelle Aufnahme:</span>
                         ${turnChips}
                     </div>
-                    <div class="cricket-fields grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                    <div class="cricket-fields grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
                         ${CRICKET_FIELDS.map(f => {
                             const dead = isCricketFieldDead(f);
                             const label = f === 25 ? 'Bull' : String(f);
@@ -4368,7 +4542,11 @@ inherits: false;
             }
 
             const sb = document.getElementById('scoreboard-grid');
-            sb.innerHTML = game.players.map((p, idx) => {
+            const rotate = game.players.length > 4 ? game.activeIdx : 0;
+            if (sb.dataset.active !== String(rotate)) { sb.scrollLeft = 0; sb.dataset.active = rotate; }
+            sb.innerHTML = game.players.map((_, i) => {
+                const idx = (i + rotate) % game.players.length;
+                const p = game.players[idx];
                 const isActive = idx === game.activeIdx;
                 const req = Number(game.cfg.cricketMarks) || 3;
                 const cricketMini = game.cfg.mode === 'cricket' ? `
@@ -4415,12 +4593,12 @@ inherits: false;
             const dartsPanel = document.getElementById('input-darts-panel');
             const specialPanel = document.getElementById('input-special-panel');
 
-            if (!isX01) {
+            if (!isX01 && game.cfg.mode !== 'elim') {
                 numpadPanel.classList.add('hidden');
                 dartsPanel.classList.add('hidden');
                 specialPanel.classList.remove('hidden');
                 renderSpecialPanel();
-            } else if (game.cfg.inputStyle === 'darts') {
+            } else if (isX01 && game.cfg.inputStyle === 'darts') {
                 numpadPanel.classList.add('hidden');
                 dartsPanel.classList.remove('hidden');
                 specialPanel.classList.add('hidden');
@@ -4748,6 +4926,7 @@ inherits: false;
             document.getElementById('confirm-leave-btn').addEventListener('click', () => {
                 closeModal('leave-match-modal', false);
                 clearActiveGame();
+                modeChosen = false;
                 showView('setup');
                 document.getElementById('start-match-btn').focus();
             });
@@ -4757,8 +4936,12 @@ inherits: false;
                 const wasLeague = Boolean(game && game.cfg && game.cfg.leagueEnabled);
                 commitResult();
                 clearActiveGame();
-                showView(wasLeague ? 'league' : 'setup');
-                document.getElementById(wasLeague ? 'league-format-select' : 'start-match-btn').focus();
+                const fixtures = state.leagueSchedule.fixtures || [];
+                const champion = wasLeague && fixtures.length > 0 && fixtures.every(f => f.completed);
+                modeChosen = false;
+                showView(wasLeague && !champion ? 'league' : 'setup');
+                if (champion) showChampion();
+                else document.getElementById(wasLeague ? 'league-format-select' : 'start-match-btn').focus();
             });
 
             document.getElementById('cancel-confirm-action-btn').addEventListener('click', cancelConfirmation);
@@ -4895,6 +5078,27 @@ inherits: false;
             bindNumpadButtons();
             document.getElementById('numpad-ok-btn').addEventListener('click', () => submitNumpadTurn());
             document.getElementById('input-toggle-btn').addEventListener('click', toggleInput);
+            document.addEventListener('pointerdown', unlockAudio, true);
+            document.getElementById('numpad-noscore-btn').addEventListener('click', () => {
+                numpadBuffer = '0';
+                submitNumpadTurn();
+            });
+            document.getElementById('darts-noscore-btn').addEventListener('click', () => {
+                if (!game || game.finished) return;
+                if (game.turnDarts.length) document.getElementById('darts-clear-turn-btn').click();
+                confirmDartsTurn();
+            });
+            document.getElementById('cfg-handicap').addEventListener('change', e => {
+                state.cfg.handicap = e.target.checked;
+                saveState();
+                renderSetup();
+            });
+            document.getElementById('champion-ok-btn').addEventListener('click', () => {
+                closeModal('champion-modal', false);
+                state.cfg.leagueEnabled = false;
+                saveState();
+                showView('setup');
+            });
             document.getElementById('setup-back-btn').addEventListener('click', () => {
                 modeChosen = false;
                 renderSetup();
@@ -4925,12 +5129,7 @@ inherits: false;
                 closeModal('winner-modal', false);
                 doUndo();
             });
-            document.getElementById('quick-scores').addEventListener('click', e => {
-                const btn = e.target.closest('[data-q]');
-                if (!btn || !game || game.finished) return;
-                numpadBuffer = btn.dataset.q;
-                submitNumpadTurn();
-            });
+            
             document.getElementById('checkout-bar').addEventListener('click', e => {
                 const btn = e.target.closest('[data-co]');
                 if (btn) checkout(Number(btn.dataset.co));
@@ -5217,8 +5416,7 @@ inherits: false;
                 showToast(`App auf v${APP_VERSION} aktualisiert.`);
             }
             checkForUpdate();
-            document.addEventListener('visibilitychange', checkForUpdate);
-            setInterval(checkForUpdate, 15 * 60 * 1000);
+            
         });
     })();
     </script>
