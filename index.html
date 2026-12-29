@@ -928,6 +928,7 @@
         .train-keys [data-train-hit="0"] em { color:var(--red); }
         .train-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
         .train-links button { min-height:2.75rem; padding:0 1.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:.875rem; font-weight:600; }
+        .train-links .danger { color:var(--red); }
         .train-links button:disabled { opacity:.4; }
         .double-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.9rem 1rem; margin:0; padding:0; list-style:none; }
         @media (min-width:641px) { .double-grid { grid-template-columns:repeat(7, minmax(0, 1fr)); } }
@@ -3027,14 +3028,6 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 <input id="cfg-sound" type="checkbox" role="switch" class="switch">
             </label>
 
-            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
-                <span>
-                    <span class="block row-title">Ansager</span>
-                    <span class="block text-xs text-slate-400">Sagt Punkte und Restpunkte bei X01, Elimination und im Training an.</span>
-                </span>
-                <input id="cfg-caller" type="checkbox" role="switch" class="switch">
-            </label>
-
             <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div>
                     <h2 class="row-title">Datensicherung</h2>
@@ -3140,7 +3133,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.12.0';
+        const APP_VERSION = '2.14.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -4144,7 +4137,6 @@ uniquePlayers.forEach(ensureLeague);
         function doUndo() {
             if (!undoStack.length) return;
             stopCues();
-            hush();
             let snap;
             do { snap = JSON.parse(undoStack.pop()); } while (undoStack.length && snap.game.players[snap.game.activeIdx].bot);
             game = snap.game;
@@ -4337,10 +4329,8 @@ uniquePlayers.forEach(ensureLeague);
                 t.done = true;
                 bookTraining(t, 1);
                 cueSound(over ? 'bust' : 'set');
-                say(over ? 'Game over.' : `Geschafft! ${trainScore(t.hits)} Punkte.`, over ? 1000 : 2600);
             } else {
                 if (h === 3) cueSound('checkout');
-                say(`${trainScore(t.hits)} ${trainScore(t.hits) === 1 ? 'Punkt' : 'Punkte'}. ${trainSpoken(TRAIN_TARGETS[t.hits.length])}!`, h === 3 ? 1100 : 0);
             }
             saveState();
             renderTraining();
@@ -4377,7 +4367,8 @@ uniquePlayers.forEach(ensureLeague);
                         <button type="button" data-train-start class="train-main">Training starten</button>
                     </div>
                     <h3 class="text-sm font-extrabold text-white">Deine Doppel</h3>
-                    ${doublesOverview(trainName)}`
+                    ${doublesOverview(trainName)}
+                    ${s.dbl ? '<div class="train-links"><button type="button" data-train-reset class="danger">Trainingsstatistik zurücksetzen</button></div>' : ''}`
                     : '<p class="chart-empty">Noch keine Spieler. Lege im Setup einen Spieler an.</p>';
                 return;
             }
@@ -4414,7 +4405,6 @@ uniquePlayers.forEach(ensureLeague);
         function bindTraining() {
             document.getElementById('training-tile').addEventListener('click', () => showView('training'));
             document.getElementById('training-back-btn').addEventListener('click', () => {
-                hush();
                 if (state.training && state.training.done) state.training = null;
                 saveState();
                 modeChosen = false;
@@ -4426,15 +4416,28 @@ uniquePlayers.forEach(ensureLeague);
                 const t = state.training;
                 const start = player => {
                     state.training = { player, hits: [], done: false, best: 0 };
-                    say('Doppel 1!');
                     syncWakeLock();
                 };
                 if (button.dataset.trainHit) return trainHit(Number(button.dataset.trainHit));
+                if ('trainReset' in button.dataset) {
+                    const name = trainName;
+                    requestConfirmation('Trainingsstatistik zurücksetzen?',
+                        `Doppel-Quoten und Bestwert von ${name} werden gelöscht. Average, Siege und alle anderen Statistiken bleiben erhalten.`,
+                        'Zurücksetzen', () => {
+                            const s = statsFor(name);
+                            delete s.dbl;
+                            delete s.bobBest;
+                            delete s.bobGames;
+                            saveState();
+                            renderTraining();
+                            showToast(`Trainingsstatistik von ${name} zurückgesetzt.`);
+                        });
+                    return;
+                }
                 if (button.dataset.trainPlayer) trainName = button.dataset.trainPlayer;
                 else if ('trainStart' in button.dataset) start(trainName);
                 else if ('trainAgain' in button.dataset) start(t.player);
                 else if ('trainUndo' in button.dataset) {
-                    hush();
                     stopCues();
                     if (t.done) bookTraining(t, -1);
                     t.done = false;
@@ -4447,7 +4450,6 @@ uniquePlayers.forEach(ensureLeague);
                         bookTraining(t, 1);
                         trainName = t.player;
                         state.training = null;
-                        hush();
                         saveState();
                         renderTraining();
                     };
@@ -4986,66 +4988,6 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         // Ereignisse eines Wurfs sammeln (z. B. Checkout und Leg) und danach gemeinsam abspielen
-        // ----- Ansager: Sprachausgabe des Geräts -----
-        const canSpeak = 'speechSynthesis' in window;
-        const callerOn = () => canSpeak && state.cfg.caller !== false;
-        let speechTimers = [];
-        let utterances = [];
-        let voiceUnlocked = false;
-
-        function hush() {
-            speechTimers.forEach(clearTimeout);
-            speechTimers = [];
-            utterances = [];
-            if (canSpeak) speechSynthesis.cancel();
-        }
-
-        // iOS erlaubt Sprache erst, wenn das erste Sprechen direkt aus einem Tippen kommt
-        function unlockVoice() {
-            if (voiceUnlocked || !callerOn()) return;
-            voiceUnlocked = true;
-            const silent = new SpeechSynthesisUtterance(' ');
-            silent.volume = 0;
-            speechSynthesis.speak(silent);
-        }
-
-        // delay: Vorlauf für einen Sound, der gleichzeitig beginnt
-        function say(text, delay = 0, options = {}) {
-            if (!callerOn()) return;
-            if (!options.queue) hush();
-            speechTimers.push(setTimeout(() => {
-                if (document.visibilityState !== 'visible') return;
-                const u = new SpeechSynthesisUtterance(text);
-                const german = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang));
-                u.lang = 'de-DE';
-                const voice = german.find(v => /premium|enhanced|erweitert|natural/i.test(v.name)) || german.find(v => /^de.DE/i.test(v.lang)) || german[0];
-                if (voice) u.voice = voice;
-                u.rate = options.rate || 1.05;
-                u.pitch = options.pitch || 1;
-                // Referenz halten, sonst bricht Chrome lange Ansagen ab
-                utterances.push(u);
-                speechSynthesis.speak(u);
-            }, soundOn() ? delay : 0));
-        }
-
-        // Nach der Aufnahme: Punkte ansagen und wer als Nächstes was braucht
-        function announceTurn(thrower, points, bust = false) {
-            if (!game || game.finished) return;
-            const next = game.players[game.activeIdx];
-            // Kein Punkt direkt nach einer Zahl, sonst liest die Stimme „sechzigste“
-            const parts = [bust ? 'Überworfen!' : points === 0 ? 'Kein Score.' : points === 180 ? 'Einhundertachtzig!' : `${points}!`];
-            if (isX01Mode() && next !== thrower && minDarts(next.score, game.cfg.x01Out === 'double')) {
-                parts.push(next.bot ? `Der Computer braucht ${next.score}!` : `${next.name}, du brauchst ${next.score}!`);
-            }
-            const delay = bust ? 1000 : points === 180 ? 1700 : points === 26 && isX01Mode() ? 2300 : 0;
-            say(parts.join(' '), delay, { queue: Boolean(thrower.bot), pitch: points === 180 ? 1.15 : 1 });
-        }
-
-        function announceWin(name, kind) {
-            const text = kind === 'match' ? `${game.cfg.setsToWin > 1 ? 'Spiel, Satz und Sieg' : 'Spiel und Sieg'}: ${name}!` : `${kind === 'set' ? 'Satz' : 'Leg'} für ${name}!`;
-            say(text, isX01Mode() ? 2600 : 1700);
-        }
-
         function cueSound(name) {
             cues.push(name);
             if (cues.length > 1) return;
@@ -5095,7 +5037,6 @@ uniquePlayers.forEach(ensureLeague);
                 const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
                 game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
                 game.pending = true;
-                announceWin(winner.name, 'match');
                 showWinnerModal(winner);
                 return;
             }
@@ -5103,7 +5044,6 @@ uniquePlayers.forEach(ensureLeague);
             game.legStarter = ((game.legStarter || 0) + 1) % game.players.length;
             resetLegScores();
             showToast(`Leg geht an ${winner.name}.`);
-            announceWin(winner.name, winner.legs ? 'leg' : 'set');
         }
 
         function resetLegScores() {
@@ -5352,7 +5292,6 @@ uniquePlayers.forEach(ensureLeague);
             }
 
             advanceTurn();
-            announceTurn(p, val, isBust);
             renderMatch();
         }
 
@@ -5387,7 +5326,6 @@ uniquePlayers.forEach(ensureLeague);
                 showToast(`Bust bei ${p.name}!`, true);
                 cueSound('bust');
                 advanceTurn();
-                announceTurn(p, 0, true);
                 renderMatch();
                 return;
             }
@@ -5417,7 +5355,6 @@ uniquePlayers.forEach(ensureLeague);
                 showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
                 cueSound('bust');
                 advanceTurn();
-                announceTurn(p, 0, true);
             } else {
                 p.score += pts;
                 game.turnDarts.push({ label, pts });
@@ -5438,12 +5375,9 @@ uniquePlayers.forEach(ensureLeague);
         function confirmDartsTurn() {
             if (!game || game.finished) return;
             if (game.cfg.mode === 'elim') {
-                const points = game.turnDarts.reduce((s, d) => s + d.pts, 0);
-                const thrower = game.players[game.activeIdx];
-                if (points === 180) cueSound('max');
+                if (game.turnDarts.reduce((s, d) => s + d.pts, 0) === 180) cueSound('max');
                 pushUndo();
                 advanceTurn();
-                announceTurn(thrower, points);
                 renderMatch();
                 return;
             }
@@ -5456,7 +5390,6 @@ uniquePlayers.forEach(ensureLeague);
             p.setDarts += 3 - game.turnDarts.length;
             recordTurn(p, sum, 3);
             advanceTurn();
-            announceTurn(p, sum);
             renderMatch();
         }
 
@@ -6258,8 +6191,6 @@ uniquePlayers.forEach(ensureLeague);
             const settings = document.getElementById('settings-dialog');
             document.getElementById('settings-btn').addEventListener('click', () => {
                 document.getElementById('cfg-sound').checked = soundOn();
-                document.getElementById('cfg-caller').checked = callerOn();
-                document.getElementById('cfg-caller').disabled = !canSpeak;
                 settings.showModal();
             });
             document.getElementById('settings-close-btn').addEventListener('click', () => settings.close());
@@ -6267,12 +6198,6 @@ uniquePlayers.forEach(ensureLeague);
             settings.addEventListener('click', e => {
                 const r = settings.getBoundingClientRect();
                 if (e.target === settings && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) settings.close();
-            });
-            document.getElementById('cfg-caller').addEventListener('change', e => {
-                state.cfg.caller = e.target.checked;
-                saveState();
-                if (e.target.checked) say('Ansager an.');
-                else hush();
             });
             document.getElementById('cfg-sound').addEventListener('change', e => {
                 state.cfg.sound = e.target.checked;
@@ -6534,7 +6459,6 @@ uniquePlayers.forEach(ensureLeague);
             // Bei Touch zählt erst das Loslassen als Berührung, die Ton erlaubt
             document.addEventListener('pointerup', unlockAudio, true);
             document.addEventListener('click', unlockAudio, true);
-            document.addEventListener('click', unlockVoice, true);
             document.getElementById('numpad-noscore-btn').addEventListener('click', () => {
                 numpadBuffer = '0';
                 submitNumpadTurn();
