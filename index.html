@@ -45,7 +45,7 @@
         }
         :root[data-theme="light"] :is(#leave-match-modal, #confirm-action-modal, #champion-modal, #winner-modal) { background:rgb(0 0 0 / .45); }
         :root[data-theme="light"] #input-numpad-panel > .grid button:not(#numpad-ok-btn, #numpad-clear-btn, :active) { background:#fff; }
-        :root[data-theme="light"] :is(#input-special-panel, #darts-board-grid) .bg-slate-800, :root[data-theme="light"] #input-special-panel [data-halfit-hits]:not([data-halfit-hits="0"]) { background:#fff; }
+        :root[data-theme="light"] #input-special-panel .bg-slate-800, :root[data-theme="light"] #input-special-panel [data-halfit-hits]:not([data-halfit-hits="0"]) { background:#fff; }
         :root[data-theme="light"] .bubble-anim { filter:brightness(1.2); }
         #input-special-panel [data-halfit-hits]:not([data-halfit-hits="0"]) { color:var(--ink) !important; }
         @media (hover:hover) { .hover\:bg-rose-500:hover { color:#fff !important; } }
@@ -228,13 +228,10 @@
                 font-size: 0.65rem;
                 padding: 0.15rem 0.4rem;
             }
-            body.match-active #match-format-badge,
-            body.match-active #checkout-hint {
+            body.match-active #match-format-badge {
                 display: none;
             }
-            body.match-active #undo-btn,
-            body.match-active #new-leg-btn,
-            body.match-active #match-exit-btn {
+            body.match-active #undo-btn {
                 white-space: nowrap;
                 padding: 0.35rem 0.45rem;
                 font-size: 0.65rem;
@@ -288,40 +285,6 @@
             }
             body.match-active #input-darts-panel {
                 gap: 0.3rem;
-            }
-            body.match-active #darts-board-grid {
-                display: flex;
-                flex-direction: column;
-                gap: 0.2rem;
-            }
-            body.match-active #darts-board-grid .darts-board-row {
-                min-width: 0;
-                display: grid;
-                grid-template-columns: 2.4rem minmax(0, 1fr);
-                align-items: center;
-                gap: 0.25rem;
-            }
-            body.match-active #darts-board-grid .darts-board-row > div:last-child {
-                display: grid;
-                grid-template-columns: repeat(10, minmax(0, 1fr));
-                gap: 0.15rem;
-            }
-            body.match-active #darts-board-grid > div:last-child {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 0.2rem;
-            }
-            body.match-active #darts-board-grid .darts-board-row > div:last-child > button {
-                min-height: 2rem;
-                padding: 0.1rem 0;
-                font-size: 0.58rem;
-            }
-            body.match-active #darts-board-grid .darts-board-row > div:first-child {
-                font-size: 0.58rem;
-            }
-            body.match-active #darts-board-grid > div:last-child button {
-                min-height: 2rem;
-                padding: 0.2rem;
             }
             body.match-active #input-special-panel > div:first-child {
                 gap: 0.25rem;
@@ -434,28 +397,6 @@
             body.match-active #input-darts-panel {
                 min-height: 0;
             }
-            body.match-active #darts-board-grid {
-                flex: 1;
-                justify-content: space-around;
-            }
-            body.match-active #darts-board-grid .darts-board-row {
-                flex: 1;
-                min-height: 0;
-            }
-            body.match-active #darts-board-grid .darts-board-row > div:last-child {
-                height: 100%;
-                align-items: stretch;
-            }
-            body.match-active #darts-board-grid .darts-board-row > div:last-child > button,
-            body.match-active #darts-board-grid > div:last-child button {
-                min-height: 2.75rem;
-                height: 100%;
-                max-height: 3.5rem;
-            }
-            body.match-active #darts-ok-btn {
-                min-height: 2.75rem;
-                max-height: 3.5rem;
-            }
             body.match-active #input-special-panel[data-mode="atc"] > div:nth-child(2),
             body.match-active #input-special-panel[data-mode="shanghai"] > div:nth-child(2),
             body.match-active #input-special-panel[data-mode="catch40"] > div:nth-child(2) {
@@ -539,14 +480,6 @@
             body.match-active :is(#input-numpad-panel, #input-darts-panel) { display:flex; flex-direction:column; justify-content:flex-start; gap:.3rem; min-height:0; }
             body.match-active #input-numpad-panel > .grid { flex:1; min-height:0; grid-auto-rows:auto; grid-template-rows:repeat(4, minmax(0, 1fr)); }
             body.match-active #input-numpad-panel > .grid button { min-height:0; height:100%; }
-            body.match-active #darts-board-grid { flex:1; min-height:0; }
-            body.match-active #darts-board-grid .darts-board-row { flex:1; min-height:0; overflow:hidden; }
-            body.match-active #darts-board-grid .darts-board-row > div:last-child { grid-template-rows:repeat(2, minmax(0, 1fr)); height:100%; align-self:stretch; align-items:stretch; }
-            body.match-active #darts-board-grid > div:last-child { flex:0 0 2.2rem; }
-            body.match-active #darts-board-grid button { min-height:0 !important; height:100%; }
-            body.match-active #input-darts-panel > div:first-child > span { display:none; }
-            body.match-active #input-darts-panel > div:first-child > button { white-space:nowrap; }
-            body.match-active #darts-ok-btn { flex:0 0 2.4rem; min-height:0; }
         }
         @media (max-width:640px) and (max-height:699px) {
             #checkout-bar { padding:.25rem .4rem; font-size:.75rem; }
@@ -869,7 +802,7 @@
         .sheet::backdrop { background:rgb(0 0 0 / .55); }
         .sheet > * + * { margin-top:.75rem; }
         .settings-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
-        #settings-close-btn, #drill-close-btn { min-height:2.5rem; padding:0 1.1rem; border-radius:99px; background:#0071e3; color:#fff; font-size:.95rem; font-weight:600; }
+        #settings-close-btn, #drill-close-btn, #match-menu-close-btn { min-height:2.5rem; padding:0 1.1rem; border-radius:99px; background:#0071e3; color:#fff; font-size:.95rem; font-weight:600; }
         #settings-dialog .glass-card button { min-height:2.75rem; border-radius:.8rem; }
         body:has(.sheet[open]) { overflow:hidden; }
 
@@ -932,18 +865,18 @@
         .train-links button:disabled { opacity:.4; }
         .double-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.9rem 1rem; margin:0; padding:0; list-style:none; }
         @media (min-width:641px) { .double-grid { grid-template-columns:repeat(7, minmax(0, 1fr)); } }
-        #drill-close-btn { background:var(--fill3); color:var(--ink); }
+        #drill-close-btn, #match-menu-close-btn { background:var(--fill3); color:var(--ink); }
         .train-head { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
         .train-head strong { white-space:nowrap; }
         @media (min-width:641px) { .train-dots.long { --cols:30 !important; } }
         .train-head strong span { font-size:.5em; }
         @media (max-width:385px) { .train-head strong { font-size:3.2rem; } }
         @media (max-width:345px) { .train-head strong { font-size:2.6rem; } }
-        #drill-options { display:grid; gap:.5rem; }
-        #drill-options button { display:grid; gap:.1rem; min-height:3.75rem; padding:.7rem 1rem; border-radius:1rem; background:var(--fill); color:var(--ink); text-align:left; }
-        :root[data-theme="light"] #drill-options button { background:#fff; }
-        #drill-options b { font-size:1.0625rem; font-weight:600; }
-        #drill-options span { font-size:.8rem; color:var(--muted); }
+        .sheet-options { display:grid; gap:.5rem; }
+        .sheet-options button { display:grid; gap:.1rem; min-height:3.75rem; padding:.7rem 1rem; border-radius:1rem; background:var(--fill); color:var(--ink); text-align:left; }
+        :root[data-theme="light"] .sheet-options button { background:#fff; }
+        .sheet-options b { font-size:1.0625rem; font-weight:600; }
+        .sheet-options span { font-size:.8rem; color:var(--muted); }
         .double-grid button { width:calc(100% + .9rem); margin:-.45rem; padding:.45rem; border-radius:.7rem !important; color:inherit; text-align:left; }
         .double-grid button:active { background:var(--fill); }
         @media (hover:hover) { .double-grid button:hover { background:var(--fill); } }
@@ -953,6 +886,102 @@
         .double-grid i { grid-column:1 / -1; height:4px; margin-top:.3rem; border-radius:2px; background:linear-gradient(#0a84ff, #0a84ff) 0 / var(--q) 100% no-repeat var(--fill3); }
         @media (max-width:640px) and (max-height:600px) { .train-head:not(.drill) small:last-child, .train-head.drill > div:first-child small:first-child { display:none; } .train-head.drill ~ .train-keys button { min-height:4.4rem; } .train-keys button { min-height:5rem; } }
         @media (orientation:landscape) and (max-height:500px) { .train-keys { grid-template-columns:repeat(4, 1fr); } .train-head strong { font-size:2.4rem; } .train-keys button { min-height:5rem; } }
+    
+        /* ----- 2.16: Setup, Match-Leiste, Einzelpfeile, Checkout, Siegerfenster ----- */
+        .text-btn { min-height:2.75rem; padding:0 .4rem; color:var(--link); font-size:1rem; font-weight:500; }
+        .roster-chips { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .roster-chip { display:inline-flex; align-items:center; gap:.4rem; min-height:2.75rem; max-width:100%; padding:0 1.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:1rem; font-weight:500; overflow-wrap:anywhere; }
+        .roster-chip[aria-pressed="true"] { background:#0071e3; color:#fff; font-weight:600; }
+        .roster-chip i { font-style:normal; font-weight:600; }
+        .roster-chip.delete i { color:var(--red); }
+        #player-list li { display:flex; align-items:center; gap:.5rem; min-height:3rem; border-bottom:1px solid var(--line); cursor:grab; }
+        #player-list li:last-child { border-bottom:0; }
+        .order-num { width:1.4rem; color:var(--muted); font-weight:600; font-variant-numeric:tabular-nums; }
+        .order-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink); font-size:1.0625rem; font-weight:500; }
+        #player-list button { width:2.75rem; height:2.75rem; border-radius:50% !important; background:none; color:var(--link); font-size:1.15rem; font-weight:600; }
+        #player-list button:disabled { color:var(--fill3); }
+        #setup-more summary { display:flex; align-items:center; gap:1rem; min-height:4.25rem; padding:.8rem 1rem; cursor:pointer; list-style:none; }
+        #setup-more summary::-webkit-details-marker { display:none; }
+        #setup-more summary span { flex:1; min-width:0; }
+        #setup-more b { display:block; font-size:1.0625rem; font-weight:600; color:var(--ink); }
+        #setup-more small { display:block; margin-top:.1rem; font-size:.875rem; line-height:1.35; color:var(--muted); }
+        #setup-more em { flex:none; font-style:normal; font-size:1rem; font-weight:500; color:var(--link); }
+        #setup-more[open] .when-closed, #setup-more:not([open]) .when-open { display:none; }
+        .setup-more-body { padding:0 1rem 1rem; }
+        #cfg-settings select, #cfg-settings input[type="number"] { min-height:2.75rem; }
+
+        .match-actions svg { width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+        .match-actions #undo-btn { display:inline-flex; align-items:center; gap:.35rem; background:var(--fill3); }
+        .match-actions #match-menu-btn { display:inline-flex; align-items:center; justify-content:center; width:2.75rem; padding:0 !important; }
+        .match-actions #match-menu-btn svg { width:1.5rem; height:1.5rem; stroke-width:3; }
+        @media (max-width:640px) and (orientation:portrait) {
+            body.match-active .match-actions { gap:.35rem !important; }
+            body.match-active .match-actions button { min-height:2.75rem !important; padding:0 .75rem !important; font-size:.85rem !important; }
+            body.match-active .match-actions #undo-btn { padding:0 .95rem !important; font-size:.95rem !important; }
+            body.match-active .match-actions .icon-btn, body.match-active .match-actions #match-menu-btn { width:2.75rem !important; height:2.75rem; padding:0 !important; }
+        }
+        @media (max-width:385px) and (orientation:portrait) {
+            body.match-active .match-actions { gap:.2rem !important; }
+            body.match-active .match-actions button { padding:0 .55rem !important; font-size:.78rem !important; }
+            body.match-active .match-actions #undo-btn { padding:0 .7rem !important; font-size:.85rem !important; }
+            body.match-active .match-actions .icon-btn, body.match-active .match-actions #match-menu-btn { width:2.5rem !important; }
+        }
+        @media (max-width:345px) and (orientation:portrait) { body.match-active #match-round-badge { display:none; } }
+        @media (orientation:landscape) and (max-height:500px) { body.match-active .match-actions { width:100%; justify-content:space-between; } body.match-active .match-actions button { min-height:2.4rem !important; font-size:.8rem !important; padding:0 .7rem !important; } body.match-active .match-actions .icon-btn, body.match-active .match-actions #match-menu-btn { width:2.4rem !important; height:2.4rem; padding:0 !important; } body.match-active #match-round-badge { display:none; } }
+        @media (orientation:landscape) and (max-height:350px) { body.match-active:has(#input-darts-panel:not(.hidden)) #scoreboard-grid .score-num ~ div { display:none; } }
+        /* Kurzer Bildschirm: Platz für die Pfeiltasten statt für Durchschnitte */
+        @media (max-width:640px) and (max-height:680px) and (orientation:portrait) {
+            body.match-active:has(#input-darts-panel:not(.hidden)) #scoreboard-grid .score-num ~ div { display:none; }
+            body.match-active:has(#input-darts-panel:not(.hidden)) #view-match > * { margin-block:0 !important; }
+            body.match-active:has(#input-darts-panel:not(.hidden)) #view-match { gap:.45rem !important; }
+        }
+
+        #darts-keys { display:flex; flex-direction:column; gap:.45rem; }
+        #darts-keys button, .darts-actions button { min-height:2.75rem; border-radius:.9rem !important; background:var(--fill); color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+        #darts-keys button:active, .darts-actions button:active { background:var(--press); }
+        :root[data-theme="light"] #darts-keys :is(.num-grid, .bull-row) button { background:#fff; }
+        .mult-row { display:grid; grid-template-columns:repeat(3, 1fr); gap:.25rem; padding:.2rem; border-radius:1.05rem; background:var(--card); }
+        #darts-keys .mult-row button { background:none; font-size:1rem; }
+        #darts-keys .mult-row button[aria-pressed="true"] { background:var(--fill3); }
+        #darts-keys .mult-row button[data-mult="2"][aria-pressed="true"] { background:#c4161c; color:#fff; }
+        #darts-keys .mult-row button[data-mult="3"][aria-pressed="true"] { background:#0071e3; color:#fff; }
+        .num-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.4rem; }
+        #darts-keys .num-grid button { min-height:3.5rem; font-size:1.45rem; }
+        #darts-keys[data-mult="2"] .num-grid button { box-shadow:inset 0 0 0 2px #c4161c; }
+        #darts-keys[data-mult="3"] .num-grid button { box-shadow:inset 0 0 0 2px #0a84ff; }
+        .bull-row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:.4rem; }
+        #darts-keys .bull-row button { font-size:1.1rem; }
+        #darts-keys button:disabled, .darts-actions button:disabled { opacity:.35; }
+        .darts-actions { display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:.4rem; }
+        .darts-actions #darts-noscore-btn { color:var(--red); }
+        .darts-actions #darts-ok-btn { min-height:3rem; background:#0071e3; color:#fff; font-size:1.15rem; }
+        @media (max-width:640px), (orientation:landscape) and (max-height:500px) {
+            body.match-active #darts-keys { flex:1; min-height:0; }
+            body.match-active #darts-keys .num-grid { flex:1; min-height:0; grid-template-rows:repeat(4, minmax(0, 1fr)); }
+            body.match-active #darts-keys .num-grid button { min-height:0; height:100%; }
+            body.match-active #darts-keys :is(.mult-row, .bull-row) { flex:none; }
+        }
+        @media (max-width:640px) and (max-height:600px), (orientation:landscape) and (max-height:500px) {
+            body.match-active #darts-keys { gap:.3rem; }
+            body.match-active :is(#darts-keys :is(.mult-row, .bull-row), .darts-actions) button { min-height:2.25rem; }
+            body.match-active #darts-keys .num-grid button { font-size:1.2rem; }
+        }
+
+        #checkout-bar { gap:.4rem !important; padding:.5rem .6rem .5rem .9rem !important; border-radius:1.1rem; }
+        #checkout-bar .route { flex:1 1 auto; min-width:0; }
+        #checkout-bar .route small { display:block; font-size:.75rem; font-weight:500; line-height:1.2; }
+        #checkout-bar .route strong { display:block; font-size:1.5rem; line-height:1.1; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+        #checkout-bar button { min-width:2.75rem; min-height:2.75rem; padding:0 .7rem !important; border-radius:99px !important; font-size:.85rem !important; font-weight:600; white-space:nowrap; }
+        @media (max-width:640px) and (max-height:600px), (orientation:landscape) and (max-height:500px) {
+            #checkout-bar { padding:.25rem .4rem .25rem .7rem !important; }
+            #checkout-bar .route strong { font-size:1.15rem; }
+            #checkout-bar button { min-height:2.25rem; padding:0 .55rem !important; font-size:.75rem !important; }
+        }
+
+        .winner-actions { display:grid; gap:.6rem; }
+        .winner-actions button { width:100%; min-height:3.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:1.0625rem; font-weight:600; }
+        .winner-actions .primary { background:#0071e3; color:#fff; }
+        .winner-actions #winner-undo-btn { min-height:2.75rem; background:none; color:var(--link); font-size:.95rem; font-weight:500; }
     </style>
     <style id="tailwind">
 @layer properties;
@@ -976,7 +1005,6 @@ monospace;
 --color-sky-400: #2997ff;
 --color-sky-500: #0071e3;
 --color-rose-200: #ffb3ae;
---color-rose-300: #ff8f88;
 --color-rose-400: #ff6961;
 --color-rose-500: #e0352b;
 --color-slate-100: #f5f5f7;
@@ -1019,7 +1047,6 @@ monospace;
 --font-weight-extrabold: 600;
 --font-weight-black: 700;
 --tracking-tight: -0.025em;
---leading-snug: 1.375;
 --leading-relaxed: 1.625;
 --radius-md: 0.375rem;
 --radius-lg: 0.5rem;
@@ -1259,17 +1286,11 @@ margin-top: calc(var(--spacing) * 2);
 .mt-3 {
 margin-top: calc(var(--spacing) * 3);
 }
-.mr-2 {
-margin-right: calc(var(--spacing) * 2);
-}
 .mb-1\.5 {
 margin-bottom: calc(var(--spacing) * 1.5);
 }
 .ml-1 {
 margin-left: var(--spacing);
-}
-.ml-auto {
-margin-left: auto;
 }
 .block {
 display: block;
@@ -1282,9 +1303,6 @@ display: grid;
 }
 .hidden {
 display: none;
-}
-.inline-flex {
-display: inline-flex;
 }
 .table {
 display: table;
@@ -1321,9 +1339,6 @@ width: calc(var(--spacing) * 3.5);
 }
 .w-4 {
 width: calc(var(--spacing) * 4);
-}
-.w-5 {
-width: calc(var(--spacing) * 5);
 }
 .w-11 {
 width: calc(var(--spacing) * 11);
@@ -1363,9 +1378,6 @@ flex-shrink: 0;
 }
 .animate-bounce {
 animation: var(--animate-bounce);
-}
-.cursor-grab {
-cursor: grab;
 }
 .cursor-pointer {
 cursor: pointer;
@@ -1430,9 +1442,6 @@ gap: calc(var(--spacing) * 3.5);
 .gap-4 {
 gap: calc(var(--spacing) * 4);
 }
-.gap-5 {
-gap: calc(var(--spacing) * 5);
-}
 :where(.space-y-1 > :not(:last-child)) {
 --tw-space-y-reverse: 0;
 margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
@@ -1489,9 +1498,6 @@ overflow: hidden;
 text-overflow: ellipsis;
 white-space: nowrap;
 }
-.overflow-hidden {
-overflow: hidden;
-}
 .overflow-x-auto {
 overflow-x: auto;
 }
@@ -1531,20 +1537,10 @@ border-top-width: 1px;
 border-bottom-style: var(--tw-border-style);
 border-bottom-width: 1px;
 }
-.border-l {
-border-left-style: var(--tw-border-style);
-border-left-width: 1px;
-}
 .border-amber-400\/40 {
 border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 40%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
 border-color: color-mix(in oklab, var(--color-amber-400) 40%, transparent);
-}
-}
-.border-current\/20 {
-border-color: currentcolor;
-@supports (color: color-mix(in lab, red, red)) {
-border-color: color-mix(in oklab, currentcolor 20%, transparent);
 }
 }
 .border-emerald-400\/30 {
@@ -1586,12 +1582,6 @@ border-color: color-mix(in srgb, #2997ff 40%, transparent);
 border-color: color-mix(in oklab, var(--color-sky-400) 40%, transparent);
 }
 }
-.border-sky-400\/50 {
-border-color: color-mix(in srgb, #2997ff 50%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-border-color: color-mix(in oklab, var(--color-sky-400) 50%, transparent);
-}
-}
 .border-slate-700 {
 border-color: var(--color-slate-700);
 }
@@ -1620,12 +1610,6 @@ background-color: color-mix(in oklab, var(--color-amber-500) 10%, transparent);
 background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 20%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
 background-color: color-mix(in oklab, var(--color-amber-500) 20%, transparent);
-}
-}
-.bg-amber-500\/25 {
-background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 25%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-background-color: color-mix(in oklab, var(--color-amber-500) 25%, transparent);
 }
 }
 .bg-cyan-200\/75 {
@@ -1690,9 +1674,6 @@ background-color: color-mix(in srgb, #0071e3 20%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
 background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
 }
-}
-.bg-slate-100 {
-background-color: var(--color-slate-100);
 }
 .bg-slate-700 {
 background-color: var(--color-slate-700);
@@ -1835,9 +1816,6 @@ padding-block: calc(var(--spacing) * 4);
 .py-6 {
 padding-block: calc(var(--spacing) * 6);
 }
-.pt-1 {
-padding-top: var(--spacing);
-}
 .pt-2 {
 padding-top: calc(var(--spacing) * 2);
 }
@@ -1909,10 +1887,6 @@ font-size: 11px;
 --tw-leading: var(--leading-relaxed);
 line-height: var(--leading-relaxed);
 }
-.leading-snug {
---tw-leading: var(--leading-snug);
-line-height: var(--leading-snug);
-}
 .font-black {
 --tw-font-weight: var(--font-weight-black);
 font-weight: var(--font-weight-black);
@@ -1947,9 +1921,6 @@ color: var(--color-emerald-300);
 }
 .text-rose-200 {
 color: var(--color-rose-200);
-}
-.text-rose-300 {
-color: var(--color-rose-300);
 }
 .text-rose-400 {
 color: var(--color-rose-400);
@@ -2069,12 +2040,6 @@ color: var(--color-sky-100);
 color: var(--color-slate-500);
 }
 @media (hover: hover) {
-.hover\:border-slate-500:hover {
-border-color: var(--color-slate-500);
-}
-.hover\:bg-amber-400:hover {
-background-color: var(--color-amber-400);
-}
 .hover\:bg-amber-500\/30:hover {
 background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 30%, transparent);
 }
@@ -2086,22 +2051,8 @@ background-color: color-mix(in oklab, var(--color-amber-500) 30%, transparent);
 .hover\:bg-emerald-400:hover {
 background-color: var(--color-emerald-400);
 }
-.hover\:bg-emerald-500:hover {
-background-color: var(--color-emerald-500);
-}
 .hover\:bg-rose-400:hover {
 background-color: var(--color-rose-400);
-}
-.hover\:bg-rose-500:hover {
-background-color: var(--color-rose-500);
-}
-.hover\:bg-rose-500\/25:hover {
-background-color: color-mix(in srgb, #e0352b 25%, transparent);
-}
-@supports (color: color-mix(in lab, red, red)) {
-.hover\:bg-rose-500\/25:hover {
-background-color: color-mix(in oklab, var(--color-rose-500) 25%, transparent);
-}
 }
 .hover\:bg-rose-500\/30:hover {
 background-color: color-mix(in srgb, #e0352b 30%, transparent);
@@ -2174,9 +2125,6 @@ grid-template-columns: repeat(3, minmax(0, 1fr));
 .sm\:grid-cols-4 {
 grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.sm\:grid-cols-10 {
-grid-template-columns: repeat(10, minmax(0, 1fr));
-}
 .sm\:flex-row {
 flex-direction: row;
 }
@@ -2188,11 +2136,6 @@ gap: calc(var(--spacing) * 2.5);
 }
 .sm\:gap-3\.5 {
 gap: calc(var(--spacing) * 3.5);
-}
-:where(.sm\:space-y-3 > :not(:last-child)) {
---tw-space-y-reverse: 0;
-margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
-margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
 }
 :where(.sm\:space-y-4 > :not(:last-child)) {
 --tw-space-y-reverse: 0;
@@ -2231,9 +2174,6 @@ padding-block: var(--spacing);
 }
 .sm\:py-3 {
 padding-block: calc(var(--spacing) * 3);
-}
-.sm\:py-3\.5 {
-padding-block: calc(var(--spacing) * 3.5);
 }
 .sm\:py-4 {
 padding-block: calc(var(--spacing) * 4);
@@ -2291,9 +2231,6 @@ grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 }
 @media (width >= 64rem) {
-.lg\:col-span-2 {
-grid-column: span 2 / span 2;
-}
 .lg\:col-span-4 {
 grid-column: span 4 / span 4;
 }
@@ -2672,7 +2609,28 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 <button id="setup-back-btn" type="button" aria-label="Zurück zur Spielauswahl" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
                 <h2 id="setup-title" class="text-lg font-extrabold text-white"></h2>
             </div>
-            <div class="glass-card rounded-3xl p-4 sm:p-6">
+            <!-- Spieler & Reihenfolge -->
+            <div id="setup-players" class="glass-card p-4 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-extrabold text-white">Wer spielt mit?</h2>
+                    <button id="roster-edit-btn" type="button" class="text-btn" aria-pressed="false">Bearbeiten</button>
+                </div>
+                <div id="saved-roster" class="roster-chips"></div>
+                <div class="flex gap-2">
+                    <input id="new-player-name" type="text" placeholder="Neuer Spieler" aria-label="Name des neuen Spielers" class="flex-1 min-w-0 rounded-2xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-sm font-semibold text-white placeholder:text-slate-500">
+                    <button id="add-player-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-extrabold text-white transition">Hinzufügen</button>
+                </div>
+                <div id="player-order" class="space-y-2">
+                    <h3 class="text-sm font-bold text-slate-400">Reihenfolge</h3>
+                    <ul id="player-list"></ul>
+                </div>
+                <p id="bot-hint" class="hidden text-xs font-bold text-slate-400"></p>
+            </div>
+
+            <!-- Regeln: Kurzfassung, Details auf Wunsch -->
+            <details id="setup-more" class="glass-card">
+                <summary><span><b>Spielregeln</b><small id="setup-summary"></small></span><em class="when-closed">Anpassen</em><em class="when-open">Schließen</em></summary>
+                <div class="setup-more-body">
             <div id="cfg-settings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div id="cfg-mode-wrap">
                         <label for="cfg-mode" class="block text-xs font-bold text-slate-400 mb-1.5">Startpunkte</label>
@@ -2728,7 +2686,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     </div>
 
                     <div>
-                        <label for="cfg-legs" class="block text-xs font-bold text-slate-400 mb-1.5">Legs pro Set</label>
+                        <label for="cfg-legs" class="block text-xs font-bold text-slate-400 mb-1.5">Legs zum Set-Gewinn</label>
                         <input id="cfg-legs" type="number" inputmode="numeric" min="1" max="15" value="3" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
                     </div>
 
@@ -2750,32 +2708,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         </select>
                     </div>
                 </div>
-            </div>
-
-            <!-- Spieler & Reihenfolge -->
-            <div id="setup-players" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                <div class="glass-card rounded-3xl p-4 sm:p-6 lg:col-span-2 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-base sm:text-lg font-extrabold text-white">Spieler &amp; Wurfreihenfolge</h2>
-                        <span class="text-xs text-slate-400">Ziehen oder Pfeile nutzen</span>
-                    </div>
-
-                    <div class="flex gap-2">
-                        <input id="new-player-name" type="text" placeholder="Name" aria-label="Spielername" class="flex-1 min-w-0 rounded-2xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-sm font-semibold text-white placeholder:text-slate-500">
-                        <button id="add-player-btn" type="button" class="rounded-2xl bg-sky-500 hover:bg-sky-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 transition">
-                            Hinzufügen
-                        </button>
-                    </div>
-
-                    <ul id="player-list" class="space-y-2"></ul>
-                    <p id="bot-hint" class="hidden text-xs font-bold text-slate-400"></p>
                 </div>
-
-                <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
-                    <h2 class="text-base sm:text-lg font-extrabold text-white">Gespeicherte Spieler</h2>
-                    <div id="saved-roster" class="flex flex-wrap gap-2"></div>
-                </div>
-            </div>
+            </details>
 
             <!-- Untere Startleiste -->
             <div id="setup-start" class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -2800,20 +2734,12 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         <span id="match-round-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-sm font-bold text-slate-300">Runde 1</span>
                         <span id="match-format-badge" class="text-[11px] sm:text-sm font-semibold text-slate-400">Sets 1 · Legs 1</span>
                     </div>
-                    <div id="checkout-hint" class="text-[11px] sm:text-sm font-bold text-emerald-300 leading-snug"></div>
                 </div>
                 <div class="match-actions">
                     <button type="button" data-theme-toggle class="icon-btn"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
                     <button id="input-toggle-btn" type="button"></button>
-                    <button id="undo-btn" type="button">
-                        Undo
-                    </button>
-                    <button id="new-leg-btn" type="button">
-                        Neues Leg
-                    </button>
-                    <button id="match-exit-btn" type="button">
-                        Setup
-                    </button>
+                    <button id="undo-btn" type="button" aria-label="Letzte Eingabe zurücknehmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12h-2"/></svg>Zurück</button>
+                    <button id="match-menu-btn" type="button" aria-label="Weitere Aktionen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
                 </div>
             </div>
             <p id="match-status-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -2863,17 +2789,12 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
             <!-- Einzel-Pfeil-Eingabe (X01) -->
             <div id="input-darts-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] sm:text-xs font-black text-slate-400">Einzel-Pfeile (S / D / T)</span>
-                    <button id="darts-noscore-btn" type="button" class="ml-auto mr-2 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-1 text-xs font-black text-rose-200">No Score</button>
-<button id="darts-clear-turn-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200">
-                        Aufnahme leeren
-                    </button>
+                <div id="darts-keys"></div>
+                <div class="darts-actions">
+                    <button id="darts-clear-turn-btn" type="button">Leeren</button>
+                    <button id="darts-noscore-btn" type="button">No Score</button>
+                    <button id="darts-ok-btn" type="button">OK</button>
                 </div>
-                <div id="darts-board-grid" class="space-y-2.5 sm:space-y-3"></div>
-                <button id="darts-ok-btn" type="button" class="w-full rounded-xl sm:rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 sm:py-3.5 text-sm sm:text-base font-black text-slate-950 transition">
-                    OK
-                </button>
             </div>
 
             <!-- Spezial-Eingabemasken (ATC, Cricket, Shanghai, Half-It, Killer, Catch 40) -->
@@ -3067,7 +2988,19 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             <h2 id="drill-title" class="font-bold text-white">Doppel üben</h2>
             <button id="drill-close-btn" type="button">Abbrechen</button>
         </div>
-        <div id="drill-options"></div>
+        <div id="drill-options" class="sheet-options"></div>
+    </dialog>
+
+    <!-- Match-Menü -->
+    <dialog id="match-menu" class="sheet" aria-labelledby="match-menu-title">
+        <div class="settings-head">
+            <h2 id="match-menu-title" class="font-bold text-white">Match</h2>
+            <button id="match-menu-close-btn" type="button">Schließen</button>
+        </div>
+        <div class="sheet-options">
+            <button id="new-leg-btn" type="button"><b>Leg neu starten</b><span>Die Würfe aus diesem Leg zählen nicht</span></button>
+            <button id="match-exit-btn" type="button"><b>Match verlassen</b><span>Zurück zum Setup, das Match wird beendet</span></button>
+        </div>
     </dialog>
 
     <div id="leave-match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -3147,17 +3080,17 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 <p id="winner-subtitle" class="text-sm font-semibold text-slate-300"></p>
             </div>
             <div id="winner-stats" class="overflow-x-auto"></div>
-            <button id="winner-undo-btn" type="button" class="w-full rounded-2xl bg-slate-800 border border-slate-700 py-2.5 text-sm font-bold text-slate-200">Letzte Eingabe zurücknehmen</button>
-            <button id="winner-rematch-btn" type="button" class="w-full rounded-2xl bg-slate-100 py-3 text-sm font-black text-slate-950">Revanche</button>
-            <button id="winner-ok-btn" type="button" class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950 transition">
-                OK
-            </button>
+            <div class="winner-actions">
+                <button id="winner-rematch-btn" type="button" class="primary">Revanche</button>
+                <button id="winner-ok-btn" type="button">Fertig</button>
+                <button id="winner-undo-btn" type="button">Letzte Eingabe zurücknehmen</button>
+            </div>
         </div>
     </div>
 
     <script>
     (() => {
-        const APP_VERSION = '2.15.0';
+        const APP_VERSION = '2.16.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -3234,6 +3167,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         let modalReturnFocus = null;
         let pendingConfirmation = null;
         let modeChosen = false;
+        let rosterEdit = false;
         const X01 = ['301', '501', '701'];
         let wakeLock = null;
         let botTimer = null;
@@ -3812,6 +3746,27 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             }).join('');
         }
 
+        const handicapOn = () => Boolean(state.cfg.handicap) && X01.includes(state.cfg.mode);
+
+        // Kurzfassung der Regeln über „Anpassen“
+        function setupSummary() {
+            const c = state.cfg;
+            const parts = [];
+            if (X01.includes(c.mode)) {
+                parts.push(c.mode, c.x01Out === 'double' ? 'Double Out' : 'Straight Out');
+                if (c.x01In === 'double') parts.push('Double In');
+            }
+            if (c.mode === 'cricket') parts.push(`${c.cricketMarks}× zum Schließen`);
+            if (c.setsToWin > 1) parts.push(`${c.setsToWin} Gewinnsätze`);
+            parts.push(`${c.legsPerSet} ${c.legsPerSet === 1 ? 'Gewinnleg' : 'Gewinnlegs'}`);
+            if (botLevel()) parts.push(`Computer Ø ${botLevel()}`);
+            if (handicapOn()) parts.push('Handicap');
+            if (X01.includes(c.mode) && c.inputStyle === 'darts') parts.push('Einzelpfeile');
+            if (c.mode === 'killer') parts.push('Killer-Zahlen');
+            parts.push(c.leagueEnabled ? 'Liga' : c.koEnabled ? 'K.-o.-Turnier' : 'Einzelmatch');
+            return parts.join(', ');
+        }
+
         function renderSetup() {
             const { cfg, players, roster } = state;
             document.getElementById('cfg-mode').value = cfg.mode;
@@ -3833,19 +3788,14 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             renderKillerSetup();
 
             const listEl = document.getElementById('player-list');
+            document.getElementById('player-order').classList.toggle('hidden', players.length < 2 && !handicapOn());
             listEl.innerHTML = players.map((name, idx) => `
-                <li data-idx="${idx}" draggable="true" class="flex items-center justify-between gap-2 rounded-2xl bg-slate-900/90 border border-slate-700/80 px-3.5 py-2.5">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="cursor-grab text-slate-500 select-none">⋮⋮</span>
-                        <span class="text-xs font-black text-sky-400 w-5">${idx + 1}.</span>
-                        <span class="font-bold text-white truncate">${escapeHtml(name)}</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        ${state.cfg.handicap && X01.includes(state.cfg.mode) ? `<input type="number" inputmode="numeric" data-start="${idx}" min="2" max="1001" value="${Number((state.cfg.starts || {})[name]) || ''}" placeholder="${state.cfg.mode}" aria-label="Startpunkte (Handicap) für ${escapeHtml(name)}" class="w-16 rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-xs font-bold text-white">` : ''}
-                        <button type="button" data-move-up="${idx}" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                        <button type="button" data-move-down="${idx}" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200" ${idx === players.length - 1 ? 'disabled' : ''}>↓</button>
-                        <button type="button" data-remove-player="${idx}" class="rounded-xl bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-200">✕</button>
-                    </div>
+                <li data-idx="${idx}" draggable="true">
+                    <span class="order-num">${idx + 1}</span>
+                    <span class="order-name">${escapeHtml(name)}</span>
+                    ${state.cfg.handicap && X01.includes(state.cfg.mode) ? `<input type="number" inputmode="numeric" data-start="${idx}" min="2" max="1001" value="${Number((state.cfg.starts || {})[name]) || ''}" placeholder="${state.cfg.mode}" aria-label="Startpunkte (Handicap) für ${escapeHtml(name)}" class="w-16 rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-xs font-bold text-white">` : ''}
+                    <button type="button" data-move-up="${idx}" aria-label="${escapeHtml(name)} nach oben" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                    <button type="button" data-move-down="${idx}" aria-label="${escapeHtml(name)} nach unten" ${idx === players.length - 1 ? 'disabled' : ''}>↓</button>
                 </li>
             `).join('');
 
@@ -3855,22 +3805,20 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
             renderStats();
             const rosterEl = document.getElementById('saved-roster');
-            rosterEl.innerHTML = roster.map(name => {
+            // Mitspieler ohne gespeicherten Eintrag bleiben sichtbar, solange sie mitspielen
+            const names = [...new Set([...roster, ...players])];
+            if (!roster.length) rosterEdit = false;
+            const edit = document.getElementById('roster-edit-btn');
+            edit.textContent = rosterEdit ? 'Fertig' : 'Bearbeiten';
+            edit.setAttribute('aria-pressed', String(rosterEdit));
+            edit.classList.toggle('hidden', !roster.length);
+            document.getElementById('setup-summary').textContent = setupSummary();
+            rosterEl.innerHTML = (rosterEdit ? roster : names).map(name => {
+                const label = escapeHtml(name);
                 const active = players.includes(name);
-                return `
-                    <div class="inline-flex items-center rounded-xl border overflow-hidden transition ${
-                        active
-                            ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                            : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
-                    }">
-                        <button type="button" data-roster-toggle="${escapeHtml(name)}" class="px-3 py-1.5 text-xs font-bold">
-                            ${escapeHtml(name)}
-                        </button>
-                        <button type="button" data-roster-delete="${escapeHtml(name)}" title="Spieler dauerhaft löschen" class="px-2 py-1.5 text-xs font-black text-rose-300 hover:bg-rose-500/25 border-l border-current/20">
-                            ✕
-                        </button>
-                    </div>
-                `;
+                return rosterEdit
+                    ? `<button type="button" class="roster-chip delete" data-roster-delete="${label}" aria-label="${label} löschen">${label}<i aria-hidden="true">✕</i></button>`
+                    : `<button type="button" class="roster-chip" data-roster-toggle="${label}" aria-pressed="${active}">${active ? '<i aria-hidden="true">✓</i>' : ''}${label}</button>`;
             }).join('');
         }
 
@@ -4164,6 +4112,7 @@ uniquePlayers.forEach(ensureLeague);
         function doUndo() {
             if (!undoStack.length) return;
             stopCues();
+            dartMult = 1;
             let snap;
             do { snap = JSON.parse(undoStack.pop()); } while (undoStack.length && snap.game.players[snap.game.activeIdx].bot);
             game = snap.game;
@@ -4260,8 +4209,8 @@ uniquePlayers.forEach(ensureLeague);
             const toggle = document.getElementById('input-toggle-btn');
             toggle.classList.toggle('hidden', !isX01Mode());
             toggle.textContent = game.cfg.inputStyle === 'darts' ? 'Numpad' : 'Einzelpfeile';
-            bar.innerHTML = show ? `<span>Checkout ${p.score}${route ? ' · ' + route : ''}</span>` + [1, 2, 3].filter(d => d >= min && d <= left)
-                .map(d => `<button type="button" data-co="${d}">${d} Dart${d > 1 ? 's' : ''}</button>`).join('') : '';
+            bar.innerHTML = show ? `<div class="route">${route ? `<small>Checkout ${p.score}</small><strong>${route}</strong>` : `<strong>Checkout ${p.score}</strong>`}</div>` + [1, 2, 3].filter(d => d >= min && d <= left)
+                .map(d => `<button type="button" data-co="${d}" aria-label="Ausgecheckt mit ${d} Dart${d > 1 ? 's' : ''}">✓ ${d} Dart${d > 1 ? 's' : ''}</button>`).join('') : '';
             
         }
 
@@ -4297,7 +4246,9 @@ uniquePlayers.forEach(ensureLeague);
                 ['Höchstes Checkout', p => stOf(p).co || '–'],
                 ['Bestes Leg (Darts)', p => stOf(p).bl || '–']);
             if (game.cfg.mode === 'cricket') rows.push(['Marks pro Runde', p => mpr(stOf(p))]);
-            document.getElementById('winner-stats').innerHTML = `<table class="stat-table"><tr><th></th>${game.players.map(p => `<th>${escapeHtml(p.name)}</th>`).join('')}</tr>${rows
+            // Zeilen ohne einen einzigen Wert weglassen, die Legs bleiben immer stehen
+            const shown = rows.filter(([, f], i) => i === 0 || game.players.some(p => ![0, '0', '0.0', '0.00', '–'].includes(f(p))));
+            document.getElementById('winner-stats').innerHTML = `<table class="stat-table"><tr><th></th>${game.players.map(p => `<th>${escapeHtml(p.name)}</th>`).join('')}</tr>${shown
                 .map(([label, f]) => `<tr><th>${label}</th>${game.players.map(p => `<td>${f(p)}</td>`).join('')}</tr>`).join('')}</table>`;
         }
 
@@ -5339,11 +5290,13 @@ uniquePlayers.forEach(ensureLeague);
             const subEl = document.getElementById('winner-subtitle');
             if (!modal || !nameEl || !subEl) return;
             nameEl.textContent = winner.name;
-            subEl.textContent = `${game.ko ? koRoundName(game.ko[0]) + ' · ' : ''}${winner.sets} von ${game.cfg.setsToWin} Sets gewonnen`;
+            subEl.textContent = `${game.ko ? koRoundName(game.ko[0]) + ' · ' : ''}${game.cfg.setsToWin > 1 ? `${winner.sets} Sets gewonnen` : num(game.matchLegs[winner.name]) > 1 ? `${game.matchLegs[winner.name]} Legs gewonnen` : 'Leg gewonnen'}`;
             renderWinnerStats();
             document.getElementById('winner-undo-btn').classList.toggle('hidden', !game.pending);
-            document.getElementById('winner-rematch-btn').classList.toggle('hidden', Boolean(game.cfg.leagueEnabled || game.ko));
-            openModal('winner-modal', '#winner-ok-btn');
+            const rematch = !(game.cfg.leagueEnabled || game.ko);
+            document.getElementById('winner-rematch-btn').classList.toggle('hidden', !rematch);
+            document.getElementById('winner-ok-btn').classList.toggle('primary', !rematch);
+            openModal('winner-modal', rematch ? '#winner-rematch-btn' : '#winner-ok-btn');
         }
 
         function updateNumpadLivePreview() {
@@ -5365,8 +5318,8 @@ uniquePlayers.forEach(ensureLeague);
                 if (nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1)) {
                     previewEl.textContent = `Rest: ${nextScore} (Bust)`;
                 } else {
-                    const co = getOfficialCheckout(nextScore, 3);
-                    previewEl.textContent = `Rest: ${nextScore}${co ? ` · CO: ${co}` : ''}`;
+                    const co = typed ? getOfficialCheckout(nextScore, 3) : '';
+                    previewEl.textContent = `Rest: ${nextScore}${co ? `, dann ${co}` : ''}`;
                 }
             } else {
                 previewEl.textContent = `Neu: ${active.score + typed}`;
@@ -5711,32 +5664,28 @@ uniquePlayers.forEach(ensureLeague);
             `;
         }
 
-        function renderDartsBoard() {
-            const grid = document.getElementById('darts-board-grid');
-            const rows = [
-                { mult: 1, title: 'Single', prefix: 'S', cls: 'bg-slate-800 hover:bg-sky-500 hover:text-slate-950' },
-                { mult: 2, title: 'Double', prefix: 'D', cls: 'bg-rose-500/20 hover:bg-rose-500 border border-rose-400/30' },
-                { mult: 3, title: 'Triple', prefix: 'T', cls: 'bg-emerald-500/20 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-400/30' }
-            ];
+        // Double und Triple gelten nur für den nächsten Pfeil
+        let dartMult = 1;
 
-            grid.innerHTML = rows.map(r => `
-                <div class="darts-board-row space-y-1.5">
-                    <div class="text-xs font-bold text-slate-400">${r.title}</div>
-                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                        ${Array.from({ length: 20 }, (_, i) => i + 1).map(n => `
-                            <button type="button" data-dart-mult="${r.mult}" data-dart-val="${n}" class="rounded-xl ${r.cls} py-2 text-xs font-black text-white transition">
-                                ${r.prefix}${n}
-                            </button>
-                        `).join('')}
-                    </div>
+        function renderDartsBoard() {
+            const prefix = { 1: '', 2: 'D', 3: 'T' }[dartMult];
+            const key = (mult, value, label, extra = '') => `<button type="button" data-dart-mult="${mult}" data-dart-val="${value}" ${extra}>${label}</button>`;
+            const clear = game.turnDarts.length === 0;
+            document.getElementById('darts-clear-turn-btn').disabled = clear;
+            const grid = document.getElementById('darts-keys');
+            grid.dataset.mult = dartMult;
+            grid.innerHTML = `
+                <div class="mult-row" role="group" aria-label="Feld">
+                    ${[[1, 'Single'], [2, 'Double'], [3, 'Triple']].map(([m, name]) => `<button type="button" data-mult="${m}" aria-pressed="${dartMult === m}">${name}</button>`).join('')}
                 </div>
-            `).join('') + `
-                <div class="grid grid-cols-3 gap-2 pt-1">
-                    <button type="button" data-dart-mult="1" data-dart-val="25" class="rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 py-2.5 text-xs font-black">25</button>
-                    <button type="button" data-dart-mult="2" data-dart-val="25" class="rounded-xl bg-amber-500/25 hover:bg-amber-400 hover:text-slate-950 border border-amber-400/40 py-2.5 text-xs font-black text-amber-200">Bull (50)</button>
-                    <button type="button" data-dart-mult="0" data-dart-val="0" class="rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 py-2.5 text-xs font-bold text-slate-300">Miss</button>
+                <div class="num-grid">
+                    ${Array.from({ length: 20 }, (_, i) => key(dartMult, i + 1, `${prefix}${i + 1}`)).join('')}
                 </div>
-            `;
+                <div class="bull-row">
+                    ${dartMult === 1 ? key(1, 25, '25') : ''}
+                    ${key(2, 25, 'Bull', dartMult === 3 ? 'disabled' : '')}
+                    ${key(0, 0, 'Daneben')}
+                </div>`;
         }
 
         function renderMatch() {
@@ -5762,28 +5711,6 @@ uniquePlayers.forEach(ensureLeague);
             if (announcement && active) {
                 const standing = game.cfg.mode === 'killer' ? `${active.lives} Leben` : `Punktestand ${active.score}`;
                 announcement.textContent = `${active.name} am Zug. ${standing}. Runde ${game.round}.`;
-            }
-
-            const hintEl = document.getElementById('checkout-hint');
-            if (isX01 && active) {
-                const useDarts = game.cfg.inputStyle === 'darts';
-                const typedVal = !useDarts ? Number(numpadBuffer || '0') : 0;
-                const effectiveScore = !useDarts && numpadBuffer !== '' ? active.score - typedVal : active.score;
-                const effectiveDartsLeft = useDarts ? dartsLeft : 3;
-
-                if (effectiveScore < 0 || (game.cfg.x01Out === 'double' && effectiveScore === 1)) {
-                    hintEl.textContent = 'Bust bei aktueller Eingabe';
-                } else {
-                    const out3 = getOfficialCheckout(effectiveScore, 3);
-                    const outNow = getOfficialCheckout(effectiveScore, effectiveDartsLeft);
-                    if (out3) {
-                        hintEl.textContent = `3-Dart-Checkout: ${out3}${outNow && outNow !== out3 ? ` · Aktuell (${effectiveDartsLeft} Dart${effectiveDartsLeft > 1 ? 's' : ''}): ${outNow}` : ''}`;
-                    } else {
-                        hintEl.textContent = '';
-                    }
-                }
-            } else {
-                hintEl.textContent = '';
             }
 
             const sb = document.getElementById('scoreboard-grid');
@@ -6294,6 +6221,8 @@ uniquePlayers.forEach(ensureLeague);
                 if (!tile) return;
                 state.cfg.mode = tile.dataset.mode === 'x01' ? state.cfg.x01Start : tile.dataset.mode;
                 modeChosen = true;
+                rosterEdit = false;
+                document.getElementById('setup-more').open = false;
                 saveState();
                 renderSetup();
                 window.scrollTo(0, 0);
@@ -6458,16 +6387,12 @@ uniquePlayers.forEach(ensureLeague);
             document.getElementById('player-list').addEventListener('click', e => {
                 const up = e.target.closest('[data-move-up]');
                 const down = e.target.closest('[data-move-down]');
-                const rem = e.target.closest('[data-remove-player]');
                 if (up) {
                     const i = Number(up.dataset.moveUp);
                     if (i > 0) [state.players[i - 1], state.players[i]] = [state.players[i], state.players[i - 1]];
                 } else if (down) {
                     const i = Number(down.dataset.moveDown);
                     if (i < state.players.length - 1) [state.players[i + 1], state.players[i]] = [state.players[i], state.players[i + 1]];
-                } else if (rem) {
-                    const i = Number(rem.dataset.removePlayer);
-                    if (state.players.length > 1) state.players.splice(i, 1);
                 } else return;
                 saveState();
                 renderSetup();
@@ -6531,6 +6456,10 @@ uniquePlayers.forEach(ensureLeague);
                 });
             });
 
+            document.getElementById('roster-edit-btn').addEventListener('click', () => {
+                rosterEdit = !rosterEdit;
+                renderSetup();
+            });
             document.getElementById('saved-roster').addEventListener('click', e => {
                 const delBtn = e.target.closest('[data-roster-delete]');
                 if (delBtn) {
@@ -6553,6 +6482,7 @@ uniquePlayers.forEach(ensureLeague);
                 const idx = state.players.indexOf(name);
                 if (idx >= 0) {
                     if (state.players.length > 1) state.players.splice(idx, 1);
+                    else showToast('Mindestens ein Spieler muss mitspielen.', true);
                 } else {
                     state.players.push(name);
                 }
@@ -6560,8 +6490,19 @@ uniquePlayers.forEach(ensureLeague);
                 renderSetup();
             });
 
+            document.getElementById('setup-more').addEventListener('change', () => {
+                document.getElementById('setup-summary').textContent = setupSummary();
+            });
             document.getElementById('start-match-btn').addEventListener('click', startMatch);
             document.getElementById('undo-btn').addEventListener('click', doUndo);
+            const matchMenu = document.getElementById('match-menu');
+            document.getElementById('match-menu-btn').addEventListener('click', () => matchMenu.showModal());
+            // Jede Auswahl und ein Tippen daneben schließen das Menü
+            matchMenu.addEventListener('click', e => {
+                const r = matchMenu.getBoundingClientRect();
+                const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                if (e.target.closest('button') || (e.target === matchMenu && outside)) matchMenu.close();
+            }, true);
             document.getElementById('new-leg-btn').addEventListener('click', () => {
                 if (!game) return;
                 pushUndo();
@@ -6647,9 +6588,18 @@ uniquePlayers.forEach(ensureLeague);
                 'Statistik zurücksetzen?', 'Alle Spielerstatistiken werden gelöscht.', 'Zurücksetzen',
                 () => { state.stats = {}; saveState(); renderStats(); }));
 
-            document.getElementById('darts-board-grid').addEventListener('click', e => {
+            document.getElementById('darts-keys').addEventListener('click', e => {
+                const mult = e.target.closest('[data-mult]:not([data-dart-mult])');
+                if (mult && mult.tagName === 'BUTTON') {
+                    const next = Number(mult.dataset.mult);
+                    dartMult = dartMult === next ? 1 : next;
+                    renderDartsBoard();
+                    document.querySelector(`#darts-keys [data-mult="${dartMult}"][aria-pressed]`).focus();
+                    return;
+                }
                 const btn = e.target.closest('[data-dart-mult]');
                 if (!btn) return;
+                dartMult = 1;
                 addSingleDart(Number(btn.dataset.dartMult), Number(btn.dataset.dartVal));
             });
             document.getElementById('darts-clear-turn-btn').addEventListener('click', () => {
