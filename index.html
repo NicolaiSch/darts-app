@@ -195,13 +195,6 @@
             body.match-active > #app > * {
                 margin-top: 0;
             }
-            body.match-active #toast-banner {
-                position: fixed;
-                z-index: 40;
-                top: calc(var(--top) + 0.4rem);
-                left: 0.5rem;
-                right: 0.5rem;
-            }
             body.match-active #view-match {
                 box-sizing: border-box;
                 display: flex;
@@ -311,7 +304,7 @@
             body.match-active #input-special-panel[data-input-type="numpad"] > .grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
-            body.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) {
+            body.match-active #input-special-panel[data-mode="killer"] > .grid {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 0.25rem;
@@ -343,16 +336,6 @@
                 min-height: 1.75rem;
                 padding: 0.1rem;
                 font-size: 0.65rem;
-            }
-            body.match-active #input-special-panel .killer-opponents {
-                display: flex;
-                overflow-x: auto;
-                gap: 0.25rem;
-                padding-bottom: 0.2rem;
-            }
-            body.match-active #input-special-panel .killer-opponents button {
-                flex: 0 0 auto;
-                min-width: 7rem;
             }
             }
         @media (max-width: 640px) and (min-height: 700px) {
@@ -416,7 +399,7 @@
             body.match-active #input-special-panel button {
                 max-height: 7.5rem;
             }
-            body.match-active #input-special-panel > .grid:not(.killer-opponents) button {
+            body.match-active #input-special-panel > .grid button {
                 height: 100%;
             }
             body.match-active #input-special-panel[data-mode="cricket"] .cricket-fields {
@@ -440,7 +423,7 @@
                 min-height: 2.5rem;
                 max-height: 3.5rem;
             }
-            body.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) {
+            body.match-active #input-special-panel[data-mode="killer"] > .grid {
                 flex: 1;
                 align-content: stretch;
             }
@@ -550,7 +533,6 @@
         /* Handy im Querformat: links Spielstand, rechts Eingabe */
         @media (orientation:landscape) and (max-height:500px) {
             body.match-active > #app { gap:.3rem; padding:max(.3rem, var(--top)) max(.4rem, env(safe-area-inset-right)) max(.3rem, env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-left)); }
-            body.match-active #toast-banner { left:20%; right:20%; }
             body.match-active #view-match { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); grid-template-rows:auto minmax(0, 1fr) auto auto; gap:.3rem .4rem; }
             body.match-active #view-match > * { grid-column:1; min-width:0; }
             body.match-active #view-match > :is(#input-numpad-panel, #input-darts-panel, #input-special-panel) { grid-column:2; grid-row:1 / -1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:.25rem; padding:.35rem; }
@@ -566,7 +548,7 @@
             body.match-active #checkout-bar { grid-row:4; }
             body.match-active #input-numpad-panel > .flex.gap-2 > div { padding-block:.15rem; }
             body.match-active #numpad-display { font-size:1.5rem; line-height:1.25; }
-            body.match-active #input-special-panel > .grid:not(.killer-opponents) { flex:1; min-height:0; grid-auto-rows:minmax(0, 1fr); }
+            body.match-active #input-special-panel > .grid { flex:1; min-height:0; grid-auto-rows:minmax(0, 1fr); }
             body.match-active #input-special-panel > .grid button { min-height:0; height:100%; max-height:none; }
             body.match-active #input-special-panel .cricket-fields { flex:1; min-height:0; }
             body.match-active #input-special-panel .cricket-field { display:flex; flex-direction:column; min-height:0; }
@@ -657,10 +639,10 @@
 
             /* Einstellungen als Liste: Name links, Wert rechts */
             #cfg-settings { gap:0; }
-            #cfg-settings > div:not(#cfg-killer-wrap):not(.hidden) { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3.25rem; border-bottom:1px solid var(--line); }
-            #cfg-settings > div:not(#cfg-killer-wrap):last-child { border-bottom:0; }
-            #cfg-settings > div:not(#cfg-killer-wrap) > label { margin:0; font-size:.9rem; font-weight:600; color:var(--ink); }
-            #cfg-settings > div:not(#cfg-killer-wrap) > :is(select, input) { width:auto; max-width:60%; padding:.45rem .6rem; font-size:.9rem; }
+            #cfg-settings > div:not(#cfg-killer-wrap, #cfg-cricket-pick):not(.hidden) { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3.25rem; border-bottom:1px solid var(--line); }
+            #cfg-settings > div:not(#cfg-killer-wrap, #cfg-cricket-pick):last-child { border-bottom:0; }
+            #cfg-settings > div:not(#cfg-killer-wrap, #cfg-cricket-pick) > label { margin:0; font-size:.9rem; font-weight:600; color:var(--ink); }
+            #cfg-settings > div:not(#cfg-killer-wrap, #cfg-cricket-pick) > :is(select, input) { width:auto; max-width:60%; padding:.45rem .6rem; font-size:.9rem; }
             #cfg-settings > div > input[type="number"] { width:4.5rem !important; text-align:center; }
             #cfg-handicap-wrap > label { flex-direction:row-reverse; justify-content:space-between; padding:0; border:0; background:none; }
             #cfg-handicap-wrap > label span { font-size:.9rem; font-weight:600; color:var(--ink); }
@@ -693,8 +675,8 @@
         @media (max-width:640px) and (max-height:699px) {
             /* Spezialmodi nutzen auch auf kleinen Handys die ganze Fläche */
             body.match-active #input-special-panel { display:flex; flex-direction:column; gap:.35rem; }
-            body.match-active #input-special-panel > .grid:not(.killer-opponents) { flex:1; min-height:0; grid-auto-rows:minmax(2.5rem, 1fr); }
-            body.match-active #input-special-panel > .grid:not(.killer-opponents):not(.cricket-fields) button { height:100%; }
+            body.match-active #input-special-panel > .grid { flex:1; min-height:0; grid-auto-rows:minmax(2.5rem, 1fr); }
+            body.match-active #input-special-panel > .grid:not(.cricket-fields) button { height:100%; }
         }
         @media (max-width:640px) and (max-height:600px) {
             body.match-active #input-special-panel[data-mode="cricket"] > div:nth-child(2) { display:none; }
@@ -702,7 +684,7 @@
             body.match-active #scoreboard-grid > div:has(span.rounded-md) > div:nth-child(3) > span:first-child { display:none; }
         }
         @media (max-width:640px) and (min-height:700px) {
-            body.match-active #input-special-panel[data-mode="killer"] > .grid:not(.killer-opponents) button { max-height:none; }
+            body.match-active #input-special-panel[data-mode="killer"] > .grid button { max-height:none; }
         }
         @media (orientation:landscape) and (max-height:500px) and (max-width:760px) {
             body.match-active .match-actions button { padding:.2rem .3rem !important; font-size:.6rem !important; }
@@ -775,8 +757,8 @@
             #main-nav svg { width:1.5rem; height:1.5rem; }
             .mode-tile { padding:.75rem .7rem; }
             .mode-tile:not([data-mode="x01"]) .mode-name { font-size:.95rem; }
-            #cfg-settings > div:not(#cfg-killer-wrap) > label, #cfg-handicap-wrap > label span { font-size:1rem; font-weight:400; }
-            #cfg-settings > div:not(#cfg-killer-wrap) > select { border:0; background:none; color:var(--muted); font-size:1rem; font-weight:400; text-align:right; text-align-last:right; padding-right:0; }
+            #cfg-settings > div:not(#cfg-killer-wrap, #cfg-cricket-pick) > label, #cfg-handicap-wrap > label span { font-size:1rem; font-weight:400; }
+            #cfg-settings > div:not(#cfg-killer-wrap, #cfg-cricket-pick) > select { border:0; background:none; color:var(--muted); font-size:1rem; font-weight:400; text-align:right; text-align-last:right; padding-right:0; }
             #cfg-settings > div > input[type="number"] { border:0; background:var(--fill); font-size:1rem; font-weight:500; }
             #setup-start { background:none; padding:0; box-shadow:none; bottom:calc(5rem + env(safe-area-inset-bottom)); }
             #setup-start button { min-height:3.25rem; font-size:1.0625rem; box-shadow:0 6px 24px var(--shade); }
@@ -982,6 +964,29 @@
         .next svg { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
         #input-numpad-panel > .grid #numpad-ok-btn { font-size:1.45rem !important; }
         @media (max-width:360px), (orientation:landscape) and (max-height:500px) { #input-numpad-panel > .grid #numpad-ok-btn { font-size:1.2rem !important; } }
+        .killer-opponents.wide { grid-template-columns:1fr 1fr !important; }
+        .killer-opponents:not(.wide) { grid-template-columns:1fr !important; }
+        .killer-opponents button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; min-width:0; padding:.15rem .4rem !important; min-height:3.25rem !important; border-radius:1rem; background:var(--fill); color:var(--ink); }
+        .killer-opponents button:active { background:var(--press); }
+        .killer-opponents button:disabled { opacity:.4; }
+        .killer-opponents b, .killer-opponents span { flex:none; line-height:1.2; }
+        .killer-opponents b { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1.15rem; font-weight:600; }
+        .killer-opponents span { font-size:.85rem; font-weight:500; }
+        .killer-opponents i { font-style:normal; letter-spacing:.1em; color:var(--red); }
+        @media (max-width:640px) and (max-height:699px) { .killer-opponents.wide { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; gap:.3rem !important; } .killer-opponents button { min-height:2.6rem !important; } .killer-opponents.wide b { font-size:.95rem; } }
+        @media (min-width:641px) { .killer-opponents.wide { grid-template-columns:repeat(4, minmax(0, 1fr)) !important; } }
+        #input-special-panel > .killer-own.grid { flex:none !important; grid-auto-rows:3rem !important; }
+        .killer-own button { font-size:.95rem !important; padding-block:0 !important; }
+        #toast-banner { pointer-events:none; }
+        body.match-active #toast-banner { position:fixed; z-index:40; margin:0; padding-block:.45rem; }
+        #setup-start #setup-league-btn { background:var(--fill); border-color:var(--fill); color:var(--ink); }
+        #scoreboard-grid.over-two .mpr { display:none; }
+        #cfg-cricket-pick { padding:.85rem 0; border-bottom:1px solid var(--line); }
+        #cricket-pick-text { font-size:.9rem; color:var(--muted); line-height:1.4; }
+        #cricket-pick-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:.35rem; margin-top:.7rem; }
+        #cricket-pick-grid:empty { display:none; }
+        #cricket-pick-grid button { min-height:2.75rem; border-radius:.8rem !important; background:var(--fill); color:var(--ink); font-size:clamp(.85rem, 4.1vw, 1rem); font-weight:500; }
+        #cricket-pick-grid button[aria-pressed="true"] { background:#0071e3; color:#fff; font-weight:600; }
         .winner-actions { display:grid; gap:.6rem; }
         .winner-actions button { width:100%; min-height:3.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:1.0625rem; font-weight:600; }
         .winner-actions .primary { background:#0071e3; color:#fff; }
@@ -2666,6 +2671,20 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         </select>
                     </div>
 
+                    <div id="cfg-cricket-numbers-wrap" class="hidden">
+                        <label for="cfg-cricket-numbers" class="block text-xs font-bold text-slate-400 mb-1.5">Zahlen</label>
+                        <select id="cfg-cricket-numbers" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="standard">15 bis 20 und Bull</option>
+                            <option value="random">7 zufällige</option>
+                            <option value="custom">7 eigene</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-cricket-pick" class="hidden sm:col-span-2 lg:col-span-4">
+                        <p id="cricket-pick-text" aria-live="polite"></p>
+                        <div id="cricket-pick-grid" role="group" aria-label="Eigene Cricket-Zahlen"></div>
+                    </div>
+
                     <div id="cfg-killer-wrap" class="hidden sm:col-span-2 lg:col-span-4 rounded-2xl bg-slate-900/80 border border-slate-700/80 p-3.5 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-black text-amber-300">Killer-Zahlen (1–20)</span>
@@ -2835,7 +2854,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Cricket</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Gespielt wird auf 15–20 und Bull (3× oder 5× Marks zum Schließen). Pro Aufnahme sind max. 3 Darts erlaubt; offene Felder bringen Zusatzpunkte, solange noch nicht alle Spieler geschlossen haben.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Gespielt wird auf 15–20 und Bull, auf 7 zufällige oder auf 7 selbst gewählte Zahlen (3× oder 5× Marks zum Schließen). Zufällige Zahlen werden zu jedem Match neu ausgelost und gelten für alle Legs. Pro Aufnahme sind max. 3 Darts erlaubt; offene Felder bringen Zusatzpunkte, solange noch nicht alle Spieler geschlossen haben.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Shanghai</h3>
@@ -2847,7 +2866,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Killer</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Jeder Spieler erhält eine eigene Zahl (1–20, manuell oder zugelost) und 3 Leben. Zuerst muss das eigene Double aktiviert werden; danach sind Selbst- und Gegner-Treffer möglich. Ausgeschiedene Spieler werden übersprungen, der letzte Verbleibende gewinnt.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Jeder Spieler erhält eine eigene Zahl (1–20, manuell oder zugelost) und 3 Leben. Gespielt wird ab zwei Spielern. Zuerst muss das eigene Double aktiviert werden; danach sind Selbst- und Gegner-Treffer möglich. Ausgeschiedene Spieler werden übersprungen, der letzte Verbleibende gewinnt.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
                     <h3 class="text-sm font-black text-sky-300">Hasenjagd (Catch 40)</h3>
@@ -3094,11 +3113,18 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.16.1';
+        const APP_VERSION = '3.0.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
+        // Wählbar oder auslosbar: 1–20 und Bull (25)
+        const CRICKET_POOL = [...Array.from({ length: 20 }, (_, i) => i + 1), 25];
+        const cricketLabel = f => f === 25 ? 'Bull' : String(f);
+        const validCricketFields = list => Array.isArray(list) && list.length === 7 && new Set(list).size === 7 && list.every(f => CRICKET_POOL.includes(f));
+        // Ältere gespeicherte Matches kennen nur die Standardzahlen
+        const cricketFields = cfg => cfg.cricketFields || CRICKET_FIELDS;
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
         const BOT_NAME = 'Computer';
+        const BOT_BOOST = 1.25;
 
         // Mit höchstens 3 Darts erreichbare Summen in den Half-It-Runden „Double“ und „Triple“
         function threeDartSums(values) {
@@ -3159,6 +3185,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             if (!OFFICIAL_CHECKOUTS[n]) OFFICIAL_CHECKOUTS[n] = `${n - 2 * d} · D${d}`;
         }
 
+        // Üblich sind hier drei Darts; sind nur noch zwei übrig, geht es über Bull
+        const TWO_DART_CHECKOUTS = { 110: 'T20 · Bull', 107: 'T19 · Bull', 104: 'T18 · Bull', 101: 'T17 · Bull' };
+
         let state = loadState();
         let game = null;
         let undoStack = [];
@@ -3171,6 +3200,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         let modalReturnFocus = null;
         let pendingConfirmation = null;
         let modeChosen = false;
+        let turnChangedAt = -1000;
+        let lastSaved = null;
+        let syncing = false;
         let rosterEdit = false;
         const X01 = ['301', '501', '701'];
         let wakeLock = null;
@@ -3205,6 +3237,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     mode: '501',
                     x01Out: 'double',
                     cricketMarks: 3,
+                    cricketNumbers: 'standard',
+                    cricketCustom: [...CRICKET_FIELDS],
                     killerNumbers: {},
                     inputStyle: 'numpad',
                     setsToWin: 1,
@@ -3252,6 +3286,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 ...cfg,
                 setsToWin: clampCount(cfg.setsToWin),
                 legsPerSet: clampCount(cfg.legsPerSet),
+                cricketNumbers: ['random', 'custom'].includes(cfg.cricketNumbers) ? cfg.cricketNumbers : 'standard',
+                cricketCustom: Array.isArray(cfg.cricketCustom) ? CRICKET_POOL.filter(f => cfg.cricketCustom.includes(f)).slice(0, 7) : [...CRICKET_FIELDS],
                 leagueEnabled: Boolean(cfg.leagueEnabled),
                 koEnabled: Boolean(cfg.koEnabled) && !cfg.leagueEnabled
             };
@@ -3323,11 +3359,14 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         }
 
         function saveState() {
+            if (syncing) return;
             state.activeGame = game;
             state.activeUndoStack = undoStack.slice(-60);
             state.activeNumpadBuffer = numpadBuffer;
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const data = JSON.stringify(state);
+                localStorage.setItem(STORAGE_KEY, data);
+                lastSaved = data;
                 storageWarningShown = false;
             } catch (error) {
                 console.error('App-Daten konnten nicht im Browser gespeichert werden.', error);
@@ -3336,6 +3375,27 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     showToast('Speichern fehlgeschlagen. Prüfe den verfügbaren Browser-Speicher.', true);
                 }
             }
+        }
+
+        // Ist die App doppelt offen: den Stand übernehmen, den das andere Fenster gespeichert hat
+        function syncWindows() {
+            let raw = null;
+            try { raw = localStorage.getItem(STORAGE_KEY); } catch { return; }
+            if (!raw || raw === lastSaved) return;
+            lastSaved = raw;
+            syncing = true;
+            state = loadState();
+            game = isValidSavedGame(state.activeGame) ? state.activeGame : null;
+            undoStack = game ? state.activeUndoStack.filter(entry => typeof entry === 'string') : [];
+            numpadBuffer = game ? state.activeNumpadBuffer : '';
+            activeLeagueFixtureId = game?.fixtureId || null;
+            dartMult = 1;
+            const open = isActiveDialog(document.getElementById('winner-modal'));
+            if (open && !(game && game.finished)) closeModal('winner-modal', false);
+            showView(!game && currentView === 'match' ? 'setup' : currentView);
+            const winner = game && game.finished && !open && currentView === 'match' && game.players.find(p => p.name === game.winner);
+            if (winner) showWinnerModal(winner);
+            syncing = false;
         }
 
         function parseBackup(payload) {
@@ -3517,8 +3577,22 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     : 'toast-info'
             }`;
             el.classList.remove('hidden');
+            placeToast(el);
             clearTimeout(showToast._t);
             showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        // Im Match liegt die Meldung über der Aufnahme-Zeile oder den Durchschnitten, nie über „Zurück“ oder den Tasten
+        function placeToast(el) {
+            requestAnimationFrame(() => {
+                el.style.cssText = '';
+                if (currentView !== 'match') return;
+                const card = document.getElementById('turn-summary-card');
+                const box = (card.offsetHeight ? card : document.getElementById('scoreboard-grid')).getBoundingClientRect();
+                el.style.left = `${box.left}px`;
+                el.style.width = `${box.width}px`;
+                el.style.top = `${box.bottom - el.offsetHeight}px`;
+            });
         }
 
         function openModal(id, focusSelector) {
@@ -3593,7 +3667,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             const route = OFFICIAL_CHECKOUTS[score];
             if (!route) return '';
             const parts = route.split(' · ');
-            if (parts.length > dartsLeft) return '';
+            if (parts.length > dartsLeft) return dartsLeft === 2 ? TWO_DART_CHECKOUTS[score] || '' : '';
             return route;
         }
 
@@ -3646,6 +3720,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 typeof saved === 'object' &&
                 saved.cfg &&
                 supportedModes.includes(saved.cfg.mode) &&
+                (saved.cfg.cricketFields === undefined || validCricketFields(saved.cfg.cricketFields)) &&
                 Array.isArray(saved.players) &&
                 saved.players.length > 0 &&
                 Number.isInteger(saved.activeIdx) &&
@@ -3701,7 +3776,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             ['cfg-x01-in-wrap', 'cfg-bot-wrap', 'cfg-handicap-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isX01));
             document.getElementById('cfg-x01-out-wrap').classList.toggle('hidden', !isX01);
             document.getElementById('cfg-input-style-wrap').classList.toggle('hidden', !isX01);
-            document.getElementById('cfg-cricket-wrap').classList.toggle('hidden', mode !== 'cricket');
+            ['cfg-cricket-wrap', 'cfg-cricket-numbers-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', mode !== 'cricket'));
+            renderCricketPick();
             document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
             document.getElementById('cfg-league-format-wrap').classList.toggle('hidden', !state.cfg.leagueEnabled);
 
@@ -3752,6 +3828,38 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
         const handicapOn = () => Boolean(state.cfg.handicap) && X01.includes(state.cfg.mode);
 
+        // Zahlen für Cricket: Hinweis zur Auslosung oder Tasten für die eigene Auswahl
+        function renderCricketPick() {
+            const { mode, cricketNumbers, cricketCustom } = state.cfg;
+            document.getElementById('cfg-cricket-numbers').value = cricketNumbers;
+            document.getElementById('cfg-cricket-pick').classList.toggle('hidden', mode !== 'cricket' || cricketNumbers === 'standard');
+            const missing = 7 - cricketCustom.length;
+            document.getElementById('cricket-pick-text').textContent = cricketNumbers === 'random'
+                ? 'Zu jedem Match werden 7 Zahlen aus 1 bis 20 und Bull ausgelost. Sie gelten für alle Legs.'
+                : missing ? `Wähle noch ${missing} ${missing === 1 ? 'Zahl' : 'Zahlen'} aus.` : '7 von 7 gewählt. Zum Tauschen zuerst eine Zahl abwählen.';
+            document.getElementById('cricket-pick-grid').innerHTML = cricketNumbers !== 'custom' ? '' : CRICKET_POOL.map(f =>
+                `<button type="button" data-cricket-pick="${f}" aria-pressed="${cricketCustom.includes(f)}">${cricketLabel(f)}</button>`).join('');
+        }
+
+        // Zahlen für das neue Match festlegen, aufsteigend und Bull zuletzt
+        function drawCricketFields(cfg) {
+            if (cfg.cricketNumbers === 'custom') return [...cfg.cricketCustom];
+            if (cfg.cricketNumbers !== 'random') return [...CRICKET_FIELDS];
+            return shuffle(CRICKET_POOL).slice(0, 7).sort((a, b) => a - b);
+        }
+
+        // Mit unvollständiger eigener Auswahl startet kein Match
+        function cricketReady() {
+            const { mode, cricketNumbers, cricketCustom } = state.cfg;
+            if (mode !== 'cricket' || cricketNumbers !== 'custom' || validCricketFields(cricketCustom)) return true;
+            modeChosen = true;
+            showView('setup');
+            document.getElementById('setup-more').open = true;
+            document.getElementById('cfg-cricket-pick').scrollIntoView({ block: 'center' });
+            showToast('Wähle zuerst 7 Zahlen für Cricket aus.', true);
+            return false;
+        }
+
         // Kurzfassung der Regeln über „Anpassen“
         function setupSummary() {
             const c = state.cfg;
@@ -3760,7 +3868,11 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 parts.push(c.mode, c.x01Out === 'double' ? 'Double Out' : 'Straight Out');
                 if (c.x01In === 'double') parts.push('Double In');
             }
-            if (c.mode === 'cricket') parts.push(`${c.cricketMarks}× zum Schließen`);
+            if (c.mode === 'cricket') {
+                if (c.cricketNumbers === 'random') parts.push('7 zufällige Zahlen');
+                if (c.cricketNumbers === 'custom') parts.push(c.cricketCustom.length === 7 ? `Zahlen ${c.cricketCustom.map(cricketLabel).join(' ')}` : `erst ${c.cricketCustom.length} von 7 Zahlen gewählt`);
+                parts.push(`${c.cricketMarks}× zum Schließen`);
+            }
             if (c.setsToWin > 1) parts.push(`${c.setsToWin} Gewinnsätze`);
             parts.push(`${c.legsPerSet} ${c.legsPerSet === 1 ? 'Gewinnleg' : 'Gewinnlegs'}`);
             if (botLevel()) parts.push(`Computer Ø ${botLevel()}`);
@@ -4012,7 +4124,7 @@ uniquePlayers.forEach(ensureLeague);
                 return;
             }
             const fix = (state.leagueSchedule.fixtures || []).find(f => f.id === fixtureId);
-            if (!fix) return;
+            if (!fix || !cricketReady()) return;
 
             activeLeagueFixtureId = fixtureId;
             buildGame([fix.home, fix.away], { ...state.cfg, leagueEnabled: true, koEnabled: false }, { fixtureId });
@@ -4021,6 +4133,7 @@ uniquePlayers.forEach(ensureLeague);
         function buildGame(names, cfg, extra = {}) {
             const level = X01.includes(cfg.mode) ? Number(cfg.bot) || 0 : 0;
             cfg.killerNumbers = assignKillerNumbers(names, cfg.killerNumbers || {});
+            if (cfg.mode === 'cricket') cfg.cricketFields = drawCricketFields(cfg);
             undoStack = [];
             numpadBuffer = '';
             game = {
@@ -4041,6 +4154,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (level && p.name === BOT_NAME) p.bot = level;
             });
             showView('match');
+            if (cfg.mode === 'cricket' && cfg.cricketNumbers === 'random') showToast(`Ausgelost: ${cfg.cricketFields.map(cricketLabel).join(', ')}`);
         }
 
         function createPlayerState(name, idx, cfg) {
@@ -4049,7 +4163,7 @@ uniquePlayers.forEach(ensureLeague);
                 : (cfg.mode === 'halfit' ? 40 : 0);
 
             const marks = {};
-            CRICKET_FIELDS.forEach(f => { marks[f] = 0; });
+            cricketFields(cfg).forEach(f => { marks[f] = 0; });
 
             const configuredKiller = cfg.killerNumbers && cfg.killerNumbers[name];
             const killerNum = clampKillerNumber(configuredKiller, (idx % 20) + 1);
@@ -4078,6 +4192,7 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         function startMatch() {
+            if (!cricketReady()) return;
             if (state.cfg.leagueEnabled) {
                 if (participants().length < 2) {
                     showToast('Für den 1v1-Ligamodus werden mindestens 2 Spieler benötigt.', true);
@@ -4103,6 +4218,10 @@ uniquePlayers.forEach(ensureLeague);
             }
 
             const players = state.players.length ? [...state.players] : ['Spieler 1'];
+            if (state.cfg.mode === 'killer' && players.length < 2) {
+                showToast('Killer braucht mindestens zwei Spieler.', true);
+                return;
+            }
             activeLeagueFixtureId = null;
             buildGame(botLevel() ? [...players, BOT_NAME] : players, { ...state.cfg });
         }
@@ -4119,8 +4238,10 @@ uniquePlayers.forEach(ensureLeague);
             dartMult = 1;
             let snap;
             do { snap = JSON.parse(undoStack.pop()); } while (undoStack.length && snap.game.players[snap.game.activeIdx].bot);
+            const style = game.cfg.inputStyle;
             game = snap.game;
             numpadBuffer = snap.numpadBuffer || '';
+            if (isX01Mode() && game.cfg.inputStyle !== style) switchInput(style);
             renderMatch();
         }
 
@@ -4183,12 +4304,15 @@ uniquePlayers.forEach(ensureLeague);
                 if (p.bot) return;
                 const a = statsFor(p.name);
                 const s = stOf(p);
-                a.matches = num(a.matches) + 1;
-                if (p.name === game.winner) a.wins = num(a.wins) + 1;
                 ['pts', 'darts', 't60', 't100', 't140', 't180', 'marks', 'turns', 'f9pts', 'f9darts', 'coTry', 'coHit'].forEach(k => { a[k] = num(a[k]) + num(s[k]); });
                 // tracked: Matches, für die auch First 9, Checkout-Quote, Legs und Verlauf erfasst sind
-                a.tracked = num(a.tracked) + 1;
-                a.legsWon = num(a.legsWon) + num(game.matchLegs[p.name]);
+                // Wer allein spielt, sammelt nur Wurfwerte, keine Spiele und Siege
+                if (game.players.length > 1) {
+                    a.matches = num(a.matches) + 1;
+                    if (p.name === game.winner) a.wins = num(a.wins) + 1;
+                    a.tracked = num(a.tracked) + 1;
+                    a.legsWon = num(a.legsWon) + num(game.matchLegs[p.name]);
+                }
                 a.hist = [...(Array.isArray(a.hist) ? a.hist : []), ...s.hist.map(leg => ({ ...leg, t: now, m: mode }))].slice(-300);
                 a.best = Math.max(num(a.best), s.best);
                 a.co = Math.max(num(a.co), s.co);
@@ -4759,9 +4883,14 @@ uniquePlayers.forEach(ensureLeague);
 
         function toggleInput() {
             if (!game || game.finished || !isX01Mode()) return;
-            const toDarts = game.cfg.inputStyle !== 'darts';
+            switchInput(game.cfg.inputStyle === 'darts' ? 'numpad' : 'darts');
+            renderMatch();
+        }
+
+        // Schon geworfene Einzelpfeile wandern beim Wechsel als Summe ins Numpad
+        function switchInput(style) {
             let sum = 0;
-            if (!toDarts && game.turnDarts.length) {
+            if (style === 'numpad' && game.turnDarts.length) {
                 const p = game.players[game.activeIdx];
                 sum = game.turnDarts.reduce((t, x) => t + x.pts, 0);
                 p.score += sum; p.legPoints -= sum; p.setPoints -= sum;
@@ -4769,8 +4898,7 @@ uniquePlayers.forEach(ensureLeague);
                 game.turnDarts = [];
             }
             numpadBuffer = sum ? String(sum) : '';
-            game.cfg.inputStyle = state.cfg.inputStyle = toDarts ? 'darts' : 'numpad';
-            renderMatch();
+            game.cfg.inputStyle = state.cfg.inputStyle = style;
         }
 
         function botTurn() {
@@ -4778,11 +4906,13 @@ uniquePlayers.forEach(ensureLeague);
             const p = game && game.players[game.activeIdx];
             const active = Boolean(p && p.bot && !game.finished);
             document.body.classList.toggle('bot-turn', active);
-            if (!active) return;
+            // Nach einem Abgleich wirft der Computer nur im anderen Fenster
+            if (!active || syncing) return;
             botTimer = setTimeout(() => {
                 if (currentView !== 'match' || !game || game.players[game.activeIdx] !== p) return;
                 const needIn = game.cfg.x01In === 'double' && p.score === p.start;
-                let v = Math.round(p.bot * (0.4 + Math.random() * 1.2));
+                // Am Leg-Ende gehen Punkte verloren; der Zuschlag gleicht das aus, damit der angegebene Average stimmt
+                let v = Math.round(p.bot * BOT_BOOST * (0.4 + Math.random() * 1.2));
                 if (minDarts(p.score, game.cfg.x01Out === 'double') && Math.random() < p.bot / 200) v = p.score;
                 else if (p.score - v < 2) v = Math.max(0, p.score - 32);
                 v = Math.min(180, v);
@@ -5136,7 +5266,7 @@ uniquePlayers.forEach(ensureLeague);
                 p.legPoints = 0;
                 p.legDarts = 0;
                 p.atcTarget = 1;
-                CRICKET_FIELDS.forEach(f => { p.marks[f] = 0; });
+                cricketFields(game.cfg).forEach(f => { p.marks[f] = 0; });
                 p.killerActive = false;
                 p.lives = 3;
                 p.eliminated = false;
@@ -5153,6 +5283,7 @@ uniquePlayers.forEach(ensureLeague);
             game.winner = null;
             game.round = 1;
             game.activeIdx = game.legStarter || 0;
+            turnChangedAt = performance.now();
         }
 
         function contenders() {
@@ -5179,6 +5310,7 @@ uniquePlayers.forEach(ensureLeague);
             game.turnDarts = [];
             game.halfitUsedTarget = false;
             numpadBuffer = '';
+            turnChangedAt = performance.now();
             const rel = i => (i - (game.legStarter || 0) + game.players.length) % game.players.length;
 
             if (game.cfg.mode === 'killer') {
@@ -5244,7 +5376,7 @@ uniquePlayers.forEach(ensureLeague);
             const req = Number(game.cfg.cricketMarks) || 3;
             for (let idx = 0; idx < game.players.length; idx++) {
                 const p = game.players[idx];
-                const closed = CRICKET_FIELDS.every(f => (p.marks[f] || 0) >= req);
+                const closed = cricketFields(game.cfg).every(f => (p.marks[f] || 0) >= req);
                 const leads = game.players.every((op, opIdx) =>
                     opIdx === idx || p.score >= op.score);
                 if (closed && leads) {
@@ -5383,7 +5515,7 @@ uniquePlayers.forEach(ensureLeague);
         function addSingleDart(mult, val) {
             if (!game || game.finished || !(isX01Mode() || game.cfg.mode === 'elim')) return;
             if (game.turnDarts.length >= 3) {
-                showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
+                showToast('Bereits 3 Darts geworfen – bitte Next drücken.', true);
                 return;
             }
 
@@ -5527,7 +5659,7 @@ uniquePlayers.forEach(ensureLeague);
                         ${turnChips}
                     </div>
                     <div class="cricket-fields grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-                        ${CRICKET_FIELDS.map(f => {
+                        ${cricketFields(game.cfg).map(f => {
                             const dead = isCricketFieldDead(f);
                             const label = f === 25 ? 'Bull' : String(f);
                             return `
@@ -5622,29 +5754,29 @@ uniquePlayers.forEach(ensureLeague);
                     ? ''
                     : `<button type="button" data-killer="activate" ${locked ? 'disabled' : ''} class="rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 py-3.5 text-sm font-black text-slate-950">Eigenes Double (Aktivieren)</button>`;
                 const selfBtn = p.killerActive
-                    ? `<button type="button" data-killer="self" ${locked ? 'disabled' : ''} class="rounded-2xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/40 disabled:opacity-40 py-3.5 text-sm font-black text-rose-200">Selbsttreffer (-1 Leben)</button>`
+                    ? `<button type="button" data-killer="self" ${locked ? 'disabled' : ''} class="rounded-2xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/40 disabled:opacity-40 py-3.5 text-sm font-black text-rose-200">Selbsttreffer</button>`
                     : '';
-                const actionColsClass = p.killerActive ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2';
+                const rivals = game.players.filter((op, i) => i !== game.activeIdx && !op.eliminated).length;
                 const opponentsHtml = p.killerActive
-                    ? `<div class="killer-opponents grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    ? `<div class="killer-opponents grid gap-2${rivals > 3 ? ' wide' : ''}">
                         ${game.players.map((op, i) => i === game.activeIdx || op.eliminated ? '' : `
-                            <button type="button" data-killer-hit="${i}" ${locked ? 'disabled' : ''} class="rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 disabled:opacity-40 py-2.5 text-xs font-black text-amber-200">
-                                Treffer ${escapeHtml(op.name)} (-1)
+                            <button type="button" data-killer-hit="${i}" ${locked ? 'disabled' : ''} aria-label="Treffer auf ${escapeHtml(op.name)}, D${op.killerNum}, noch ${op.lives} Leben">
+                                <b>${escapeHtml(op.name)}</b><span>D${op.killerNum} <i>${'♥\uFE0E'.repeat(op.lives)}</i></span>
                             </button>
                         `).join('')}
                     </div>`
                     : '';
                 panel.innerHTML = `
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-black text-white">Killer · ${escapeHtml(p.name)} (Eigene Zahl: D${p.killerNum})</span>
-                        <span class="text-xs text-slate-400">Darts übrig: ${dartsLeft}/3 · ${p.killerActive ? 'KILLER AKTIV' : 'Noch nicht aktiviert'}</span>
+                        <span class="text-sm font-black text-white">Killer · ${escapeHtml(p.name)} (D${p.killerNum})</span>
+                        <span class="text-xs text-slate-400">Darts übrig: ${dartsLeft}/3</span>
                     </div>
-                    <div class="grid ${actionColsClass} gap-2.5">
+                    ${opponentsHtml}
+                    <div class="grid grid-cols-2 gap-2.5${p.killerActive ? ' killer-own' : ''}">
                         ${activateBtn}
                         ${selfBtn}
                         <button type="button" data-killer="miss" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Miss</button>
                     </div>
-                    ${opponentsHtml}
                     <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 `;
                 return;
@@ -5692,6 +5824,8 @@ uniquePlayers.forEach(ensureLeague);
                 </div>`;
         }
 
+        const atcLabel = p => p.atcTarget > 20 ? 'Bull' : p.atcTarget;
+
         function renderMatch() {
             if (!game) return;
             const isX01 = isX01Mode();
@@ -5713,7 +5847,7 @@ uniquePlayers.forEach(ensureLeague);
             document.getElementById('undo-btn').disabled = undoStack.length === 0;
             const announcement = document.getElementById('match-status-announcement');
             if (announcement && active) {
-                const standing = game.cfg.mode === 'killer' ? `${active.lives} Leben` : `Punktestand ${active.score}`;
+                const standing = game.cfg.mode === 'killer' ? `${active.lives} Leben` : game.cfg.mode === 'atc' ? `Ziel ${atcLabel(active)}` : `Punktestand ${active.score}`;
                 announcement.textContent = `${active.name} am Zug. ${standing}. Runde ${game.round}.`;
             }
 
@@ -5722,6 +5856,7 @@ uniquePlayers.forEach(ensureLeague);
             if (sb.dataset.active !== String(rotate)) { sb.scrollLeft = 0; sb.dataset.active = rotate; }
             sb.classList.toggle('many-players', game.players.length > 4);
             sb.classList.toggle('few-players', game.players.length <= 2);
+            sb.classList.toggle('over-two', game.players.length > 2 && innerWidth <= 640);
             sb.innerHTML = game.players.map((_, i) => {
                 const idx = (i + rotate) % game.players.length;
                 const p = game.players[idx];
@@ -5729,7 +5864,7 @@ uniquePlayers.forEach(ensureLeague);
                 const req = Number(game.cfg.cricketMarks) || 3;
                 const cricketMini = game.cfg.mode === 'cricket' ? `
                     <div class="mt-1.5 sm:mt-2.5 flex flex-wrap gap-1">
-                        ${CRICKET_FIELDS.map(f => {
+                        ${cricketFields(game.cfg).map(f => {
                             const m = p.marks[f] || 0;
                             const closed = m >= req;
                             return `<span class="rounded-md sm:rounded-lg px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold ${closed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-slate-800 text-slate-300'}">${f === 25 ? 'B' : f}:${closed ? 'ZU' : m}</span>`;
@@ -5743,7 +5878,7 @@ uniquePlayers.forEach(ensureLeague);
                     : '';
                 const scoreHtml = isKiller
                     ? `<div class="score-num score-lives mt-1" role="img" aria-label="${p.lives} Leben">${'<span>♥\uFE0E</span>'.repeat(p.lives)}${'<span class="lost">♥\uFE0E</span>'.repeat(3 - p.lives)}</div>`
-                    : `<div class="score-num mt-1 font-bold tabular-nums">${p.score}</div>`;
+                    : `<div class="score-num mt-1 font-bold tabular-nums">${game.cfg.mode === 'atc' ? atcLabel(p) : p.score}</div>`;
                 const watching = game.tiebreak && !game.tiebreak.includes(idx);
 
                 return `
@@ -5754,7 +5889,7 @@ uniquePlayers.forEach(ensureLeague);
                         </div>
                         ${scoreHtml}
                         <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[11px] sm:text-xs text-slate-400">
-                            ${isX01 ? `<span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span><span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>` : game.cfg.mode === 'cricket' ? `<span>Marks/Runde ${mpr(stOf(p))}</span>` : ''}
+                            ${isX01 ? `<span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span><span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>` : game.cfg.mode === 'cricket' ? `<span class="mpr">Marks/Runde ${mpr(stOf(p))}</span>` : game.cfg.mode === 'atc' ? '<span>Nächstes Ziel</span>' : ''}
                             <span class="w-full">Zuletzt: ${p.last ?? '–'}</span>
                         </div>
                         ${cricketMini}
@@ -5966,7 +6101,7 @@ uniquePlayers.forEach(ensureLeague);
                 return;
             }
             const names = koPlayers(round, index);
-            if (!names.every(Boolean)) return;
+            if (!names.every(Boolean) || !cricketReady()) return;
             activeLeagueFixtureId = null;
             buildGame(names, { ...state.cfg, koEnabled: true, leagueEnabled: false }, { ko: [round, index] });
         }
@@ -6271,6 +6406,27 @@ uniquePlayers.forEach(ensureLeague);
                 saveState();
             });
 
+            document.getElementById('cfg-cricket-numbers').addEventListener('change', e => {
+                state.cfg.cricketNumbers = e.target.value;
+                saveState();
+                renderCricketPick();
+            });
+            document.getElementById('cricket-pick-grid').addEventListener('click', e => {
+                const button = e.target.closest('[data-cricket-pick]');
+                if (!button) return;
+                const field = Number(button.dataset.cricketPick);
+                const picked = state.cfg.cricketCustom;
+                if (!picked.includes(field) && picked.length >= 7) {
+                    showToast('Es sind schon 7 Zahlen. Wähle zuerst eine ab.', true);
+                    return;
+                }
+                state.cfg.cricketCustom = CRICKET_POOL.filter(f => f === field ? !picked.includes(f) : picked.includes(f));
+                saveState();
+                renderCricketPick();
+                document.getElementById('setup-summary').textContent = setupSummary();
+                document.querySelector(`[data-cricket-pick="${field}"]`).focus();
+            });
+
             document.getElementById('cfg-input-style').addEventListener('change', e => {
                 state.cfg.inputStyle = e.target.value;
                 saveState();
@@ -6369,8 +6525,14 @@ uniquePlayers.forEach(ensureLeague);
 
             const addPlayer = () => {
                 const input = document.getElementById('new-player-name');
-                const name = input.value.trim();
-                if (!name) return;
+                const typed = input.value.trim().replace(/\s+/g, ' ');
+                if (!typed) return;
+                // Gleicher Name in anderer Schreibweise ist derselbe Spieler
+                const same = n => n.toLocaleLowerCase('de') === typed.toLocaleLowerCase('de');
+                const known = [...state.players, ...state.roster, ...Object.keys(state.stats || {})];
+                const name = known.find(n => n === typed) || known.find(same) || typed;
+                if (state.players.includes(name)) showToast(`„${name}“ spielt schon mit.`);
+                else if (name !== typed) showToast(`„${name}“ gibt es schon und spielt jetzt mit.`);
                 if (name.toLowerCase() === BOT_NAME.toLowerCase()) {
                     showToast(`„${BOT_NAME}“ ist für den Computergegner reserviert.`, true);
                     return;
@@ -6525,6 +6687,11 @@ uniquePlayers.forEach(ensureLeague);
                 renderMatch();
             });
 
+            // Doppeltipp: Direkt nach dem Wechsel schließt „Next“ keine leere Aufnahme für den nächsten Spieler ab
+            document.getElementById('view-match').addEventListener('click', e => {
+                if (!game || numpadBuffer || game.turnDarts.length || performance.now() - turnChangedAt > 700) return;
+                if (e.target.closest('#numpad-ok-btn, #numpad-noscore-btn, #darts-ok-btn, #darts-noscore-btn, [data-special-ok], [data-halfit-numpad-ok]')) e.stopPropagation();
+            }, true);
             bindNumpadButtons();
             document.getElementById('numpad-ok-btn').addEventListener('click', () => submitNumpadTurn());
             document.getElementById('input-toggle-btn').addEventListener('click', toggleInput);
@@ -6559,6 +6726,12 @@ uniquePlayers.forEach(ensureLeague);
                 window.scrollTo(0, 0);
             });
             document.addEventListener('visibilitychange', syncWakeLock);
+            window.addEventListener('storage', syncWindows);
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncWindows(); });
+            window.addEventListener('focus', () => {
+                syncWindows();
+                if (currentView === 'match') botTurn();
+            });
             document.getElementById('winner-rematch-btn').addEventListener('click', () => {
                 closeModal('winner-modal', false);
                 commitResult();
@@ -6642,7 +6815,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (atcBtn) {
                     const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                     if (dartsUsed >= 3) {
-                        showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
+                        showToast('Bereits 3 Darts geworfen – bitte Next drücken.', true);
                         return;
                     }
                     pushUndo();
@@ -6666,7 +6839,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (cBtn) {
                     const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                     if (dartsUsed >= 3) {
-                        showToast('Maximal 3 Darts pro Aufnahme bei Cricket – bitte OK drücken.', true);
+                        showToast('Maximal 3 Darts pro Aufnahme bei Cricket – bitte Next drücken.', true);
                         return;
                     }
                     pushUndo();
@@ -6695,7 +6868,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (sBtn) {
                     const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                     if (dartsUsed >= 3) {
-                        showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
+                        showToast('Bereits 3 Darts geworfen – bitte Next drücken.', true);
                         return;
                     }
                     pushUndo();
@@ -6769,7 +6942,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (kAct) {
                     const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                     if (dartsUsed >= 3) {
-                        showToast('Maximal 3 Darts pro Aufnahme bei Killer – bitte OK drücken.', true);
+                        showToast('Maximal 3 Darts pro Aufnahme bei Killer – bitte Next drücken.', true);
                         return;
                     }
                     const kind = kAct.dataset.killer;
@@ -6791,6 +6964,10 @@ uniquePlayers.forEach(ensureLeague);
                         renderMatch();
                         return;
                     }
+                    if (p.eliminated) {
+                        showToast(`${p.name} ist ausgeschieden.`);
+                        advanceTurn();
+                    }
                     renderMatch();
                     return;
                 }
@@ -6803,7 +6980,7 @@ uniquePlayers.forEach(ensureLeague);
                     }
                     const dartsUsed = game.turnDarts.reduce((s, d) => s + (d.darts || 1), 0);
                     if (dartsUsed >= 3) {
-                        showToast('Maximal 3 Darts pro Aufnahme bei Killer – bitte OK drücken.', true);
+                        showToast('Maximal 3 Darts pro Aufnahme bei Killer – bitte Next drücken.', true);
                         return;
                     }
                     pushUndo();
@@ -6828,7 +7005,7 @@ uniquePlayers.forEach(ensureLeague);
                 const catchBtn = e.target.closest('[data-catch-darts]');
                 if (catchBtn) {
                     if (game.turnDarts.length > 0) {
-                        showToast('Pro Zug ist nur ein Catch-40-Ergebnis möglich. Bitte OK drücken.', true);
+                        showToast('Pro Zug ist nur ein Catch-40-Ergebnis möglich. Bitte Next drücken.', true);
                         return;
                     }
                     pushUndo();
@@ -6915,6 +7092,7 @@ uniquePlayers.forEach(ensureLeague);
             bindEvents();
             bindTraining();
             bindDialogAccessibility();
+            try { lastSaved = localStorage.getItem(STORAGE_KEY); } catch { /* kein Speicher */ }
             if (!restoreActiveGame()) showView('setup');
 
             installManifest();
