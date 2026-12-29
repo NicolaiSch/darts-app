@@ -3074,7 +3074,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.11.3';
+        const APP_VERSION = '2.11.4';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -4696,8 +4696,9 @@ uniquePlayers.forEach(ensureLeague);
             try {
                 audio = audio || new (window.AudioContext || window.webkitAudioContext)();
                 if (audio.state !== 'running') audio.resume();
+                // Versionsnummer in der Adresse: sonst spielt das Handy nach einem Update noch alte Sounds aus dem Zwischenspeicher
                 // Fehlt eine Datei, bleibt nur dieses eine Ereignis stumm
-                sounds = sounds || Object.fromEntries(Object.entries(SOUND_FILES).map(([name, file]) => [name, fetch(file)
+                sounds = sounds || Object.fromEntries(Object.entries(SOUND_FILES).map(([name, file]) => [name, fetch(`${file}?v=${APP_VERSION}`)
                     .then(response => response.ok ? response.arrayBuffer() : Promise.reject(new Error(`${file} fehlt`)))
                     .then(data => audio.decodeAudioData(data))
                     .catch(error => { console.warn(error); return null; })]));
