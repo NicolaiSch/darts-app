@@ -899,6 +899,44 @@
         @media (max-width:375px) { body.match-active .match-actions { gap:.22rem; } body.match-active .match-actions button { padding:.3rem .45rem !important; font-size:.66rem !important; } }
         @media (orientation:landscape) and (max-height:500px) and (max-width:760px) { body.match-active .match-actions .icon-btn { width:1.7rem; } body.match-active .match-actions { gap:.15rem; } }
         @media (max-width:345px) { body.match-active .match-actions { gap:.2rem; } body.match-active .match-actions .icon-btn { width:1.9rem; } }
+    
+        /* ----- Doppel-Training ----- */
+        #training-tile { grid-column:1 / -1; min-height:4.25rem; }
+        @media (min-width:1024px) { #training-tile { grid-column:auto; min-height:5.75rem; } #training-tile .mode-name { font-size:1rem; line-height:1.15; } }
+        .app-header > div:first-child > div { min-width:0; }
+        @media (max-width:345px) { .app-header h1 { font-size:1.6rem; } }
+        @media (min-width:1024px) { .mode-tile:not([data-mode="x01"]) .mode-name { font-size:1rem; } }
+        #training-back-btn { border:0; border-radius:50% !important; }
+        .train-main { width:100%; min-height:3.25rem; border-radius:99px !important; background:#0071e3; color:#fff; font-size:1.0625rem; font-weight:600; }
+        .train-head { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+        .train-head > div { padding:.8rem 1rem; border-radius:1.25rem; background:var(--card); }
+        .train-head .target { background:var(--act); color:var(--act-ink); }
+        .train-head small { display:block; font-size:.8rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .train-head .target small { color:var(--act-muted); }
+        .train-head strong { display:block; font-size:3.75rem; line-height:1.05; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+        .train-dots { display:grid; grid-template-columns:repeat(21, minmax(0, 1fr)); gap:2px; padding:0; list-style:none; }
+        .train-dots li { height:1.35rem; border-radius:.25rem; background:var(--fill); font-size:.7rem; line-height:1.35rem; font-weight:600; text-align:center; color:var(--muted); }
+        .train-dots .hit { background:#0071e3; color:#fff; }
+        .train-dots .miss { background:var(--fill3); color:var(--ink); }
+        .train-dots .now { box-shadow:inset 0 0 0 2px var(--link); }
+        .train-keys { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
+        .train-keys button { display:grid; justify-items:center; align-content:center; min-height:clamp(5.5rem, 15vh, 8.5rem); border-radius:1.1rem !important; background:var(--fill); color:var(--ink); }
+        :root[data-theme="light"] .train-keys button { background:#fff; }
+        .train-keys b { font-size:2.2rem; line-height:1.05; font-weight:600; }
+        .train-keys span { font-size:.8rem; color:var(--muted); }
+        .train-keys em { font-style:normal; font-size:.95rem; font-weight:600; color:var(--link); }
+        .train-keys [data-train-hit="0"] em { color:var(--red); }
+        .train-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+        .train-links button { min-height:2.75rem; padding:0 1.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:.875rem; font-weight:600; }
+        .train-links button:disabled { opacity:.4; }
+        .double-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.9rem 1rem; margin:0; padding:0; list-style:none; }
+        @media (min-width:641px) { .double-grid { grid-template-columns:repeat(7, minmax(0, 1fr)); } }
+        .double-grid li { display:grid; grid-template-columns:1fr auto; align-items:baseline; font-size:.95rem; font-variant-numeric:tabular-nums; }
+        .double-grid b { font-weight:600; }
+        .double-grid small { grid-column:1 / -1; font-size:.75rem; color:var(--muted); }
+        .double-grid i { grid-column:1 / -1; height:4px; margin-top:.3rem; border-radius:2px; background:linear-gradient(#0a84ff, #0a84ff) 0 / var(--q) 100% no-repeat var(--fill3); }
+        @media (max-width:640px) and (max-height:600px) { .train-head small:last-child { display:none; } .train-keys button { min-height:5rem; } }
+        @media (orientation:landscape) and (max-height:500px) { .train-keys { grid-template-columns:repeat(4, 1fr); } .train-head strong { font-size:2.4rem; } .train-keys button { min-height:5rem; } }
     </style>
     <style id="tailwind">
 @layer properties;
@@ -1724,6 +1762,9 @@ padding: calc(var(--spacing) * 3.5);
 .p-4 {
 padding: calc(var(--spacing) * 4);
 }
+.p-5 {
+padding: calc(var(--spacing) * 5);
+}
 .p-6 {
 padding: calc(var(--spacing) * 6);
 }
@@ -2249,8 +2290,8 @@ grid-template-columns: repeat(4, minmax(0, 1fr));
 .lg\:grid-cols-8 {
 grid-template-columns: repeat(8, minmax(0, 1fr));
 }
-.lg\:grid-cols-9 {
-grid-template-columns: repeat(9, minmax(0, 1fr));
+.lg\:grid-cols-10 {
+grid-template-columns: repeat(10, minmax(0, 1fr));
 }
 }
 *, ::after, ::before, ::backdrop {
@@ -2569,7 +2610,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 </div>
 
                 <!-- Spielmodi nebeneinander -->
-                <div id="mode-tiles" class="grid grid-cols-3 lg:grid-cols-9 gap-2">
+                <div id="mode-tiles" class="grid grid-cols-3 lg:grid-cols-10 gap-2">
                     <button type="button" data-mode="x01" class="mode-tile">
                         <div class="mode-name">X01</div>
                         <div class="mode-info">301, 501 oder 701</div>
@@ -2599,6 +2640,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         <div class="mode-info">61–100</div>
                     </button>
 <button type="button" data-mode="elim" class="mode-tile"><div class="mode-name">Elimination</div><div class="mode-info">bis 301</div></button>
+                    <button type="button" id="training-tile" class="mode-tile"><div class="mode-name">Doppel-Training</div><div class="mode-info">Bob’s 27, allein üben</div></button>
                 </div>
             </div>
 
@@ -2843,6 +2885,10 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     <p class="text-xs text-slate-300 leading-relaxed">Alle starten bei 0 und zählen nach oben. Gespielt wird mit der Einzelpfeil-Eingabe. Erreichst du mit einem Pfeil genau den Punktestand eines Gegners, fällt er auf 0 zurück, auch mitten in der Aufnahme. Die restlichen Pfeile wirfst du weiter. Genau 301 gewinnt das Leg sofort. Kommst du über 301, ist die Aufnahme ungültig; schon zurückgeworfene Gegner bleiben auf 0.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Doppel-Training (Bob’s 27)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Für einen Spieler. Start mit 27 Punkten, je drei Darts auf Doppel 1 bis 20 und Bull. Jeder Treffer zählt den Wert des Doppels, ohne Treffer wird er einmal abgezogen. Bei 0 oder weniger ist das Training vorbei.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">Die Zahlen 1 bis 20 sowie Bull müssen der Reihe nach getroffen werden. Double (+2) und Triple (+3) können Ziele überspringen. Wer Bull trifft, gewinnt das Leg.</p>
                 </div>
@@ -2941,6 +2987,13 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         </section>
 
         <!-- PROFIL-ANSICHT -->
+        <section id="view-training" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+                <button id="training-back-btn" type="button" aria-label="Zurück zur Spielauswahl" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                <h2 class="text-lg font-extrabold text-white">Doppel-Training</h2>
+            </div>
+            <div id="training-body" class="space-y-4"></div>
+        </section>
         <section id="view-profile" class="hidden space-y-4">
             <div class="flex items-center gap-3">
                 <button id="profile-back-btn" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
@@ -2974,6 +3027,14 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 <input id="cfg-sound" type="checkbox" role="switch" class="switch">
             </label>
 
+            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block row-title">Ansager</span>
+                    <span class="block text-xs text-slate-400">Sagt Punkte und Restpunkte bei X01, Elimination und im Training an.</span>
+                </span>
+                <input id="cfg-caller" type="checkbox" role="switch" class="switch">
+            </label>
+
             <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div>
                     <h2 class="row-title">Datensicherung</h2>
@@ -2984,6 +3045,11 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     <button id="import-data-btn" type="button" class="rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3.5 py-2 text-xs font-bold text-sky-200">Sicherung importieren</button>
                     <input id="import-data-file" type="file" accept="application/json,.json" aria-label="Sicherungsdatei auswählen" tabindex="-1" class="sr-only">
                 </div>
+            </div>
+
+            <div class="glass-card p-4 sm:p-5">
+                <h2 class="row-title">Offline spielen</h2>
+                <p id="offline-status" class="text-xs text-slate-400" role="status">Wird vorbereitet …</p>
             </div>
     </dialog>
 
@@ -3074,7 +3140,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.11.4';
+        const APP_VERSION = '2.12.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -3202,6 +3268,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 league: {},
                 stats: {},
                 ko: { slots: [], results: {} },
+                training: null,
                 defaultsV: 2,
                 leagueSchedule: {
                     format: 'double',
@@ -3242,6 +3309,12 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             return valid ? ko : { slots: [], results: {} };
         }
 
+        // Laufendes Doppel-Training: { player, hits: [0–3 je Runde], done, best }
+        function cleanTraining(t) {
+            return t && typeof t === 'object' && typeof t.player === 'string' && Array.isArray(t.hits) &&
+                t.hits.length <= 21 && t.hits.every(h => [0, 1, 2, 3].includes(h)) ? t : null;
+        }
+
         function cleanStats(stats) {
             return stats && typeof stats === 'object' && !Array.isArray(stats) ? stats : {};
         }
@@ -3265,6 +3338,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     cfg: sanitizeConfig(applyNewDefaults(parsed, { ...def.cfg, ...savedConfig })),
                     stats: cleanStats(parsed.stats),
                     ko: cleanKo(parsed.ko),
+                    training: cleanTraining(parsed.training),
                     defaultsV: 2,
                     players: Array.isArray(parsed.players)
                         ? parsed.players.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim())
@@ -3379,6 +3453,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 cfg: sanitizeConfig({ ...defaults.cfg, ...data.cfg }),
                 stats: cleanStats(data.stats),
                 ko: cleanKo(data.ko),
+                training: cleanTraining(data.training),
                 players,
                 roster: uniqueNames(data.roster),
                 league: data.league,
@@ -3570,7 +3645,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             applyTheme();
             syncWakeLock();
             document.body.classList.toggle('match-active', view === 'match');
-            ['setup', 'rules', 'match', 'league', 'bracket', 'profile'].forEach(name =>
+            ['setup', 'rules', 'match', 'league', 'bracket', 'profile', 'training'].forEach(name =>
                 document.getElementById(`view-${name}`).classList.toggle('hidden', view !== name));
 
             const leagueActive = Boolean(state.cfg.leagueEnabled || (game && game.cfg.leagueEnabled));
@@ -3584,7 +3659,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
             ['setup', 'rules', 'match', 'league', 'bracket', 'profile'].forEach(name => {
                 const button = document.getElementById(`nav-${name}-btn`);
-                if (view === name) button.setAttribute('aria-current', 'page');
+                if (view === name || (view === 'training' && name === 'setup')) button.setAttribute('aria-current', 'page');
                 else button.removeAttribute('aria-current');
             });
 
@@ -3593,6 +3668,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             if (view === 'league') renderLeague();
             if (view === 'bracket') renderBracket();
             if (view === 'profile') renderProfile();
+            if (view === 'training') renderTraining();
         }
 
         function requestNavigateToSetup() {
@@ -4068,6 +4144,7 @@ uniquePlayers.forEach(ensureLeague);
         function doUndo() {
             if (!undoStack.length) return;
             stopCues();
+            hush();
             let snap;
             do { snap = JSON.parse(undoStack.pop()); } while (undoStack.length && snap.game.players[snap.game.activeIdx].bot);
             game = snap.game;
@@ -4222,6 +4299,168 @@ uniquePlayers.forEach(ensureLeague);
 
         const formatDate = time => num(time) ? new Date(num(time)).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '–';
 
+        // ----- Doppel-Training nach „Bob’s 27“ -----
+        const TRAIN_TARGETS = [...Array.from({ length: 20 }, (_, i) => i + 1), 25];
+        const trainLabel = n => n === 25 ? 'Bull' : `D${n}`;
+        const trainSpoken = n => n === 25 ? 'Bull' : `Doppel ${n}`;
+        let trainName = null;
+
+        const trainScore = hits => hits.reduce((sum, h, i) => sum + (h || -1) * 2 * TRAIN_TARGETS[i], 27);
+        const trainOver = hits => trainScore(hits) <= 0;
+
+        // Treffer in die Statistik übernehmen (sign -1 nimmt sie nach „Zurück“ wieder heraus)
+        function bookTraining(t, sign) {
+            const s = statsFor(t.player);
+            s.dbl = s.dbl || {};
+            t.hits.forEach((h, i) => {
+                const d = s.dbl[TRAIN_TARGETS[i]] = s.dbl[TRAIN_TARGETS[i]] || [0, 0];
+                d[0] += sign * h;
+                d[1] += sign * 3;
+            });
+            if (!t.done) return;
+            const score = trainScore(t.hits);
+            s.bobGames = num(s.bobGames) + sign;
+            if (sign > 0) {
+                t.best = num(s.bobBest);
+                s.bobBest = Math.max(t.best, score);
+            } else {
+                s.bobBest = t.best;
+            }
+        }
+
+        function trainHit(h) {
+            const t = state.training;
+            if (!t || t.done) return;
+            t.hits.push(h);
+            const over = trainOver(t.hits);
+            if (over || t.hits.length === TRAIN_TARGETS.length) {
+                t.done = true;
+                bookTraining(t, 1);
+                cueSound(over ? 'bust' : 'set');
+                say(over ? 'Game over.' : `Geschafft! ${trainScore(t.hits)} Punkte.`, over ? 1000 : 2600);
+            } else {
+                if (h === 3) cueSound('checkout');
+                say(`${trainScore(t.hits)} ${trainScore(t.hits) === 1 ? 'Punkt' : 'Punkte'}. ${trainSpoken(TRAIN_TARGETS[t.hits.length])}!`, h === 3 ? 1100 : 0);
+            }
+            saveState();
+            renderTraining();
+        }
+
+        function doublesOverview(name) {
+            const dbl = (state.stats[name] || {}).dbl || {};
+            const rows = TRAIN_TARGETS.map(n => ({ n, h: num((dbl[n] || [])[0]), t: num((dbl[n] || [])[1]) })).map(r => ({ ...r, q: r.t ? r.h / r.t : null }));
+            const rated = rows.filter(r => r.t >= 9).sort((x, y) => y.q - x.q);
+            const pct = r => `${trainLabel(r.n)} (${Math.round(r.q * 100)} %)`;
+            const strong = rated[0], weak = rated[rated.length - 1];
+            const hint = rated.length > 1 && strong.q > weak.q
+                ? `Am stärksten: ${pct(strong)}. Zum Üben: ${pct(weak)}.`
+                : 'Ab drei Runden pro Doppel siehst du hier dein stärkstes und schwächstes.';
+            return `<div class="glass-card p-4 sm:p-5 space-y-3">
+                <p class="text-xs text-slate-400 leading-relaxed">${hint}</p>
+                <ul class="double-grid">${rows.map(r => `<li><b>${trainLabel(r.n)}</b><span>${r.t ? `${Math.round(r.q * 100)} %` : '–'}</span><small>${r.t ? `${r.h} von ${r.t}` : 'offen'}</small><i style="--q:${r.t ? Math.round(r.q * 100) : 0}%"></i></li>`).join('')}</ul>
+            </div>`;
+        }
+
+        function renderTraining() {
+            const body = document.getElementById('training-body');
+            const t = state.training;
+            if (!t) {
+                const names = [...new Set([...state.players, ...state.roster])].filter(name => name !== BOT_NAME);
+                if (!names.includes(trainName)) trainName = names[0] || null;
+                const s = (trainName && (state.stats || {})[trainName]) || {};
+                body.innerHTML = trainName ? `
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Spieler wählen">${names.map(name =>
+                        `<button type="button" class="profile-chip" data-train-player="${escapeHtml(name)}" aria-pressed="${name === trainName}">${escapeHtml(name)}</button>`).join('')}</div>
+                    <div class="glass-card p-4 sm:p-5 space-y-3">
+                        <p class="text-sm text-slate-300 leading-relaxed">Du startest mit 27 Punkten und wirfst je drei Darts auf Doppel 1 bis 20 und zum Schluss auf Bull. Jeder Treffer bringt den Wert des Doppels. Triffst du gar nicht, wird er einmal abgezogen. Bei 0 oder weniger ist Schluss.</p>
+                        <p class="text-sm font-semibold text-slate-400">${num(s.bobGames) ? `Bestwert: ${num(s.bobBest)} Punkte aus ${num(s.bobGames)} ${num(s.bobGames) === 1 ? 'Training' : 'Trainings'}` : 'Noch kein Training beendet.'}</p>
+                        <button type="button" data-train-start class="train-main">Training starten</button>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-white">Deine Doppel</h3>
+                    ${doublesOverview(trainName)}`
+                    : '<p class="chart-empty">Noch keine Spieler. Lege im Setup einen Spieler an.</p>';
+                return;
+            }
+            const score = trainScore(t.hits);
+            const round = t.hits.length;
+            const dots = `<ol class="train-dots" aria-label="Runden">${TRAIN_TARGETS.map((n, i) =>
+                `<li class="${i >= round ? (i === round && !t.done ? 'now' : '') : t.hits[i] ? 'hit' : 'miss'}" aria-label="${trainLabel(n)}: ${i < round ? `${t.hits[i]} Treffer` : 'offen'}">${i < round ? t.hits[i] : ''}</li>`).join('')}</ol>`;
+            if (t.done) {
+                const over = trainOver(t.hits);
+                body.innerHTML = `
+                    <div class="glass-card p-5 space-y-3 text-center">
+                        <p class="text-sm font-semibold text-slate-400">${escapeHtml(t.player)}</p>
+                        <p class="stat-hero">${over ? 'Game over' : score}</p>
+                        <p class="text-sm text-slate-300">${over ? `Bei ${trainLabel(TRAIN_TARGETS[round - 1])} waren die Punkte aufgebraucht.` : score > num(t.best) ? 'Geschafft, neuer Bestwert!' : `Geschafft! Dein Bestwert bleibt ${num(t.best)}.`} ${t.hits.reduce((x, h) => x + h, 0)} Treffer mit ${round * 3} Darts.</p>
+                        ${dots}
+                        <button type="button" data-train-again class="train-main">Nochmal</button>
+                        <div class="train-links"><button type="button" data-train-undo>Letzte Eingabe zurücknehmen</button><button type="button" data-train-close>Fertig</button></div>
+                    </div>`;
+                return;
+            }
+            const n = TRAIN_TARGETS[round];
+            body.innerHTML = `
+                <div class="train-head">
+                    <div><small>${escapeHtml(t.player)}</small><strong>${score}</strong><small>Punkte</small></div>
+                    <div class="target"><small>Runde ${round + 1} von ${TRAIN_TARGETS.length}</small><strong>${trainLabel(n)}</strong><small>drei Darts</small></div>
+                </div>
+                ${dots}
+                <div class="train-keys" role="group" aria-label="Treffer auf ${trainSpoken(n)}">
+                    ${[0, 1, 2, 3].map(h => `<button type="button" data-train-hit="${h}"><b>${h}</b><span>${h === 0 ? 'kein Treffer' : 'Treffer'}</span><em>${h ? '+' : '−'}${(h || 1) * 2 * n}</em></button>`).join('')}
+                </div>
+                <div class="train-links"><button type="button" data-train-undo ${round ? '' : 'disabled'}>Zurück</button><button type="button" data-train-stop>Beenden</button></div>`;
+        }
+
+        function bindTraining() {
+            document.getElementById('training-tile').addEventListener('click', () => showView('training'));
+            document.getElementById('training-back-btn').addEventListener('click', () => {
+                hush();
+                if (state.training && state.training.done) state.training = null;
+                saveState();
+                modeChosen = false;
+                showView('setup');
+            });
+            document.getElementById('training-body').addEventListener('click', e => {
+                const button = e.target.closest('button');
+                if (!button) return;
+                const t = state.training;
+                const start = player => {
+                    state.training = { player, hits: [], done: false, best: 0 };
+                    say('Doppel 1!');
+                    syncWakeLock();
+                };
+                if (button.dataset.trainHit) return trainHit(Number(button.dataset.trainHit));
+                if (button.dataset.trainPlayer) trainName = button.dataset.trainPlayer;
+                else if ('trainStart' in button.dataset) start(trainName);
+                else if ('trainAgain' in button.dataset) start(t.player);
+                else if ('trainUndo' in button.dataset) {
+                    hush();
+                    stopCues();
+                    if (t.done) bookTraining(t, -1);
+                    t.done = false;
+                    t.hits.pop();
+                } else if ('trainClose' in button.dataset) {
+                    trainName = t.player;
+                    state.training = null;
+                } else if ('trainStop' in button.dataset) {
+                    const stop = () => {
+                        bookTraining(t, 1);
+                        trainName = t.player;
+                        state.training = null;
+                        hush();
+                        saveState();
+                        renderTraining();
+                    };
+                    if (t.hits.length) return requestConfirmation('Training beenden?', 'Deine Treffer bis hierhin zählen für die Doppel-Quote. Ein Bestwert wird nicht gewertet.', 'Beenden', stop);
+                    stop();
+                    return;
+                }
+                saveState();
+                syncWakeLock();
+                renderTraining();
+            });
+        }
+
         function renderProfile() {
             const stats = state.stats || {};
             const names = [...new Set([...state.players, ...state.roster, ...Object.keys(stats)])].filter(name => name !== BOT_NAME);
@@ -4264,6 +4503,7 @@ uniquePlayers.forEach(ensureLeague);
                     ${tile('Ligen', num(a.leagues))}
                     ${tile('Turniere', num(a.cups))}
                 </dl>
+                ${a.dbl ? `<h3 class="text-sm font-extrabold text-white">Doppel-Training</h3>${doublesOverview(profileName)}` : ''}
                 <p class="text-xs text-slate-400 leading-relaxed">Average, Darts und Checkouts stammen aus X01-Spielen. Checkout-Quote: ausgecheckte Aufnahmen im Verhältnis zu den Aufnahmen, die mit Finish-Chance begonnen haben.${older > 0 ? ` ${older === 1 ? 'Ein älteres Match zählt' : `${older} ältere Matches zählen`} nicht bei First 9, Checkout-Quote, Legs und Verlauf.` : ''}</p>
                 <div class="range-row" role="group" aria-label="Zeitraum für das Diagramm">
                     <button type="button" data-range="20">Letzte 20</button>
@@ -4469,7 +4709,7 @@ uniquePlayers.forEach(ensureLeague);
 
         async function syncWakeLock() {
             try {
-                const on = currentView === 'match' && document.visibilityState === 'visible';
+                const on = (currentView === 'match' || (currentView === 'training' && state.training)) && document.visibilityState === 'visible';
                 if (on && !wakeLock) {
                     wakeLock = await navigator.wakeLock.request('screen');
                     wakeLock.addEventListener('release', () => { wakeLock = null; });
@@ -4500,16 +4740,29 @@ uniquePlayers.forEach(ensureLeague);
             document.getElementById('app-manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
         }
 
-        // Frühere Versionen nutzten sw.js: nur den Service Worker dieser App abmelden
-        async function removeServiceWorker() {
+        // Kopie der App auf dem Gerät (offline.js), damit sie ohne Internet startet
+        async function setupOffline() {
+            const status = document.getElementById('offline-status');
             try {
+                if (location.protocol === 'file:') throw new Error('lokale Datei');
                 const scope = new URL('./', location.href).href;
-                const registrations = await navigator.serviceWorker.getRegistrations();
-                await Promise.all(registrations.filter(r => r.scope === scope).map(r => r.unregister()));
-                const keys = await caches.keys();
-                await Promise.all(keys.filter(k => k.startsWith('darts-by-nico-')).map(k => caches.delete(k)));
-            } catch {
-                // Browser ohne Service Worker: nichts zu tun
+                const old = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(old.filter(r => r.scope === scope && ![r.active, r.waiting, r.installing].some(w => w && w.scriptURL.endsWith('/offline.js')))
+                    .map(r => r.unregister()));
+                await Promise.all((await caches.keys()).filter(k => k.startsWith('darts-by-nico-')).map(k => caches.delete(k)));
+                await navigator.serviceWorker.register('./offline.js');
+                await navigator.serviceWorker.ready;
+                // Sounds dieser Version vorab laden, ältere entfernen
+                const cache = await caches.open('darts-offline');
+                const wanted = Object.values(SOUND_FILES).map(file => new URL(soundUrl(file), location.href).href);
+                await Promise.allSettled(wanted.map(async url => await cache.match(url) || cache.add(url)));
+                await Promise.all((await cache.keys()).filter(r => new URL(r.url).pathname.endsWith('.mp3') && !wanted.includes(r.url)).map(r => cache.delete(r)));
+                if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+                if (!await cache.match(scope)) throw new Error('App nicht gespeichert');
+                status.textContent = 'Bereit: Die App startet auch ohne Internet.';
+            } catch (error) {
+                console.warn('Offline-Modus nicht verfügbar.', error);
+                status.textContent = 'Noch nicht bereit: Öffne die App einmal mit Internet.';
             }
         }
 
@@ -4660,6 +4913,7 @@ uniquePlayers.forEach(ensureLeague);
             );
         }
 
+        const soundUrl = file => `${file}?v=${APP_VERSION}`;
         const SOUND_FILES = {
             sub: './blubbern.mp3',
             bust: './sound-bust.mp3',
@@ -4698,7 +4952,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (audio.state !== 'running') audio.resume();
                 // Versionsnummer in der Adresse: sonst spielt das Handy nach einem Update noch alte Sounds aus dem Zwischenspeicher
                 // Fehlt eine Datei, bleibt nur dieses eine Ereignis stumm
-                sounds = sounds || Object.fromEntries(Object.entries(SOUND_FILES).map(([name, file]) => [name, fetch(`${file}?v=${APP_VERSION}`)
+                sounds = sounds || Object.fromEntries(Object.entries(SOUND_FILES).map(([name, file]) => [name, fetch(soundUrl(file))
                     .then(response => response.ok ? response.arrayBuffer() : Promise.reject(new Error(`${file} fehlt`)))
                     .then(data => audio.decodeAudioData(data))
                     .catch(error => { console.warn(error); return null; })]));
@@ -4732,6 +4986,66 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         // Ereignisse eines Wurfs sammeln (z. B. Checkout und Leg) und danach gemeinsam abspielen
+        // ----- Ansager: Sprachausgabe des Geräts -----
+        const canSpeak = 'speechSynthesis' in window;
+        const callerOn = () => canSpeak && state.cfg.caller !== false;
+        let speechTimers = [];
+        let utterances = [];
+        let voiceUnlocked = false;
+
+        function hush() {
+            speechTimers.forEach(clearTimeout);
+            speechTimers = [];
+            utterances = [];
+            if (canSpeak) speechSynthesis.cancel();
+        }
+
+        // iOS erlaubt Sprache erst, wenn das erste Sprechen direkt aus einem Tippen kommt
+        function unlockVoice() {
+            if (voiceUnlocked || !callerOn()) return;
+            voiceUnlocked = true;
+            const silent = new SpeechSynthesisUtterance(' ');
+            silent.volume = 0;
+            speechSynthesis.speak(silent);
+        }
+
+        // delay: Vorlauf für einen Sound, der gleichzeitig beginnt
+        function say(text, delay = 0, options = {}) {
+            if (!callerOn()) return;
+            if (!options.queue) hush();
+            speechTimers.push(setTimeout(() => {
+                if (document.visibilityState !== 'visible') return;
+                const u = new SpeechSynthesisUtterance(text);
+                const german = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang));
+                u.lang = 'de-DE';
+                const voice = german.find(v => /premium|enhanced|erweitert|natural/i.test(v.name)) || german.find(v => /^de.DE/i.test(v.lang)) || german[0];
+                if (voice) u.voice = voice;
+                u.rate = options.rate || 1.05;
+                u.pitch = options.pitch || 1;
+                // Referenz halten, sonst bricht Chrome lange Ansagen ab
+                utterances.push(u);
+                speechSynthesis.speak(u);
+            }, soundOn() ? delay : 0));
+        }
+
+        // Nach der Aufnahme: Punkte ansagen und wer als Nächstes was braucht
+        function announceTurn(thrower, points, bust = false) {
+            if (!game || game.finished) return;
+            const next = game.players[game.activeIdx];
+            // Kein Punkt direkt nach einer Zahl, sonst liest die Stimme „sechzigste“
+            const parts = [bust ? 'Überworfen!' : points === 0 ? 'Kein Score.' : points === 180 ? 'Einhundertachtzig!' : `${points}!`];
+            if (isX01Mode() && next !== thrower && minDarts(next.score, game.cfg.x01Out === 'double')) {
+                parts.push(next.bot ? `Der Computer braucht ${next.score}!` : `${next.name}, du brauchst ${next.score}!`);
+            }
+            const delay = bust ? 1000 : points === 180 ? 1700 : points === 26 && isX01Mode() ? 2300 : 0;
+            say(parts.join(' '), delay, { queue: Boolean(thrower.bot), pitch: points === 180 ? 1.15 : 1 });
+        }
+
+        function announceWin(name, kind) {
+            const text = kind === 'match' ? `${game.cfg.setsToWin > 1 ? 'Spiel, Satz und Sieg' : 'Spiel und Sieg'}: ${name}!` : `${kind === 'set' ? 'Satz' : 'Leg'} für ${name}!`;
+            say(text, isX01Mode() ? 2600 : 1700);
+        }
+
         function cueSound(name) {
             cues.push(name);
             if (cues.length > 1) return;
@@ -4781,6 +5095,7 @@ uniquePlayers.forEach(ensureLeague);
                 const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
                 game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
                 game.pending = true;
+                announceWin(winner.name, 'match');
                 showWinnerModal(winner);
                 return;
             }
@@ -4788,6 +5103,7 @@ uniquePlayers.forEach(ensureLeague);
             game.legStarter = ((game.legStarter || 0) + 1) % game.players.length;
             resetLegScores();
             showToast(`Leg geht an ${winner.name}.`);
+            announceWin(winner.name, winner.legs ? 'leg' : 'set');
         }
 
         function resetLegScores() {
@@ -5036,6 +5352,7 @@ uniquePlayers.forEach(ensureLeague);
             }
 
             advanceTurn();
+            announceTurn(p, val, isBust);
             renderMatch();
         }
 
@@ -5070,6 +5387,7 @@ uniquePlayers.forEach(ensureLeague);
                 showToast(`Bust bei ${p.name}!`, true);
                 cueSound('bust');
                 advanceTurn();
+                announceTurn(p, 0, true);
                 renderMatch();
                 return;
             }
@@ -5099,6 +5417,7 @@ uniquePlayers.forEach(ensureLeague);
                 showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
                 cueSound('bust');
                 advanceTurn();
+                announceTurn(p, 0, true);
             } else {
                 p.score += pts;
                 game.turnDarts.push({ label, pts });
@@ -5119,9 +5438,12 @@ uniquePlayers.forEach(ensureLeague);
         function confirmDartsTurn() {
             if (!game || game.finished) return;
             if (game.cfg.mode === 'elim') {
-                if (game.turnDarts.reduce((s, d) => s + d.pts, 0) === 180) cueSound('max');
+                const points = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                const thrower = game.players[game.activeIdx];
+                if (points === 180) cueSound('max');
                 pushUndo();
                 advanceTurn();
+                announceTurn(thrower, points);
                 renderMatch();
                 return;
             }
@@ -5134,6 +5456,7 @@ uniquePlayers.forEach(ensureLeague);
             p.setDarts += 3 - game.turnDarts.length;
             recordTurn(p, sum, 3);
             advanceTurn();
+            announceTurn(p, sum);
             renderMatch();
         }
 
@@ -5935,6 +6258,8 @@ uniquePlayers.forEach(ensureLeague);
             const settings = document.getElementById('settings-dialog');
             document.getElementById('settings-btn').addEventListener('click', () => {
                 document.getElementById('cfg-sound').checked = soundOn();
+                document.getElementById('cfg-caller').checked = callerOn();
+                document.getElementById('cfg-caller').disabled = !canSpeak;
                 settings.showModal();
             });
             document.getElementById('settings-close-btn').addEventListener('click', () => settings.close());
@@ -5942,6 +6267,12 @@ uniquePlayers.forEach(ensureLeague);
             settings.addEventListener('click', e => {
                 const r = settings.getBoundingClientRect();
                 if (e.target === settings && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) settings.close();
+            });
+            document.getElementById('cfg-caller').addEventListener('change', e => {
+                state.cfg.caller = e.target.checked;
+                saveState();
+                if (e.target.checked) say('Ansager an.');
+                else hush();
             });
             document.getElementById('cfg-sound').addEventListener('change', e => {
                 state.cfg.sound = e.target.checked;
@@ -6203,6 +6534,7 @@ uniquePlayers.forEach(ensureLeague);
             // Bei Touch zählt erst das Loslassen als Berührung, die Ton erlaubt
             document.addEventListener('pointerup', unlockAudio, true);
             document.addEventListener('click', unlockAudio, true);
+            document.addEventListener('click', unlockVoice, true);
             document.getElementById('numpad-noscore-btn').addEventListener('click', () => {
                 numpadBuffer = '0';
                 submitNumpadTurn();
@@ -6575,11 +6907,12 @@ uniquePlayers.forEach(ensureLeague);
             });
 
             bindEvents();
+            bindTraining();
             bindDialogAccessibility();
             if (!restoreActiveGame()) showView('setup');
 
             installManifest();
-            removeServiceWorker();
+            setupOffline();
             if (sessionStorage.getItem('dartsUpdate') === APP_VERSION) {
                 sessionStorage.removeItem('dartsUpdate');
                 showToast(`App auf v${APP_VERSION} aktualisiert.`);
