@@ -862,16 +862,16 @@
         .icon-moon, :root[data-theme="light"] .icon-sun { display:none; }
         :root[data-theme="light"] .icon-moon { display:block; }
         .match-actions .icon-btn { display:none; }
-        #settings-dialog { position:fixed; inset:0; width:min(30rem, calc(100% - 1.5rem)); max-height:85vh; margin:auto; padding:1.25rem; overflow-y:auto; border:0; border-radius:1.75rem; background:var(--bg); color:var(--ink); box-shadow:0 24px 60px rgb(0 0 0 / .5); }
-        :root:not([data-theme="light"]) #settings-dialog { background:var(--card); }
+        .sheet { position:fixed; inset:0; width:min(30rem, calc(100% - 1.5rem)); max-height:85vh; margin:auto; padding:1.25rem; overflow-y:auto; border:0; border-radius:1.75rem; background:var(--bg); color:var(--ink); box-shadow:0 24px 60px rgb(0 0 0 / .5); }
+        :root:not([data-theme="light"]) .sheet { background:var(--card); }
         :root:not([data-theme="light"]) #settings-dialog .glass-card { background:var(--fill); }
         :root:not([data-theme="light"]) #settings-dialog .glass-card button { background:var(--fill3); }
-        #settings-dialog::backdrop { background:rgb(0 0 0 / .55); }
-        #settings-dialog > * + * { margin-top:.75rem; }
-        #settings-dialog .settings-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
-        #settings-close-btn { min-height:2.5rem; padding:0 1.1rem; border-radius:99px; background:#0071e3; color:#fff; font-size:.95rem; font-weight:600; }
+        .sheet::backdrop { background:rgb(0 0 0 / .55); }
+        .sheet > * + * { margin-top:.75rem; }
+        .settings-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+        #settings-close-btn, #drill-close-btn { min-height:2.5rem; padding:0 1.1rem; border-radius:99px; background:#0071e3; color:#fff; font-size:.95rem; font-weight:600; }
         #settings-dialog .glass-card button { min-height:2.75rem; border-radius:.8rem; }
-        body:has(#settings-dialog[open]) { overflow:hidden; }
+        body:has(.sheet[open]) { overflow:hidden; }
 
         /* ----- iPhone und Android ----- */
         button, summary { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
@@ -914,7 +914,7 @@
         .train-head small { display:block; font-size:.8rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .train-head .target small { color:var(--act-muted); }
         .train-head strong { display:block; font-size:3.75rem; line-height:1.05; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-        .train-dots { display:grid; grid-template-columns:repeat(21, minmax(0, 1fr)); gap:2px; padding:0; list-style:none; }
+        .train-dots { display:grid; grid-template-columns:repeat(var(--cols, 21), minmax(0, 1fr)); gap:2px; padding:0; list-style:none; }
         .train-dots li { height:1.35rem; border-radius:.25rem; background:var(--fill); font-size:.7rem; line-height:1.35rem; font-weight:600; text-align:center; color:var(--muted); }
         .train-dots .hit { background:#0071e3; color:#fff; }
         .train-dots .miss { background:var(--fill3); color:var(--ink); }
@@ -932,11 +932,26 @@
         .train-links button:disabled { opacity:.4; }
         .double-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.9rem 1rem; margin:0; padding:0; list-style:none; }
         @media (min-width:641px) { .double-grid { grid-template-columns:repeat(7, minmax(0, 1fr)); } }
-        .double-grid li { display:grid; grid-template-columns:1fr auto; align-items:baseline; font-size:.95rem; font-variant-numeric:tabular-nums; }
+        #drill-close-btn { background:var(--fill3); color:var(--ink); }
+        .train-head { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+        .train-head strong { white-space:nowrap; }
+        @media (min-width:641px) { .train-dots.long { --cols:30 !important; } }
+        .train-head strong span { font-size:.5em; }
+        @media (max-width:385px) { .train-head strong { font-size:3.2rem; } }
+        @media (max-width:345px) { .train-head strong { font-size:2.6rem; } }
+        #drill-options { display:grid; gap:.5rem; }
+        #drill-options button { display:grid; gap:.1rem; min-height:3.75rem; padding:.7rem 1rem; border-radius:1rem; background:var(--fill); color:var(--ink); text-align:left; }
+        :root[data-theme="light"] #drill-options button { background:#fff; }
+        #drill-options b { font-size:1.0625rem; font-weight:600; }
+        #drill-options span { font-size:.8rem; color:var(--muted); }
+        .double-grid button { width:calc(100% + .9rem); margin:-.45rem; padding:.45rem; border-radius:.7rem !important; color:inherit; text-align:left; }
+        .double-grid button:active { background:var(--fill); }
+        @media (hover:hover) { .double-grid button:hover { background:var(--fill); } }
+        .double-grid :is(button, div) { display:grid; grid-template-columns:1fr auto; align-items:baseline; font-size:.95rem; font-variant-numeric:tabular-nums; }
         .double-grid b { font-weight:600; }
         .double-grid small { grid-column:1 / -1; font-size:.75rem; color:var(--muted); }
         .double-grid i { grid-column:1 / -1; height:4px; margin-top:.3rem; border-radius:2px; background:linear-gradient(#0a84ff, #0a84ff) 0 / var(--q) 100% no-repeat var(--fill3); }
-        @media (max-width:640px) and (max-height:600px) { .train-head small:last-child { display:none; } .train-keys button { min-height:5rem; } }
+        @media (max-width:640px) and (max-height:600px) { .train-head:not(.drill) small:last-child, .train-head.drill > div:first-child small:first-child { display:none; } .train-head.drill ~ .train-keys button { min-height:4.4rem; } .train-keys button { min-height:5rem; } }
         @media (orientation:landscape) and (max-height:500px) { .train-keys { grid-template-columns:repeat(4, 1fr); } .train-head strong { font-size:2.4rem; } .train-keys button { min-height:5rem; } }
     </style>
     <style id="tailwind">
@@ -2887,7 +2902,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Doppel-Training (Bob’s 27)</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Für einen Spieler. Start mit 27 Punkten, je drei Darts auf Doppel 1 bis 20 und Bull. Jeder Treffer zählt den Wert des Doppels, ohne Treffer wird er einmal abgezogen. Bei 0 oder weniger ist das Training vorbei.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Für einen Spieler. Start mit 27 Punkten, je drei Darts auf Doppel 1 bis 20 und Bull. Jeder Treffer zählt den Wert des Doppels, ohne Treffer wird er einmal abgezogen. Bei 0 oder weniger ist das Training vorbei. Unter „Deine Doppel“ kannst du auch ein einzelnes Doppel üben, mit 10, 20 oder 30 Runden oder ohne Limit.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
@@ -3007,7 +3022,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <!-- Modal: Match verlassen -->
     <!-- Einstellungen -->
-    <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title">
         <div class="settings-head">
             <h2 id="settings-title" class="font-bold text-white">Einstellungen</h2>
             <button id="settings-close-btn" type="button">Fertig</button>
@@ -3044,6 +3059,15 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 <h2 class="row-title">Offline spielen</h2>
                 <p id="offline-status" class="text-xs text-slate-400" role="status">Wird vorbereitet …</p>
             </div>
+    </dialog>
+
+    <!-- Einzelnes Doppel üben -->
+    <dialog id="drill-dialog" class="sheet" aria-labelledby="drill-title">
+        <div class="settings-head">
+            <h2 id="drill-title" class="font-bold text-white">Doppel üben</h2>
+            <button id="drill-close-btn" type="button">Abbrechen</button>
+        </div>
+        <div id="drill-options"></div>
     </dialog>
 
     <div id="leave-match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -3133,7 +3157,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.14.0';
+        const APP_VERSION = '2.15.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -3303,9 +3327,12 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         }
 
         // Laufendes Doppel-Training: { player, hits: [0–3 je Runde], done, best }
+        // Einzelnes Doppel üben: zusätzlich drill (1–20 oder 25 für Bull) und limit (Runden, 0 = ohne Limit)
         function cleanTraining(t) {
+            const drill = t && t.drill !== undefined;
+            if (drill && !((Number.isInteger(t.drill) && t.drill >= 1 && t.drill <= 20 || t.drill === 25) && [0, 10, 20, 30].includes(t.limit))) return null;
             return t && typeof t === 'object' && typeof t.player === 'string' && Array.isArray(t.hits) &&
-                t.hits.length <= 21 && t.hits.every(h => [0, 1, 2, 3].includes(h)) ? t : null;
+                t.hits.length <= (drill ? t.limit || 5000 : 21) && t.hits.every(h => [0, 1, 2, 3].includes(h)) ? t : null;
         }
 
         function cleanStats(stats) {
@@ -4300,16 +4327,37 @@ uniquePlayers.forEach(ensureLeague);
         const trainScore = hits => hits.reduce((sum, h, i) => sum + (h || -1) * 2 * TRAIN_TARGETS[i], 27);
         const trainOver = hits => trainScore(hits) <= 0;
 
+        const hitSum = t => t.hits.reduce((sum, h) => sum + h, 0);
+        const percent = (hits, darts) => darts ? `${Math.round(100 * hits / darts)} %` : '–';
+        const DRILL_LIMITS = [10, 20, 30, 0];
+
         // Treffer in die Statistik übernehmen (sign -1 nimmt sie nach „Zurück“ wieder heraus)
         function bookTraining(t, sign) {
+            if (!t.hits.length) return;
             const s = statsFor(t.player);
             s.dbl = s.dbl || {};
             t.hits.forEach((h, i) => {
-                const d = s.dbl[TRAIN_TARGETS[i]] = s.dbl[TRAIN_TARGETS[i]] || [0, 0];
+                const n = t.drill || TRAIN_TARGETS[i];
+                const d = s.dbl[n] = s.dbl[n] || [0, 0];
                 d[0] += sign * h;
                 d[1] += sign * 3;
             });
             if (!t.done) return;
+            if (t.drill) {
+                // Bestwert je Doppel und Rundenzahl; ohne Limit gibt es keinen
+                if (!t.limit) return;
+                const bests = s.drill = s.drill || {};
+                const own = bests[t.drill] = bests[t.drill] || {};
+                if (sign > 0) {
+                    t.best = own[t.limit] ?? null;
+                    own[t.limit] = Math.max(num(t.best), hitSum(t));
+                } else if (t.best === null) {
+                    delete own[t.limit];
+                } else {
+                    own[t.limit] = t.best;
+                }
+                return;
+            }
             const score = trainScore(t.hits);
             s.bobGames = num(s.bobGames) + sign;
             if (sign > 0) {
@@ -4324,8 +4372,8 @@ uniquePlayers.forEach(ensureLeague);
             const t = state.training;
             if (!t || t.done) return;
             t.hits.push(h);
-            const over = trainOver(t.hits);
-            if (over || t.hits.length === TRAIN_TARGETS.length) {
+            const over = !t.drill && trainOver(t.hits);
+            if (t.drill ? t.hits.length === t.limit : over || t.hits.length === TRAIN_TARGETS.length) {
                 t.done = true;
                 bookTraining(t, 1);
                 cueSound(over ? 'bust' : 'set');
@@ -4336,7 +4384,7 @@ uniquePlayers.forEach(ensureLeague);
             renderTraining();
         }
 
-        function doublesOverview(name) {
+        function doublesOverview(name, choose = false) {
             const dbl = (state.stats[name] || {}).dbl || {};
             const rows = TRAIN_TARGETS.map(n => ({ n, h: num((dbl[n] || [])[0]), t: num((dbl[n] || [])[1]) })).map(r => ({ ...r, q: r.t ? r.h / r.t : null }));
             const rated = rows.filter(r => r.t >= 9).sort((x, y) => y.q - x.q);
@@ -4346,9 +4394,60 @@ uniquePlayers.forEach(ensureLeague);
                 ? `Am stärksten: ${pct(strong)}. Zum Üben: ${pct(weak)}.`
                 : 'Ab drei Runden pro Doppel siehst du hier dein stärkstes und schwächstes.';
             return `<div class="glass-card p-4 sm:p-5 space-y-3">
-                <p class="text-xs text-slate-400 leading-relaxed">${hint}</p>
-                <ul class="double-grid">${rows.map(r => `<li><b>${trainLabel(r.n)}</b><span>${r.t ? `${Math.round(r.q * 100)} %` : '–'}</span><small>${r.t ? `${r.h} von ${r.t}` : 'offen'}</small><i style="--q:${r.t ? Math.round(r.q * 100) : 0}%"></i></li>`).join('')}</ul>
+                <p class="text-xs text-slate-400 leading-relaxed">${choose ? 'Tippe auf ein Doppel, um nur dieses zu üben. ' : ''}${hint}</p>
+                <ul class="double-grid">${rows.map(r => `<li>${choose ? `<button type="button" data-drill="${r.n}" aria-haspopup="dialog" aria-label="${trainSpoken(r.n)} üben, bisher ${r.t ? `${r.h} von ${r.t} getroffen` : 'nicht geworfen'}">` : '<div>'}<b>${trainLabel(r.n)}</b><span>${r.t ? `${Math.round(r.q * 100)} %` : '–'}</span><small>${r.t ? `${r.h} von ${r.t}` : 'offen'}</small><i style="--q:${r.t ? Math.round(r.q * 100) : 0}%"></i>${choose ? '</button>' : '</div>'}</li>`).join('')}</ul>
             </div>`;
+        }
+
+        // Auswahl der Rundenzahl für ein einzelnes Doppel
+        function openDrill(n) {
+            const bests = (((state.stats[trainName] || {}).drill) || {})[n] || {};
+            document.getElementById('drill-title').textContent = `${trainLabel(n)} üben`;
+            document.getElementById('drill-options').innerHTML = DRILL_LIMITS.map(limit => `
+                <button type="button" data-drill-limit="${limit}" data-drill-target="${n}">
+                    <b>${limit ? `${limit} Runden` : 'Ohne Limit'}</b>
+                    <span>${limit ? `${limit * 3} Darts${bests[limit] === undefined ? '' : `, Bestwert ${bests[limit]} Treffer`}` : 'Du hörst auf, wann du willst'}</span>
+                </button>`).join('');
+            document.getElementById('drill-dialog').showModal();
+        }
+
+        function renderDrill(body, t) {
+            const n = t.drill;
+            const round = t.hits.length;
+            const hits = hitSum(t);
+            const total = ((state.stats[t.player] || {}).dbl || {})[n] || [0, 0];
+            // Fertige Trainings stecken schon in der Statistik
+            const all = t.done ? total : [total[0] + hits, total[1] + round * 3];
+            // Mit Limit alle Runden zeigen, ohne Limit die letzten 20
+            const cells = t.limit || 20;
+            const from = t.limit ? 0 : Math.max(0, round - (t.done ? 20 : 19));
+            const dots = `<ol class="train-dots${cells === 30 ? ' long' : ''}" style="--cols:${cells === 30 ? 15 : cells}" aria-label="${t.limit ? 'Runden' : 'Letzte Runden'}">${Array.from({ length: cells }, (_, k) => {
+                const i = from + k;
+                return `<li class="${i >= round ? (i === round && !t.done ? 'now' : '') : t.hits[i] ? 'hit' : 'miss'}" aria-label="Runde ${i + 1}: ${i < round ? `${t.hits[i]} Treffer` : 'offen'}">${i < round ? t.hits[i] : ''}</li>`;
+            }).join('')}</ol>`;
+            if (t.done) {
+                const verdict = !t.limit ? '' : t.best === null ? 'Dein erster Wert für diese Rundenzahl.' : hits > t.best ? `Neuer Bestwert, vorher ${t.best}!` : hits === t.best ? 'Bestwert eingestellt!' : `Dein Bestwert bleibt ${t.best}.`;
+                body.innerHTML = `
+                    <div class="glass-card p-5 space-y-3 text-center">
+                        <p class="text-sm font-semibold text-slate-400">${escapeHtml(t.player)}, ${trainLabel(n)}</p>
+                        <p class="stat-hero">${hits} von ${round * 3}</p>
+                        <p class="text-sm text-slate-300">${percent(hits, round * 3)} getroffen, insgesamt ${percent(...all)}. ${verdict}</p>
+                        ${dots}
+                        <button type="button" data-train-again class="train-main">Nochmal</button>
+                        <div class="train-links"><button type="button" data-train-undo>${t.limit ? 'Letzte Eingabe zurücknehmen' : 'Weiter üben'}</button><button type="button" data-train-close>Fertig</button></div>
+                    </div>`;
+                return;
+            }
+            body.innerHTML = `
+                <div class="train-head drill">
+                    <div><small>${escapeHtml(t.player)}</small><strong>${round ? `${Math.round(100 * hits / (round * 3))}<span> %</span>` : '–'}</strong><small>${hits} von ${round * 3} Darts</small></div>
+                    <div class="target"><small>Runde ${round + 1}${t.limit ? ` von ${t.limit}` : ''}</small><strong>${trainLabel(n)}</strong><small>gesamt ${percent(...all)}</small></div>
+                </div>
+                ${dots}
+                <div class="train-keys" role="group" aria-label="Treffer auf ${trainSpoken(n)}">
+                    ${[0, 1, 2, 3].map(h => `<button type="button" data-train-hit="${h}"><b>${h}</b><span>${h === 0 ? 'kein Treffer' : 'Treffer'}</span></button>`).join('')}
+                </div>
+                <div class="train-links"><button type="button" data-train-undo ${round ? '' : 'disabled'}>Zurück</button><button type="button" data-train-stop>Beenden</button></div>`;
         }
 
         function renderTraining() {
@@ -4367,9 +4466,13 @@ uniquePlayers.forEach(ensureLeague);
                         <button type="button" data-train-start class="train-main">Training starten</button>
                     </div>
                     <h3 class="text-sm font-extrabold text-white">Deine Doppel</h3>
-                    ${doublesOverview(trainName)}
+                    ${doublesOverview(trainName, true)}
                     ${s.dbl ? '<div class="train-links"><button type="button" data-train-reset class="danger">Trainingsstatistik zurücksetzen</button></div>' : ''}`
                     : '<p class="chart-empty">Noch keine Spieler. Lege im Setup einen Spieler an.</p>';
+                return;
+            }
+            if (t.drill) {
+                renderDrill(body, t);
                 return;
             }
             const score = trainScore(t.hits);
@@ -4403,6 +4506,20 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         function bindTraining() {
+            const dialog = document.getElementById('drill-dialog');
+            document.getElementById('drill-close-btn').addEventListener('click', () => dialog.close());
+            dialog.addEventListener('click', e => {
+                const r = dialog.getBoundingClientRect();
+                if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+                const option = e.target.closest('[data-drill-limit]');
+                if (!option) return;
+                dialog.close();
+                state.training = { player: trainName, hits: [], done: false, best: null, drill: Number(option.dataset.drillTarget), limit: Number(option.dataset.drillLimit) };
+                saveState();
+                syncWakeLock();
+                renderTraining();
+                window.scrollTo(0, 0);
+            });
             document.getElementById('training-tile').addEventListener('click', () => showView('training'));
             document.getElementById('training-back-btn').addEventListener('click', () => {
                 if (state.training && state.training.done) state.training = null;
@@ -4414,18 +4531,20 @@ uniquePlayers.forEach(ensureLeague);
                 const button = e.target.closest('button');
                 if (!button) return;
                 const t = state.training;
-                const start = player => {
-                    state.training = { player, hits: [], done: false, best: 0 };
+                const start = (player, extra = {}) => {
+                    state.training = { player, hits: [], done: false, best: 0, ...extra };
                     syncWakeLock();
                 };
+                if (button.dataset.drill) return openDrill(Number(button.dataset.drill));
                 if (button.dataset.trainHit) return trainHit(Number(button.dataset.trainHit));
                 if ('trainReset' in button.dataset) {
                     const name = trainName;
                     requestConfirmation('Trainingsstatistik zurücksetzen?',
-                        `Doppel-Quoten und Bestwert von ${name} werden gelöscht. Average, Siege und alle anderen Statistiken bleiben erhalten.`,
+                        `Doppel-Quoten und Bestwerte von ${name} werden gelöscht. Average, Siege und alle anderen Statistiken bleiben erhalten.`,
                         'Zurücksetzen', () => {
                             const s = statsFor(name);
                             delete s.dbl;
+                            delete s.drill;
                             delete s.bobBest;
                             delete s.bobGames;
                             saveState();
@@ -4436,12 +4555,13 @@ uniquePlayers.forEach(ensureLeague);
                 }
                 if (button.dataset.trainPlayer) trainName = button.dataset.trainPlayer;
                 else if ('trainStart' in button.dataset) start(trainName);
-                else if ('trainAgain' in button.dataset) start(t.player);
+                else if ('trainAgain' in button.dataset) start(t.player, t.drill ? { drill: t.drill, limit: t.limit } : {});
                 else if ('trainUndo' in button.dataset) {
                     stopCues();
+                    const resume = t.done && t.drill && !t.limit;
                     if (t.done) bookTraining(t, -1);
                     t.done = false;
-                    t.hits.pop();
+                    if (!resume) t.hits.pop();
                 } else if ('trainClose' in button.dataset) {
                     trainName = t.player;
                     state.training = null;
@@ -4453,6 +4573,14 @@ uniquePlayers.forEach(ensureLeague);
                         saveState();
                         renderTraining();
                     };
+                    if (t.hits.length && t.drill && !t.limit) {
+                        t.done = true;
+                        bookTraining(t, 1);
+                        saveState();
+                        syncWakeLock();
+                        renderTraining();
+                        return;
+                    }
                     if (t.hits.length) return requestConfirmation('Training beenden?', 'Deine Treffer bis hierhin zählen für die Doppel-Quote. Ein Bestwert wird nicht gewertet.', 'Beenden', stop);
                     stop();
                     return;
