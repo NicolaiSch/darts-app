@@ -978,6 +978,10 @@
             #checkout-bar button { min-height:2.25rem; padding:0 .55rem !important; font-size:.75rem !important; }
         }
 
+        .next { display:inline-flex; align-items:center; justify-content:center; gap:.35em; }
+        .next svg { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+        #input-numpad-panel > .grid #numpad-ok-btn { font-size:1.45rem !important; }
+        @media (max-width:360px), (orientation:landscape) and (max-height:500px) { #input-numpad-panel > .grid #numpad-ok-btn { font-size:1.2rem !important; } }
         .winner-actions { display:grid; gap:.6rem; }
         .winner-actions button { width:100%; min-height:3.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:1.0625rem; font-weight:600; }
         .winner-actions .primary { background:#0071e3; color:#fff; }
@@ -2783,7 +2787,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     <button type="button" data-num="9" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">9</button>
                     <button type="button" id="numpad-clear-btn" class="rounded-xl sm:rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 py-3 sm:py-4 text-sm sm:text-base font-black text-rose-200 transition">C</button>
                     <button type="button" data-num="0" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">0</button>
-                    <button type="button" id="numpad-ok-btn" class="rounded-xl sm:rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 sm:py-4 text-base sm:text-lg font-black text-slate-950 transition">OK</button>
+                    <button type="button" id="numpad-ok-btn" class="rounded-xl sm:rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 sm:py-4 text-base sm:text-lg font-black text-slate-950 transition"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 </div>
             </div>
 
@@ -2791,9 +2795,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             <div id="input-darts-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4">
                 <div id="darts-keys"></div>
                 <div class="darts-actions">
-                    <button id="darts-clear-turn-btn" type="button">Leeren</button>
+                    <button id="darts-clear-turn-btn" type="button">Clear</button>
                     <button id="darts-noscore-btn" type="button">No Score</button>
-                    <button id="darts-ok-btn" type="button">OK</button>
+                    <button id="darts-ok-btn" type="button"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 </div>
             </div>
 
@@ -3090,7 +3094,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.16.0';
+        const APP_VERSION = '2.16.1';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -5500,7 +5504,7 @@ uniquePlayers.forEach(ensureLeague);
                         <button type="button" data-atc="triple" ${locked || p.atcTarget > 20 ? 'disabled' : ''} class="rounded-2xl bg-slate-700 hover:bg-slate-600 disabled:opacity-40 py-3.5 text-sm font-black text-white">Triple (+3)</button>
                         <button type="button" data-atc="miss" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Miss</button>
                     </div>
-                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 `;
                 return;
             }
@@ -5538,7 +5542,7 @@ uniquePlayers.forEach(ensureLeague);
                             `;
                         }).join('')}
                     </div>
-                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 `;
                 return;
             }
@@ -5558,7 +5562,7 @@ uniquePlayers.forEach(ensureLeague);
                         <button type="button" data-shanghai="3" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-40 py-3.5 text-sm font-black">Triple (${target * 3})</button>
                         <button type="button" data-shanghai="0" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold">Miss</button>
                     </div>
-                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 `;
                 return;
             }
@@ -5587,7 +5591,7 @@ uniquePlayers.forEach(ensureLeague);
                             }).join('')}
                             <button type="button" data-halfit-hits="0" ${locked ? 'disabled' : ''} class="rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 disabled:opacity-40 py-3 text-sm font-black text-rose-200">Miss</button>
                         </div>
-                        <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                        <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                     `;
                 } else {
                     panel.innerHTML = `
@@ -5602,7 +5606,7 @@ uniquePlayers.forEach(ensureLeague);
                             ${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-num="${n}" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 text-lg font-black">${n}</button>`).join('')}
                             <button type="button" data-num-clear class="rounded-2xl bg-rose-500/20 py-3 text-sm font-black text-rose-200">C</button>
                             <button type="button" data-num="0" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 text-lg font-black">0</button>
-                            <button type="button" data-halfit-numpad-ok class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 text-base font-black text-slate-950">OK</button>
+                            <button type="button" data-halfit-numpad-ok class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                         </div>
                     `;
                     bindNumpadButtons();
@@ -5641,7 +5645,7 @@ uniquePlayers.forEach(ensureLeague);
                         <button type="button" data-killer="miss" ${locked ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Miss</button>
                     </div>
                     ${opponentsHtml}
-                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950">OK</button>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
                 `;
                 return;
             }
@@ -5660,7 +5664,7 @@ uniquePlayers.forEach(ensureLeague);
                     <button type="button" data-catch-darts="6" ${resultRecorded ? 'disabled' : ''} class="rounded-2xl bg-slate-700 hover:bg-slate-600 disabled:opacity-40 py-3.5 text-sm font-black text-white">In 4–6 Darts (1 Pkt)</button>
                     <button type="button" data-catch-darts="0" ${resultRecorded ? 'disabled' : ''} class="rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 py-3.5 text-sm font-bold text-slate-200">Nicht geschafft</button>
                 </div>
-                <button type="button" data-special-ok ${resultRecorded ? '' : 'disabled'} class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 py-3.5 text-base font-black text-slate-950">OK</button>
+                <button type="button" data-special-ok ${resultRecorded ? '' : 'disabled'} class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
             `;
         }
 
@@ -5684,7 +5688,7 @@ uniquePlayers.forEach(ensureLeague);
                 <div class="bull-row">
                     ${dartMult === 1 ? key(1, 25, '25') : ''}
                     ${key(2, 25, 'Bull', dartMult === 3 ? 'disabled' : '')}
-                    ${key(0, 0, 'Daneben')}
+                    ${key(0, 0, 'Miss')}
                 </div>`;
         }
 
