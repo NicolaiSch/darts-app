@@ -8,13 +8,13 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=no">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <script>
+        if (navigator.standalone) document.documentElement.classList.add('ios-app');
         try {
             if (JSON.parse(localStorage.getItem('darts_by_nico_v1')).cfg.theme === 'light') {
                 document.documentElement.dataset.theme = 'light';
                 document.querySelector('meta[name="theme-color"]').content = '#f2f2f7';
-                document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content = 'default';
             }
         } catch { /* noch keine Daten: dunkel */ }
     </script>
@@ -26,6 +26,7 @@
         /* Farben: dunkel ist Standard, hell über den Schalter auf der Startseite */
         :root {
             color-scheme: dark;
+            --top:env(safe-area-inset-top, 0px);
             --bg:#000; --card:#1c1c1e; --field:#242426; --fill:#2c2c2e; --fill2:#3a3a3c; --fill3:#48484a; --press:#636366; --line:#38383a;
             --ink:#f5f5f7; --soft:#d1d1d6; --muted:#a1a1a8; --faint:#8e8e93; --link:#2997ff; --tint:#0a2f57; --red:#ff6961;
             --bar:rgb(22 22 24 / .82); --shade:rgb(0 0 0 / .6);
@@ -186,7 +187,7 @@
                 height: 100dvh;
                 min-height: 0;
                 overflow: hidden;
-                padding: calc(env(safe-area-inset-top) + 0.35rem) 0.5rem calc(env(safe-area-inset-bottom) + 0.35rem);
+                padding: calc(var(--top) + 0.35rem) 0.5rem calc(env(safe-area-inset-bottom) + 0.35rem);
             }
             body.match-active > #app > header {
                 display: none;
@@ -197,7 +198,7 @@
             body.match-active #toast-banner {
                 position: fixed;
                 z-index: 40;
-                top: calc(env(safe-area-inset-top) + 0.4rem);
+                top: calc(var(--top) + 0.4rem);
                 left: 0.5rem;
                 right: 0.5rem;
             }
@@ -615,7 +616,7 @@
 
         /* Handy im Querformat: links Spielstand, rechts Eingabe */
         @media (orientation:landscape) and (max-height:500px) {
-            body.match-active > #app { gap:.3rem; padding:max(.3rem, env(safe-area-inset-top)) max(.4rem, env(safe-area-inset-right)) max(.3rem, env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-left)); }
+            body.match-active > #app { gap:.3rem; padding:max(.3rem, var(--top)) max(.4rem, env(safe-area-inset-right)) max(.3rem, env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-left)); }
             body.match-active #toast-banner { left:20%; right:20%; }
             body.match-active #view-match { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); grid-template-rows:auto minmax(0, 1fr) auto auto; gap:.3rem .4rem; }
             body.match-active #view-match > * { grid-column:1; min-width:0; }
@@ -875,6 +876,12 @@
         /* ----- iPhone und Android ----- */
         button, summary { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
         body.match-active { overscroll-behavior:none; }
+        /* iOS 26 zeichnet bei Homescreen-Apps den oberen Rand weich, solange dort keine deckende, feste Fläche liegt (mind. 10px hoch) */
+        #edge-bar { display:none; }
+        @media (orientation:portrait), (min-height:501px) {
+            .ios-app { --top:max(env(safe-area-inset-top, 0px), 12px); }
+            .ios-app #edge-bar { display:block; position:fixed; z-index:30; top:0; left:0; right:0; height:var(--top); background-color:var(--bg); pointer-events:none; }
+        }
         #view-setup { overflow-x:clip; }
         .app-header > div:first-child { min-width:0; }
         .app-header h1, .app-header p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -882,8 +889,8 @@
         @media (orientation:landscape) and (max-height:500px) and (max-width:900px) { body.match-active #match-round-badge { display:none; } }
         /* Unter 16px zoomt iOS beim Antippen in das Feld hinein */
         @media (pointer:coarse) { input:not([type="checkbox"]), select { font-size:16px !important; } }
-        body:not(.match-active) #app { padding-top:calc(1rem + env(safe-area-inset-top)); padding-left:max(.75rem, env(safe-area-inset-left)); padding-right:max(.75rem, env(safe-area-inset-right)); }
-        @media (min-width:641px) { body:not(.match-active) #app { padding-top:calc(1.5rem + env(safe-area-inset-top)); padding-left:max(1.5rem, env(safe-area-inset-left)); padding-right:max(1.5rem, env(safe-area-inset-right)); } }
+        body:not(.match-active) #app { padding-top:calc(1rem + var(--top)); padding-left:max(.75rem, env(safe-area-inset-left)); padding-right:max(.75rem, env(safe-area-inset-right)); }
+        @media (min-width:641px) { body:not(.match-active) #app { padding-top:calc(1.5rem + var(--top)); padding-left:max(1.5rem, env(safe-area-inset-left)); padding-right:max(1.5rem, env(safe-area-inset-right)); } }
         @media (max-width:640px), (orientation:landscape) and (max-height:500px) {
             body.match-active .match-actions .icon-btn { display:inline-flex; width:2.25rem; height:2.25rem; min-width:0; min-height:0; padding:0 !important; }
             body.match-active .match-actions .icon-btn svg { width:1.05rem; height:1.05rem; }
@@ -2524,6 +2531,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
+    <div id="edge-bar" aria-hidden="true"></div>
     <div id="app" class="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 space-y-5">
         <!-- Kopfzeile -->
         <header class="app-header flex items-center justify-between gap-3">
@@ -3066,7 +3074,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.11.0';
+        const APP_VERSION = '2.11.1';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
