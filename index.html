@@ -2350,8 +2350,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         <div id="killer-numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
                     </div>
 
-                    <div>
-                        <label for="cfg-input-style" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Eingabeart (X01)</label>
+                    <div id="cfg-input-style-wrap">
+                        <label for="cfg-input-style" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Eingabeart</label>
                         <select id="cfg-input-style" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
                             <option value="numpad">Numpad</option>
                             <option value="darts">Einzel-Pfeile (S/D/T)</option>
@@ -2536,7 +2536,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Elimination</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Alle starten bei 0 und zählen ihre Aufnahmen nach oben. Wer genau 301 erreicht, gewinnt das Leg. Triffst du mit deiner Aufnahme genau den Punktestand eines Gegners, fällt dieser auf 0 zurück. Kommst du über 301, ist die Aufnahme ungültig.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Alle starten bei 0 und zählen nach oben. Gespielt wird mit der Einzelpfeil-Eingabe. Erreichst du mit einem Pfeil genau den Punktestand eines Gegners, fällt er auf 0 zurück, auch mitten in der Aufnahme. Die restlichen Pfeile wirfst du weiter. Genau 301 gewinnt das Leg sofort. Kommst du über 301, ist die Aufnahme ungültig; schon zurückgeworfene Gegner bleiben auf 0.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
@@ -2699,7 +2699,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '2.5.0';
+        const APP_VERSION = '2.5.2';
         const STORAGE_KEY = 'darts_by_nico_v1';
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         const HALFIT_TARGETS = ['15', '16', 'D', '17', '18', 'T', 'BULL'];
@@ -2765,6 +2765,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         let wakeLock = null;
         let botTimer = null;
         let audio = null;
+        let blubber = null;
 
         function clampKillerNumber(val, fallback = 1) {
             const n = Number(val);
@@ -3221,6 +3222,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             const isX01 = X01.includes(mode);
             ['cfg-x01-in-wrap', 'cfg-bot-wrap', 'cfg-handicap-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isX01));
             document.getElementById('cfg-x01-out-wrap').classList.toggle('hidden', !isX01);
+            document.getElementById('cfg-input-style-wrap').classList.toggle('hidden', !isX01);
             document.getElementById('cfg-cricket-wrap').classList.toggle('hidden', mode !== 'cricket');
             document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
             document.getElementById('cfg-league-format-wrap').classList.toggle('hidden', !state.cfg.leagueEnabled);
@@ -3826,36 +3828,6 @@ uniquePlayers.forEach(ensureLeague);
             }
         }
 
-        function eliminationTurn(val) {
-            if (val && !minDarts(val, false)) {
-                showToast(`${val} ist mit 3 Darts nicht möglich.`, true);
-                return;
-            }
-            pushUndo();
-            const p = game.players[game.activeIdx];
-            const total = p.score + val;
-            numpadBuffer = '';
-            game.turnDarts = [{ label: total > 301 ? 'Bust' : String(val), pts: val, darts: 3 }];
-            if (total > 301) {
-                showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
-            } else {
-                p.score = total;
-                if (total === 301) {
-                    awardLegWin(game.activeIdx);
-                    renderMatch();
-                    return;
-                }
-                game.players.forEach(o => {
-                    if (o !== p && val > 0 && o.score === total) {
-                        o.score = 0;
-                        showToast(`${o.name} fällt auf 0 zurück!`);
-                    }
-                });
-            }
-            advanceTurn();
-            renderMatch();
-        }
-
         // Heimrecht und Reihenfolge so anpassen, dass möglichst niemand zweimal nacheinander Heimspiel hat
         function balanceHomeGames(fixtures) {
             const measure = () => {
@@ -3920,37 +3892,32 @@ uniquePlayers.forEach(ensureLeague);
             try {
                 audio = audio || new (window.AudioContext || window.webkitAudioContext)();
                 if (audio.state === 'suspended') audio.resume();
+                // Sounddatei einmal laden; fehlt sie, bleibt das U-Boot stumm
+                blubber = blubber || fetch('./blubbern.mp3')
+                    .then(response => response.ok ? response.arrayBuffer() : Promise.reject(new Error('blubbern.mp3 fehlt')))
+                    .then(data => audio.decodeAudioData(data))
+                    .catch(error => { console.warn(error); return null; });
             } catch {
                 audio = null;
             }
         }
 
-        // U-Boot: Tauchalarm "A-UU-GA", Sonar-Ping und Blubbern, so lang wie das Bild
-        function playSubmarine(seconds) {
+        // Spielt das Blubbern und liefert eine Funktion zum Stoppen
+        function playSubmarine() {
             unlockAudio();
-            if (!audio) return;
-            const tone = (type, at, length, from, to, volume) => {
-                const osc = audio.createOscillator();
-                const gain = audio.createGain();
-                const t = audio.currentTime + at;
-                osc.type = type;
-                osc.frequency.setValueAtTime(from, t);
-                osc.frequency.exponentialRampToValueAtTime(to, t + Math.min(length, 0.2));
-                gain.gain.setValueAtTime(volume, t);
-                gain.gain.setValueAtTime(volume, t + length * 0.6);
-                gain.gain.exponentialRampToValueAtTime(0.001, t + length);
-                osc.connect(gain).connect(audio.destination);
-                osc.start(t);
-                osc.stop(t + length);
-            };
-            [0, 0.62].forEach(at => {
-                tone('sawtooth', at, 0.18, 170, 440, 0.16);
-                tone('sawtooth', at + 0.17, 0.4, 440, 260, 0.14);
+            let source = null;
+            let stopped = false;
+            if (blubber) blubber.then(buffer => {
+                if (!buffer || stopped) return;
+                source = audio.createBufferSource();
+                source.buffer = buffer;
+                source.connect(audio.destination);
+                source.start();
             });
-            tone('sine', 1.22, seconds - 1.22, 1450, 1400, 0.3);
-            for (let at = 1.15; at < seconds - 0.1; at += 0.08) {
-                tone('sine', at, 0.07, 220 + Math.random() * 350, 800 + Math.random() * 800, 0.12);
-            }
+            return () => {
+                stopped = true;
+                if (source) source.stop();
+            };
         }
 function calcAvg(pts, darts) {
             if (!darts) return '0.0';
@@ -4111,14 +4078,18 @@ function calcAvg(pts, darts) {
                 const diver = modal ? modal.querySelector('.sub-dive-anim') : null;
                 if (!modal) return;
                 modal.classList.remove('hidden');
-                playSubmarine(1.9);
+                if (triggerSub26IfNeeded._stop) triggerSub26IfNeeded._stop();
+                triggerSub26IfNeeded._stop = playSubmarine();
                 if (diver) {
                     diver.classList.remove('sub-dive-anim');
                     void diver.offsetWidth;
                     diver.classList.add('sub-dive-anim');
                 }
                 clearTimeout(triggerSub26IfNeeded._t);
-                triggerSub26IfNeeded._t = setTimeout(() => modal.classList.add('hidden'), 1900);
+                triggerSub26IfNeeded._t = setTimeout(() => {
+                    modal.classList.add('hidden');
+                    triggerSub26IfNeeded._stop();
+                }, 1900);
             }
         }
 
@@ -4158,22 +4129,18 @@ function calcAvg(pts, darts) {
                     previewEl.textContent = `Rest: ${nextScore}${co ? ` · CO: ${co}` : ''}`;
                 }
             } else {
-                const total = active.score + typed;
-                previewEl.textContent = `Neu: ${total}${game.cfg.mode === 'elim' && total > 301 ? ' (Bust)' : ''}`;
+                previewEl.textContent = `Neu: ${active.score + typed}`;
             }
         }
 
         function submitNumpadTurn(darts = 3) {
-            if (!game || game.finished || !(isX01Mode() || game.cfg.mode === 'elim')) return;
+            if (!game || game.finished || !isX01Mode()) return;
             const val = Number(numpadBuffer || '0');
             if (val > 180) {
                 showToast('Maximal 180 Punkte.', true);
                 return;
             }
-            if (game.cfg.mode === 'elim') {
-                eliminationTurn(val);
-                return;
-            }
+            
 
             const me = game.players[game.activeIdx];
             const own = me.score;
@@ -4216,7 +4183,7 @@ function calcAvg(pts, darts) {
         }
 
         function addSingleDart(mult, val) {
-            if (!game || game.finished || !isX01Mode()) return;
+            if (!game || game.finished || !(isX01Mode() || game.cfg.mode === 'elim')) return;
             if (game.turnDarts.length >= 3) {
                 showToast('Bereits 3 Darts geworfen – bitte OK drücken.', true);
                 return;
@@ -4227,6 +4194,10 @@ function calcAvg(pts, darts) {
             const counts = game.cfg.x01In !== 'double' || p.score < p.start || mult === 2;
             const pts = counts ? mult * val : 0;
             const label = val === 25 ? (mult === 2 ? 'Bull' : '25') : `${mult === 3 ? 'T' : mult === 2 ? 'D' : 'S'}${val}`;
+            if (game.cfg.mode === 'elim') {
+                eliminationDart(p, mult * val, label);
+                return;
+            }
             const nextScore = p.score - pts;
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && (nextScore === 1 || (nextScore === 0 && mult !== 2)));
 
@@ -4262,8 +4233,39 @@ function calcAvg(pts, darts) {
             renderMatch();
         }
 
+        // Elimination: jeder Pfeil zählt einzeln, ein Gegner fällt auch im Vorbeigehen auf 0
+        function eliminationDart(p, pts, label) {
+            if (p.score + pts > 301) {
+                p.score -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                game.turnDarts = [{ label: 'Bust', pts: 0 }];
+                showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
+                advanceTurn();
+            } else {
+                p.score += pts;
+                game.turnDarts.push({ label, pts });
+                if (p.score === 301) {
+                    awardLegWin(game.activeIdx);
+                } else {
+                    game.players.forEach(o => {
+                        if (o !== p && pts > 0 && o.score === p.score) {
+                            o.score = 0;
+                            showToast(`${o.name} fällt auf 0 zurück!`);
+                        }
+                    });
+                }
+            }
+            renderMatch();
+        }
+
         function confirmDartsTurn() {
-            if (!game || game.finished || !isX01Mode()) return;
+            if (!game || game.finished) return;
+            if (game.cfg.mode === 'elim') {
+                pushUndo();
+                advanceTurn();
+                renderMatch();
+                return;
+            }
+            if (!isX01Mode()) return;
             const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
             triggerSub26IfNeeded(sum);
             pushUndo();
@@ -4582,7 +4584,7 @@ function calcAvg(pts, darts) {
 
             const turnCard = document.getElementById('turn-summary-card');
             const isCricket = game.cfg.mode === 'cricket';
-            turnCard.classList.toggle('hidden', !isX01 && !isCricket);
+            turnCard.classList.toggle('hidden', !isX01 && !isCricket && game.cfg.mode !== 'elim');
             document.getElementById('turn-darts-pills').innerHTML = game.turnDarts.length
                 ? game.turnDarts.map(d => `<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-black text-sky-200">${escapeHtml(d.label)}</span>`).join('')
                 : '—';
@@ -4598,7 +4600,7 @@ function calcAvg(pts, darts) {
                 dartsPanel.classList.add('hidden');
                 specialPanel.classList.remove('hidden');
                 renderSpecialPanel();
-            } else if (isX01 && game.cfg.inputStyle === 'darts') {
+            } else if (game.cfg.mode === 'elim' || game.cfg.inputStyle === 'darts') {
                 numpadPanel.classList.add('hidden');
                 dartsPanel.classList.remove('hidden');
                 specialPanel.classList.add('hidden');
@@ -5145,6 +5147,10 @@ function calcAvg(pts, darts) {
             });
             document.getElementById('darts-clear-turn-btn').addEventListener('click', () => {
                 if (!game) return;
+                if (game.cfg.mode === 'elim') {
+                    for (let i = game.turnDarts.length; i > 0; i--) doUndo();
+                    return;
+                }
                 pushUndo();
                 const p = game.players[game.activeIdx];
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
