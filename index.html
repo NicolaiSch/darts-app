@@ -816,12 +816,11 @@
         @media (max-width:345px) { body.match-active .match-actions { gap:.2rem; } body.match-active .match-actions .icon-btn { width:1.9rem; } }
     
         /* ----- Doppel-Training ----- */
-        #training-tile { grid-column:1 / -1; min-height:4.25rem; }
-        @media (min-width:1024px) { #training-tile { grid-column:auto; min-height:5.75rem; } #training-tile .mode-name { font-size:1rem; line-height:1.15; } }
+        #training-tile { grid-column:1 / -1; }
         .app-header > div:first-child > div { min-width:0; }
         @media (max-width:345px) { .app-header h1 { font-size:1.6rem; } }
         @media (min-width:1024px) { .mode-tile:not([data-mode="x01"]) .mode-name { font-size:1rem; } }
-        #training-back-btn { border:0; border-radius:50% !important; }
+        #training-back-btn, #category-back-btn { border:0; border-radius:50% !important; }
         .train-main { width:100%; min-height:3.25rem; border-radius:99px !important; background:#0071e3; color:#fff; font-size:1.0625rem; font-weight:600; }
         .train-head { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
         .train-head > div { padding:.8rem 1rem; border-radius:1.25rem; background:var(--card); }
@@ -987,6 +986,92 @@
         #cricket-pick-grid:empty { display:none; }
         #cricket-pick-grid button { min-height:2.75rem; border-radius:.8rem !important; background:var(--fill); color:var(--ink); font-size:clamp(.85rem, 4.1vw, 1rem); font-weight:500; }
         #cricket-pick-grid button[aria-pressed="true"] { background:#0071e3; color:#fff; font-weight:600; }
+        .bull-keys { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:minmax(2.75rem, 1fr); gap:.5rem; }
+        #input-special-panel .bull-keys button { max-height:none !important; height:auto !important; } .bull-keys button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; min-height:2.75rem; padding:.2rem .4rem; border-radius:1rem !important; background:var(--fill); color:var(--ink); }
+        .bull-keys button:active { background:var(--press); }
+        .bull-keys button:disabled { opacity:.4; }
+        .bull-keys button:last-child { grid-column:1/-1; }
+        .bull-keys b { font-size:1.2rem; font-weight:600; line-height:1.2; }
+        .bull-keys span { font-size:.85rem; line-height:1.2; color:var(--muted); }
+        .bull-keys [data-bull-hit="bull"] { background:#c4161c; color:#fff; }
+        .bull-keys [data-bull-hit="bull"] span { color:#fff; }
+        @media (min-width:641px) and (min-height:501px) { .bull-keys { grid-template-columns:repeat(5, minmax(0, 1fr)); } .bull-keys button { min-height:5rem; } .bull-keys button:last-child { grid-column:auto; } .bull-keys b { font-size:1.1rem; } .bull-keys span { font-size:.8rem; } }
+        /* ----- Kategorien ----- */
+        .category-tiles { display:grid; gap:.75rem; }
+        .category-tiles .mode-tile { grid-column:auto; min-height:7.25rem; padding:1rem 1.1rem; border-radius:1.4rem !important; }
+        .category-tiles .mode-tile .mode-name { font-size:1.75rem !important; font-weight:700; line-height:1.1; color:#fff; }
+        .category-tiles .mode-tile[data-mode="x01"] .mode-name { font-size:2rem !important; }
+        .category-tiles .mode-tile .mode-info { color:#fff; }
+        .category-tiles [data-category]::after { content:''; position:absolute; right:.4rem; top:0; bottom:0; width:10.5rem; background:center / contain no-repeat; }
+        .category-tiles [data-category] > div { position:relative; z-index:1; }
+        .category-tiles [data-category="party"], .category-tiles [data-category="party"]:hover { background:#8a35b5; }
+        .category-tiles [data-category="party"]::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130'%3E%3Crect x='30' y='18' width='16' height='6' rx='2' transform='rotate(25 30 18)' fill='white' fill-opacity='0.55'/%3E%3Crect x='74' y='34' width='7' height='16' rx='2' transform='rotate(-20 74 34)' fill='white' fill-opacity='0.3'/%3E%3Crect x='112' y='12' width='14' height='6' rx='2' transform='rotate(-35 112 12)' fill='white' fill-opacity='0.45'/%3E%3Crect x='146' y='40' width='16' height='6' rx='2' transform='rotate(50 146 40)' fill='white' fill-opacity='0.6'/%3E%3Crect x='52' y='64' width='8' height='8' rx='2' transform='rotate(0 52 64)' fill='white' fill-opacity='0.4'/%3E%3Crect x='96' y='72' width='16' height='6' rx='2' transform='rotate(-15 96 72)' fill='white' fill-opacity='0.6'/%3E%3Crect x='134' y='82' width='7' height='16' rx='2' transform='rotate(30 134 82)' fill='white' fill-opacity='0.3'/%3E%3Crect x='164' y='14' width='8' height='8' rx='2' transform='rotate(20 164 14)' fill='white' fill-opacity='0.35'/%3E%3Crect x='20' y='92' width='14' height='6' rx='2' transform='rotate(-40 20 92)' fill='white' fill-opacity='0.3'/%3E%3Crect x='70' y='104' width='8' height='8' rx='2' transform='rotate(45 70 104)' fill='white' fill-opacity='0.5'/%3E%3Crect x='114' y='112' width='16' height='6' rx='2' transform='rotate(20 114 112)' fill='white' fill-opacity='0.4'/%3E%3Crect x='158' y='106' width='14' height='6' rx='2' transform='rotate(-25 158 106)' fill='white' fill-opacity='0.5'/%3E%3C/svg%3E"); }
+        .category-tiles [data-category="training"], .category-tiles [data-category="training"]:hover { background:#bd3d08; }
+        .category-tiles [data-category="training"]::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 130'%3E%3Crect x='10' y='100' width='22' height='30' rx='6' fill='white' fill-opacity='0.16'/%3E%3Crect x='42' y='82' width='22' height='48' rx='6' fill='white' fill-opacity='0.2'/%3E%3Crect x='74' y='88' width='22' height='42' rx='6' fill='white' fill-opacity='0.24'/%3E%3Crect x='106' y='58' width='22' height='72' rx='6' fill='white' fill-opacity='0.3'/%3E%3Crect x='138' y='30' width='22' height='100' rx='6' fill='white' fill-opacity='0.42'/%3E%3C/svg%3E"); background-position:center bottom; }
+        .category-tiles .mode-tile:active { filter:brightness(.88); }
+        @media (min-width:768px) { .category-tiles { grid-template-columns:repeat(3, minmax(0, 1fr)); } .category-tiles .mode-tile { min-height:11rem; } .category-tiles .mode-tile .mode-name { font-size:1.5rem !important; } .category-tiles [data-category]::after { top:.6rem; bottom:auto; height:5.75rem; width:8rem; } }
+        @media (max-width:385px) { .category-tiles .mode-tile:not([data-mode="x01"]) .mode-name { font-size:1.45rem !important; } .category-tiles [data-category]::after { width:7rem; } }
+        .game-tiles { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.6rem; }
+        .game-tiles.hidden { display:none; }
+        [data-games="party"] { --cat:#d592f5; } [data-games="training"] { --cat:#ff9a5c; }
+        :root[data-theme="light"] [data-games="party"] { --cat:#8a35b5; } :root[data-theme="light"] [data-games="training"] { --cat:#bd3d08; }
+        .game-tiles .mode-tile { min-height:8.25rem; padding:.95rem; border-radius:1.3rem !important; }
+        .game-tiles .mode-tile svg { width:2rem; height:2rem; margin-bottom:auto; fill:none; stroke:var(--cat); color:var(--cat); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .game-tiles .mode-tile .mode-name { font-size:1.0625rem !important; line-height:1.2; margin-top:.6rem; }
+        .game-tiles .mode-tile .mode-info { font-size:.8125rem; line-height:1.3; margin-top:.15rem; }
+        @media (min-width:768px) { .game-tiles { grid-template-columns:repeat(3, minmax(0, 1fr)); } #training-tile { grid-column:span 2; } }
+
+        #cfg-reset-btn { width:100%; min-height:2.75rem; margin-top:.9rem; border-radius:99px !important; background:var(--fill); color:var(--red); font-size:1rem; font-weight:500; }
+
+        /* ----- Chaos Darts und Der Herausforderer ----- */
+        .task-card { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:.6rem; padding:1rem; border-radius:1.3rem; background:#8a35b5; color:#fff; text-align:center; }
+        .task-card h3 { font-size:1.9rem; font-weight:700; line-height:1.1; letter-spacing:-.02em; }
+        .task-card p { max-width:24rem; font-size:1.125rem; line-height:1.35; }
+        .task-card .goal { font-size:1rem; }
+        .task-card.fresh { animation:task-in .35s ease-out; }
+        @keyframes task-in { from { transform:scale(.94); opacity:.3; } }
+        @media (prefers-reduced-motion:reduce) { .task-card.fresh { animation:none; } }
+        .chaos-keys { flex:none; display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+        .chaos-keys button { min-height:4.25rem !important; max-height:none !important; border-radius:1.1rem !important; background:var(--fill); color:var(--ink); font-size:1.1rem; font-weight:600; }
+        .chaos-keys [data-chaos="1"] { background:#0071e3; color:#fff; }
+        .bonus-card { flex:none; display:flex; flex-direction:column; padding:.5rem .8rem; border-radius:1rem; background:#8a35b5; color:#fff; font-size:.9rem; line-height:1.3; }
+        .challenge-row { flex:none; display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+        .challenge-row > div { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; padding:.4rem .9rem; border-radius:1rem; background:var(--card); }
+        .challenge-row small { font-size:.8rem; color:var(--muted); }
+        .challenge-row strong { font-size:1.75rem; line-height:1.15; font-weight:700; color:var(--ink); }
+        @media (max-width:640px) and (min-height:601px) {
+            .challenge-row { flex:1 1 0; min-height:4.5rem; }
+            .challenge-row > div { flex-direction:column; align-items:center; justify-content:center; gap:.2rem; }
+            .challenge-row small { font-size:1rem; } .challenge-row strong { font-size:clamp(2.2rem, 9vh, 4.5rem); }
+            body.match-active #input-special-panel[data-mode="challenger"] > .grid { flex:none; gap:.45rem; align-content:stretch; grid-template-rows:repeat(4, clamp(3.25rem, 8vh, 4.75rem)); }
+        }
+        #input-special-panel[data-mode="challenger"] [data-num] { font-size:1.4rem; font-weight:500; }
+        #input-special-panel[data-mode="challenger"] [data-challenge-ok] { font-size:1.15rem; }
+        .score-num .of { font-size:.5em; font-weight:600; opacity:.65; }
+        @media (min-width:641px) and (min-height:501px) { .task-card { min-height:15rem; } }
+        @media (max-width:640px) and (max-height:600px), (orientation:landscape) and (max-height:500px) {
+            .task-card { gap:.3rem; padding:.6rem; } .task-card h3 { font-size:1.4rem; } .task-card p, .task-card .goal { font-size:.95rem; line-height:1.25; }
+            .chaos-keys button { min-height:3rem !important; font-size:1rem; } .challenge-row > div { padding:.15rem .7rem; } .challenge-row strong { font-size:1.35rem; } .bonus-card { padding:.25rem .7rem; font-size:.8rem; }
+        }
+        /* Viele Spieler auf dem Tablet: vier Karten nebeneinander, damit „Next“ ohne Scrollen erreichbar bleibt */
+        @media (min-width:641px) and (min-height:501px) {
+            #scoreboard-grid.many-players { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+            #scoreboard-grid.many-players > div { padding:.75rem; }
+        }
+        /* Tablet und Laptop quer: links der Spielstand, rechts die Eingabe */
+        @media (orientation:landscape) and (min-width:900px) and (min-height:501px) and (max-height:950px) {
+            body.match-active #view-match { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows:auto auto auto auto 1fr; gap:.75rem; }
+            body.match-active #view-match > * { grid-column:1; margin:0; min-width:0; }
+            body.match-active #view-match > .glass-card:first-child { grid-column:1 / -1; grid-row:1; padding:.6rem 1rem; }
+            body.match-active #scoreboard-grid { grid-row:2; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:.6rem; align-content:start; }
+            body.match-active #turn-summary-card { grid-row:3; }
+            body.match-active #checkout-bar { grid-row:4; }
+            body.match-active #view-match > :is(#input-numpad-panel, #input-darts-panel, #input-special-panel) { grid-column:2; grid-row:2 / -1; align-self:start; padding:0 0 0 .5rem; }
+            #scoreboard-grid.many-players > div { padding:.5rem .75rem; }
+            #scoreboard-grid.many-players .score-num { font-size:2.2rem; line-height:1.1; margin-top:0; }
+            #scoreboard-grid.many-players .mpr { display:none; }
+            .cricket-fields { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+        }
         .winner-actions { display:grid; gap:.6rem; }
         .winner-actions button { width:100%; min-height:3.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:1.0625rem; font-weight:600; }
         .winner-actions .primary { background:#0071e3; color:#fff; }
@@ -1384,6 +1469,9 @@ flex: 1;
 }
 .shrink-0 {
 flex-shrink: 0;
+}
+.transform {
+transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
 }
 .animate-bounce {
 animation: var(--animate-bounce);
@@ -2252,15 +2340,32 @@ grid-template-columns: repeat(4, minmax(0, 1fr));
 .lg\:grid-cols-8 {
 grid-template-columns: repeat(8, minmax(0, 1fr));
 }
-.lg\:grid-cols-10 {
-grid-template-columns: repeat(10, minmax(0, 1fr));
-}
 }
 *, ::after, ::before, ::backdrop {
 border-color: #e5e7eb;
 }
 button:not(:disabled), summary {
 cursor: pointer;
+}
+@property --tw-rotate-x {
+syntax: "*";
+inherits: false;
+}
+@property --tw-rotate-y {
+syntax: "*";
+inherits: false;
+}
+@property --tw-rotate-z {
+syntax: "*";
+inherits: false;
+}
+@property --tw-skew-x {
+syntax: "*";
+inherits: false;
+}
+@property --tw-skew-y {
+syntax: "*";
+inherits: false;
 }
 @property --tw-space-y-reverse {
 syntax: "*";
@@ -2480,6 +2585,11 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 @layer properties {
 @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
 *, ::before, ::after, ::backdrop {
+--tw-rotate-x: initial;
+--tw-rotate-y: initial;
+--tw-rotate-z: initial;
+--tw-skew-x: initial;
+--tw-skew-y: initial;
 --tw-space-y-reverse: 0;
 --tw-divide-y-reverse: 0;
 --tw-border-style: solid;
@@ -2567,46 +2677,43 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             <div id="setup-select" class="space-y-5">
             <!-- Spielmodus & Regeln -->
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-base sm:text-lg font-extrabold text-white">Spiel auswählen</h2>
-                </div>
-
-                <!-- Spielmodi nebeneinander -->
-                <div id="mode-tiles" class="grid grid-cols-3 lg:grid-cols-10 gap-2">
-                    <button type="button" data-mode="x01" class="mode-tile">
-                        <div class="mode-name">X01</div>
-                        <div class="mode-info">301, 501 oder 701</div>
-                    </button>
-                    <button type="button" data-mode="atc" class="mode-tile">
-                        <div class="mode-name">ATC</div>
-                        <div class="mode-info">1–20 + Bull</div>
-                    </button>
-                    <button type="button" data-mode="cricket" class="mode-tile">
-                        <div class="mode-name">Cricket</div>
-                        <div class="mode-info">15–Bull</div>
-                    </button>
-                    <button type="button" data-mode="shanghai" class="mode-tile">
-                        <div class="mode-name">Shanghai</div>
-                        <div class="mode-info">1–7</div>
-                    </button>
-                    <button type="button" data-mode="halfit" class="mode-tile">
-                        <div class="mode-name">Half-It</div>
-                        <div class="mode-info">Start 40</div>
-                    </button>
-                    <button type="button" data-mode="killer" class="mode-tile">
-                        <div class="mode-name">Killer</div>
-                        <div class="mode-info">Doubles</div>
-                    </button>
-                    <button type="button" data-mode="catch40" class="mode-tile">
-                        <div class="mode-name">Catch 40</div>
-                        <div class="mode-info">61–100</div>
-                    </button>
-<button type="button" data-mode="elim" class="mode-tile"><div class="mode-name">Elimination</div><div class="mode-info">bis 301</div></button>
-                    <button type="button" id="training-tile" class="mode-tile"><div class="mode-name">Doppel-Training</div><div class="mode-info">Bob’s 27, allein üben</div></button>
+                <div id="mode-tiles">
+                    <div id="category-start" class="space-y-4">
+                        <h2 class="text-base sm:text-lg font-extrabold text-white">Spiel auswählen</h2>
+                        <div class="category-tiles">
+                            <button type="button" data-mode="x01" class="mode-tile">
+                                <div class="mode-name">X01</div>
+                                <div class="mode-info">301, 501 oder 701</div>
+                            </button>
+                            <button type="button" data-category="party" class="mode-tile"><div class="mode-name">Party-Spiele</div><div class="mode-info">6 Spiele für die Runde</div></button>
+                            <button type="button" data-category="training" class="mode-tile"><div class="mode-name">Trainings-Spiele</div><div class="mode-info">5 Spiele zum Üben</div></button>
+                        </div>
+                    </div>
+                    <div id="category-page" class="hidden space-y-4">
+                        <div class="flex items-center gap-3">
+                            <button id="category-back-btn" type="button" aria-label="Zurück zur Übersicht" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                            <h2 id="category-title" class="text-lg font-extrabold text-white"></h2>
+                        </div>
+                        <div data-games="party" class="game-tiles">
+                        <button type="button" data-mode="chaos" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></svg><div class="mode-name">Chaos Darts</div><div class="mode-info">Jede Runde eine neue Aufgabe</div></button>
+                        <button type="button" data-mode="challenger" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/></svg><div class="mode-name">Der Herausforderer</div><div class="mode-info">Vorgabe schlagen oder Strafpunkt</div></button>
+                        <button type="button" data-mode="killer" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/></svg><div class="mode-name">Killer</div><div class="mode-info">Doubles, 3 Leben</div></button>
+                        <button type="button" data-mode="elim" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.500 8.500 7 7M15.500 8.500l-7 7"/></svg><div class="mode-name">Elimination</div><div class="mode-info">Genau 301 erreichen</div></button>
+                        <button type="button" data-mode="cricket" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div class="mode-name">Cricket</div><div class="mode-info">15 bis Bull oder eigene Zahlen</div></button>
+                        <button type="button" data-mode="halfit" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><div class="mode-name">Half-It</div><div class="mode-info">Treffen oder halbieren</div></button>
+                        </div>
+                        <div data-games="training" class="game-tiles">
+                        <button type="button" data-mode="atc" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><div class="mode-name">Around the Clock</div><div class="mode-info">1 bis 20, dann Bull</div></button>
+                        <button type="button" data-mode="shanghai" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4-9 5 9 5 9-5zM3 14l9 5 9-5"/></svg><div class="mode-name">Shanghai</div><div class="mode-info">Single, Double, Triple</div></button>
+                        <button type="button" data-mode="catch40" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5v-5h5V9h6V5"/></svg><div class="mode-name">Catch 40</div><div class="mode-info">Checkouts von 61 bis 100</div></button>
+                        <button type="button" data-mode="bulljagd" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.01" stroke-width="3"/></svg><div class="mode-name">Bullseye-Jagd</div><div class="mode-info">Bis 30 oder 50 Punkte</div></button>
+                        <button type="button" id="training-tile" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9.500v5M18 7v10M21 9.500v5M6 12h12"/></svg><div class="mode-name">Doppel-Training</div><div class="mode-info">Bob’s 27, allein üben</div></button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <details class="glass-card p-4 sm:p-5">
+            <details id="setup-stats" class="glass-card p-4 sm:p-5">
                 <summary class="cursor-pointer row-title">Spielerstatistik</summary>
                 <div id="stats-table" class="mt-3 overflow-x-auto"></div>
                 <button id="reset-stats-btn" type="button" class="mt-3 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-2 text-xs font-bold text-rose-200">Statistik zurücksetzen</button>
@@ -2615,7 +2722,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
             <div id="setup-config" class="hidden space-y-5">
             <div class="flex items-center gap-3">
-                <button id="setup-back-btn" type="button" aria-label="Zurück zur Spielauswahl" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                <button id="setup-back-btn" type="button" aria-label="Zurück" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
                 <h2 id="setup-title" class="text-lg font-extrabold text-white"></h2>
             </div>
             <!-- Spieler & Reihenfolge -->
@@ -2662,6 +2769,31 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     <label for="cfg-bot" class="block text-xs font-bold text-slate-400 mb-1.5">Computergegner</label>
                     <select id="cfg-bot" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white"><option value="0">Aus</option><option value="40">Leicht (Ø 40)</option><option value="60">Mittel (Ø 60)</option><option value="80">Stark (Ø 80)</option></select>
                 </div>
+
+                    <div id="cfg-chaos-wrap" class="hidden">
+                        <label for="cfg-chaos-rounds" class="block text-xs font-bold text-slate-400 mb-1.5">Runden</label>
+                        <select id="cfg-chaos-rounds" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="10">10 Runden</option>
+                            <option value="15">15 Runden</option>
+                            <option value="20">20 Runden</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-challenger-wrap" class="hidden">
+                        <label for="cfg-challenger-limit" class="block text-xs font-bold text-slate-400 mb-1.5">Ausgeschieden nach</label>
+                        <select id="cfg-challenger-limit" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="3">3 Strafpunkten</option>
+                            <option value="5">5 Strafpunkten</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-bull-wrap" class="hidden">
+                        <label for="cfg-bull-target" class="block text-xs font-bold text-slate-400 mb-1.5">Punkte zum Sieg</label>
+                        <select id="cfg-bull-target" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="30">30 Punkte</option>
+                            <option value="50">50 Punkte</option>
+                        </select>
+                    </div>
 
                     <div id="cfg-cricket-wrap" class="hidden">
                         <label for="cfg-cricket-marks" class="block text-xs font-bold text-slate-400 mb-1.5">Cricket Treffer pro Feld</label>
@@ -2731,6 +2863,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         </select>
                     </div>
                 </div>
+                <button id="cfg-reset-btn" type="button">Auf Standardeinstellungen zurücksetzen</button>
                 </div>
             </details>
 
@@ -2867,6 +3000,18 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
                     <h3 class="text-sm font-black text-sky-300">Killer</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">Jeder Spieler erhält eine eigene Zahl (1–20, manuell oder zugelost) und 3 Leben. Gespielt wird ab zwei Spielern. Zuerst muss das eigene Double aktiviert werden; danach sind Selbst- und Gegner-Treffer möglich. Ausgeschiedene Spieler werden übersprungen, der letzte Verbleibende gewinnt.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Chaos Darts</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Vor jeder Runde wird eine von 16 Aufgaben ausgelost, sie gilt für alle. Jeder wirft 3 Darts und gibt an, ob er die Aufgabe geschafft hat. Nach 10, 15 oder 20 Runden gewinnt, wer die meisten Aufgaben geschafft hat. Bei Gleichstand folgt ein Stechen mit weiteren Aufgaben.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Der Herausforderer</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Gespielt wird ab zwei Spielern. Der erste Spieler wirft 3 Darts und gibt damit die Punktzahl vor. Der nächste muss sie erreichen oder übertreffen, sonst bekommt er einen Strafpunkt. Danach ist seine Punktzahl die Vorgabe für den nächsten. Wer genau die Vorgabe wirft, gibt dem nächsten Spieler eine zugeloste Zusatzaufgabe (nicht bei 0 Punkten). Nach 3 oder 5 Strafpunkten scheidet man aus, der letzte Verbleibende gewinnt.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Bullseye-Jagd</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Pro Aufnahme gibt es 3 Darts. Das Bullseye bringt 10 Punkte, das äußere Bull 5, jedes Triple 3 und jedes Double 2. Single-Felder und Fehlwürfe zählen nicht. Wer zuerst 30 oder 50 Punkte (vor dem Match wählbar) erreicht oder überschreitet, gewinnt das Leg sofort.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
                     <h3 class="text-sm font-black text-sky-300">Hasenjagd (Catch 40)</h3>
@@ -3113,8 +3258,54 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '3.0.0';
+        const APP_VERSION = '3.1.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
+        // Aufgaben: [Titel, Aufgabe, geschafft wenn …]. Neue Aufgaben nur hinten anfügen, laufende Matches merken sich die Nummer.
+        const CHAOS_TASKS = [
+            ['Schwache Hand', 'Wirf alle 3 Darts mit deiner schwachen Hand.', 'mindestens 20 Punkte'],
+            ['Rot und Schwarz', 'Ziele nur auf rote oder schwarze Felder.', 'mindestens 2 Darts in Rot oder Schwarz'],
+            ['Nur Double zählt', 'Ziele auf den äußeren schmalen Ring.', 'mindestens 1 Double'],
+            ['Nur Triple zählt', 'Ziele auf den inneren schmalen Ring.', 'mindestens 1 Triple'],
+            ['Ab ins Bull', 'Wirf alle 3 Darts auf das Bullseye.', 'mindestens 1 Dart in der 25 oder im Bull'],
+            ['Falscher Fuß', 'Stell den anderen Fuß nach vorne als sonst.', 'mindestens 30 Punkte'],
+            ['Auf einem Bein', 'Wirf alle 3 Darts auf einem Bein.', 'mindestens 20 Punkte'],
+            ['Schritt zurück', 'Wirf einen großen Schritt hinter der Linie.', 'mindestens 20 Punkte'],
+            ['Schnellwurf', 'Wirf alle 3 Darts innerhalb von 10 Sekunden.', 'mindestens 26 Punkte'],
+            ['Gerade Zahlen', 'Triff nur gerade Zahlen.', 'mindestens 2 Darts in geraden Zahlen'],
+            ['Ungerade Zahlen', 'Triff nur ungerade Zahlen, die 25 zählt mit.', 'mindestens 2 Darts in ungeraden Zahlen'],
+            ['Doppelgänger', 'Triff dieselbe Zahl mehrmals.', 'mindestens 2 Darts in derselben Zahl'],
+            ['Tiefstapler', 'Bleib so niedrig wie möglich. Jeder Dart muss Punkte bringen.', 'alle 3 Darts zusammen höchstens 20 Punkte'],
+            ['Treppe', 'Jeder Dart muss mehr Punkte bringen als der davor.', '3 Darts in aufsteigender Reihenfolge'],
+            ['Ansage', 'Sag vor jedem Dart laut, welche Zahl du triffst.', 'mindestens 1 Ansage stimmt'],
+            ['Nachbarn', 'Triff zwei Zahlen, die auf der Scheibe nebeneinander liegen.', '2 Darts in Nachbarfeldern']
+        ];
+        const BONUS_TASKS = [
+            ['Schwache Hand', 'Wirf alle 3 Darts mit deiner schwachen Hand.'],
+            ['Rot und Schwarz', 'Nur rote und schwarze Felder zählen.'],
+            ['Falscher Fuß', 'Stell den anderen Fuß nach vorne als sonst.']
+        ];
+        // Erst wenn jede Aufgabe dran war, darf sich eine wiederholen. Der Vorrat reicht auch für lange Stechen.
+        function drawChaosTasks() {
+            const list = [];
+            while (list.length < 64) {
+                const bag = shuffle(CHAOS_TASKS.map((_, i) => i));
+                if (bag[0] === list[list.length - 1]) bag.reverse();
+                list.push(...bag);
+            }
+            return list;
+        }
+        const chaosTask = () => CHAOS_TASKS[game.chaosTasks[(game.round - 1) % game.chaosTasks.length]];
+        const challengerLimit = () => Number(game.cfg.challengerLimit) === 5 ? 5 : 3;
+
+        // Bullseye-Jagd: Punkte je Treffer, alles andere zählt 0
+        const BULL_HITS = {
+            bull: { name: 'Bullseye', short: 'Bull', pts: 10 },
+            outer: { name: 'Äußeres Bull', short: '25', pts: 5 },
+            triple: { name: 'Triple', short: 'Triple', pts: 3 },
+            double: { name: 'Double', short: 'Double', pts: 2 },
+            miss: { name: 'Miss', short: 'Miss', pts: 0 }
+        };
+        const bullTarget = () => Number(game.cfg.bullTarget) === 50 ? 50 : 30;
         const CRICKET_FIELDS = [15, 16, 17, 18, 19, 20, 25];
         // Wählbar oder auslosbar: 1–20 und Bull (25)
         const CRICKET_POOL = [...Array.from({ length: 20 }, (_, i) => i + 1), 25];
@@ -3200,6 +3391,10 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         let modalReturnFocus = null;
         let pendingConfirmation = null;
         let modeChosen = false;
+        // Geöffnete Kategorie: null zeigt die Übersicht
+        let category = null;
+        const CATEGORIES = { party: 'Party-Spiele', training: 'Trainings-Spiele' };
+        const categoryOf = mode => document.querySelector(`[data-games] [data-mode="${mode}"]`)?.closest('[data-games]').dataset.games || null;
         let turnChangedAt = -1000;
         let lastSaved = null;
         let syncing = false;
@@ -3237,6 +3432,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                     mode: '501',
                     x01Out: 'double',
                     cricketMarks: 3,
+                    bullTarget: 30,
+                    chaosRounds: 10,
+                    challengerLimit: 3,
                     cricketNumbers: 'standard',
                     cricketCustom: [...CRICKET_FIELDS],
                     killerNumbers: {},
@@ -3286,6 +3484,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 ...cfg,
                 setsToWin: clampCount(cfg.setsToWin),
                 legsPerSet: clampCount(cfg.legsPerSet),
+                bullTarget: Number(cfg.bullTarget) === 50 ? 50 : 30,
+                chaosRounds: [15, 20].includes(Number(cfg.chaosRounds)) ? Number(cfg.chaosRounds) : 10,
+                challengerLimit: Number(cfg.challengerLimit) === 5 ? 5 : 3,
                 cricketNumbers: ['random', 'custom'].includes(cfg.cricketNumbers) ? cfg.cricketNumbers : 'standard',
                 cricketCustom: Array.isArray(cfg.cricketCustom) ? CRICKET_POOL.filter(f => cfg.cricketCustom.includes(f)).slice(0, 7) : [...CRICKET_FIELDS],
                 leagueEnabled: Boolean(cfg.leagueEnabled),
@@ -3409,7 +3610,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 !data.leagueSchedule || typeof data.leagueSchedule !== 'object' || Array.isArray(data.leagueSchedule)) {
                 throw new Error('Die Sicherungsdatei enthält unvollständige App-Daten.');
             }
-            if (!['elim', '701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'].includes(data.cfg.mode) ||
+            if (!['elim', '701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40', 'bulljagd', 'chaos', 'challenger'].includes(data.cfg.mode) ||
                 !['numpad', 'darts'].includes(data.cfg.inputStyle) ||
                 !['single', 'double'].includes(data.leagueSchedule.format)) {
                 throw new Error('Die Sicherungsdatei enthält ungültige Einstellungen.');
@@ -3709,17 +3910,20 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 openModal('leave-match-modal', '#cancel-leave-btn');
             } else {
                 modeChosen = false;
+                category = null;
                 showView('setup');
             }
         }
 
         function isValidSavedGame(saved) {
-            const supportedModes = ['elim', '701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40'];
+            const supportedModes = ['elim', '701', '501', '301', 'atc', 'cricket', 'shanghai', 'halfit', 'killer', 'catch40', 'bulljagd', 'chaos', 'challenger'];
             return Boolean(
                 saved &&
                 typeof saved === 'object' &&
                 saved.cfg &&
                 supportedModes.includes(saved.cfg.mode) &&
+                (saved.cfg.mode !== 'chaos' || (Array.isArray(saved.chaosTasks) && saved.chaosTasks.length > 0 && saved.chaosTasks.every(i => CHAOS_TASKS[i]))) &&
+                (saved.cfg.mode !== 'challenger' || ((saved.challenge === null || Number.isInteger(saved.challenge)) && (saved.bonusTask === null || Boolean(BONUS_TASKS[saved.bonusTask])) && saved.players.every(p => Number.isInteger(p.penalties)))) &&
                 (saved.cfg.cricketFields === undefined || validCricketFields(saved.cfg.cricketFields)) &&
                 Array.isArray(saved.players) &&
                 saved.players.length > 0 &&
@@ -3751,6 +3955,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             undoStack = state.activeUndoStack.filter(entry => typeof entry === 'string').slice(-60);
             numpadBuffer = state.activeNumpadBuffer;
             activeLeagueFixtureId = game.fixtureId || null;
+            category = categoryOf(game.cfg.mode);
             showView('match');
 
             if (game.finished) {
@@ -3778,11 +3983,19 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             document.getElementById('cfg-input-style-wrap').classList.toggle('hidden', !isX01);
             ['cfg-cricket-wrap', 'cfg-cricket-numbers-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', mode !== 'cricket'));
             renderCricketPick();
+            document.getElementById('cfg-bull-wrap').classList.toggle('hidden', mode !== 'bulljagd');
+            document.getElementById('cfg-chaos-wrap').classList.toggle('hidden', mode !== 'chaos');
+            document.getElementById('cfg-challenger-wrap').classList.toggle('hidden', mode !== 'challenger');
             document.getElementById('cfg-killer-wrap').classList.toggle('hidden', mode !== 'killer');
             document.getElementById('cfg-league-format-wrap').classList.toggle('hidden', !state.cfg.leagueEnabled);
 
             document.getElementById('setup-select').classList.toggle('hidden', modeChosen);
             document.getElementById('setup-config').classList.toggle('hidden', !modeChosen);
+            document.getElementById('category-start').classList.toggle('hidden', Boolean(category));
+            document.getElementById('setup-stats').classList.toggle('hidden', Boolean(category));
+            document.getElementById('category-page').classList.toggle('hidden', !category);
+            document.getElementById('category-title').textContent = CATEGORIES[category] || '';
+            document.querySelectorAll('[data-games]').forEach(el => el.classList.toggle('hidden', el.dataset.games !== category));
             document.getElementById('cfg-mode-wrap').classList.toggle('hidden', !X01.includes(mode));
             document.getElementById('setup-title').textContent = X01.includes(mode) ? 'X01' : document.querySelector(`#mode-tiles [data-mode="${mode}"] div`).textContent;
             document.querySelectorAll('#mode-tiles [data-mode]').forEach(tile => {
@@ -3853,11 +4066,32 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             const { mode, cricketNumbers, cricketCustom } = state.cfg;
             if (mode !== 'cricket' || cricketNumbers !== 'custom' || validCricketFields(cricketCustom)) return true;
             modeChosen = true;
+            category = categoryOf(mode);
             showView('setup');
             document.getElementById('setup-more').open = true;
             document.getElementById('cfg-cricket-pick').scrollIntoView({ block: 'center' });
             showToast('Wähle zuerst 7 Zahlen für Cricket aus.', true);
             return false;
+        }
+
+        // Nur Regeln des gewählten Spiels und die gemeinsamen Einstellungen; Ton und Design bleiben
+        function resetRules() {
+            const own = {
+                cricket: ['cricketMarks', 'cricketNumbers', 'cricketCustom'],
+                killer: ['killerNumbers'],
+                bulljagd: ['bullTarget'],
+                chaos: ['chaosRounds'],
+                challenger: ['challengerLimit']
+            };
+            const x01 = ['mode', 'x01Start', 'x01Out', 'x01In', 'bot', 'handicap', 'starts', 'inputStyle'];
+            const keys = ['setsToWin', 'legsPerSet', 'leagueEnabled', 'koEnabled', ...(X01.includes(state.cfg.mode) ? x01 : own[state.cfg.mode] || [])];
+            // Das Liga-Format gehört zum Spielplan: mit Ergebnissen bleibt es
+            if (!leagueHasResults()) keys.push('leagueFormat');
+            const standard = defaultState().cfg;
+            keys.forEach(key => { state.cfg[key] = standard[key]; });
+            saveState();
+            showView('setup');
+            showToast('Die Standardeinstellungen sind wieder aktiv.');
         }
 
         // Kurzfassung der Regeln über „Anpassen“
@@ -3873,6 +4107,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 if (c.cricketNumbers === 'custom') parts.push(c.cricketCustom.length === 7 ? `Zahlen ${c.cricketCustom.map(cricketLabel).join(' ')}` : `erst ${c.cricketCustom.length} von 7 Zahlen gewählt`);
                 parts.push(`${c.cricketMarks}× zum Schließen`);
             }
+            if (c.mode === 'chaos') parts.push(`${c.chaosRounds} Runden`);
+            if (c.mode === 'challenger') parts.push(`aus nach ${c.challengerLimit} Strafpunkten`);
+            if (c.mode === 'bulljagd') parts.push(`bis ${c.bullTarget} Punkte`);
             if (c.setsToWin > 1) parts.push(`${c.setsToWin} Gewinnsätze`);
             parts.push(`${c.legsPerSet} ${c.legsPerSet === 1 ? 'Gewinnleg' : 'Gewinnlegs'}`);
             if (botLevel()) parts.push(`Computer Ø ${botLevel()}`);
@@ -3894,6 +4131,9 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             document.getElementById('cfg-theme').checked = cfg.theme !== 'light';
             applyTheme();
             document.getElementById('cfg-cricket-marks').value = String(cfg.cricketMarks);
+            document.getElementById('cfg-bull-target').value = String(cfg.bullTarget);
+            document.getElementById('cfg-chaos-rounds').value = String(cfg.chaosRounds);
+            document.getElementById('cfg-challenger-limit').value = String(cfg.challengerLimit);
             document.getElementById('cfg-input-style').value = cfg.inputStyle;
             document.getElementById('cfg-sets').value = String(cfg.setsToWin);
             document.getElementById('cfg-legs').value = String(cfg.legsPerSet);
@@ -4136,6 +4376,7 @@ uniquePlayers.forEach(ensureLeague);
             if (cfg.mode === 'cricket') cfg.cricketFields = drawCricketFields(cfg);
             undoStack = [];
             numpadBuffer = '';
+            category = categoryOf(cfg.mode);
             game = {
                 cfg,
                 fixtureId: null,
@@ -4148,6 +4389,9 @@ uniquePlayers.forEach(ensureLeague);
                 matchLegs: {},
                 tiebreak: null,
                 players: names.map((name, i) => createPlayerState(name, i, cfg)),
+                chaosTasks: cfg.mode === 'chaos' ? drawChaosTasks() : null,
+                challenge: null,
+                bonusTask: null,
                 ...extra
             };
             game.players.forEach(p => {
@@ -4184,6 +4428,7 @@ uniquePlayers.forEach(ensureLeague);
                 killerActive: false,
                 lives: 3,
                 eliminated: false,
+                penalties: 0,
                 catchStage: 0,
                 catchStageDarts: 0,
                 shanghaiHits: {},
@@ -4218,8 +4463,8 @@ uniquePlayers.forEach(ensureLeague);
             }
 
             const players = state.players.length ? [...state.players] : ['Spieler 1'];
-            if (state.cfg.mode === 'killer' && players.length < 2) {
-                showToast('Killer braucht mindestens zwei Spieler.', true);
+            if (['killer', 'challenger'].includes(state.cfg.mode) && players.length < 2) {
+                showToast(`${state.cfg.mode === 'killer' ? 'Killer' : 'Der Herausforderer'} braucht mindestens zwei Spieler.`, true);
                 return;
             }
             activeLeagueFixtureId = null;
@@ -4604,6 +4849,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (state.training && state.training.done) state.training = null;
                 saveState();
                 modeChosen = false;
+                category = 'training';
                 showView('setup');
             });
             document.getElementById('training-body').addEventListener('click', e => {
@@ -5270,6 +5516,7 @@ uniquePlayers.forEach(ensureLeague);
                 p.killerActive = false;
                 p.lives = 3;
                 p.eliminated = false;
+                p.penalties = 0;
                 p.catchStage = 0;
                 p.catchStageDarts = 0;
                 p.shanghaiHits = {};
@@ -5277,6 +5524,9 @@ uniquePlayers.forEach(ensureLeague);
                 p.legMark = { setPoints: p.setPoints, setDarts: p.setDarts, st: p.st ? JSON.parse(JSON.stringify(p.st)) : null };
             });
             game.tiebreak = null;
+            if (game.cfg.mode === 'chaos') game.chaosTasks = drawChaosTasks();
+            game.challenge = null;
+            game.bonusTask = null;
             game.turnDarts = [];
             game.halfitUsedTarget = false;
             game.finished = false;
@@ -5313,7 +5563,7 @@ uniquePlayers.forEach(ensureLeague);
             turnChangedAt = performance.now();
             const rel = i => (i - (game.legStarter || 0) + game.players.length) % game.players.length;
 
-            if (game.cfg.mode === 'killer') {
+            if (game.cfg.mode === 'killer' || game.cfg.mode === 'challenger') {
                 const aliveIndices = game.players
                     .map((p, idx) => (!p.eliminated ? idx : -1))
                     .filter(idx => idx >= 0);
@@ -5353,6 +5603,7 @@ uniquePlayers.forEach(ensureLeague);
 
             const mode = game.cfg.mode;
             if (((mode === 'shanghai' || mode === 'halfit') && game.round > 7) ||
+                (mode === 'chaos' && game.round > game.cfg.chaosRounds) ||
                 (mode === 'catch40' && contenders().every(i => game.players[i].catchStage >= 40))) {
                 decideByScore();
             }
@@ -5610,6 +5861,34 @@ uniquePlayers.forEach(ensureLeague);
             renderMatch();
         }
 
+        // Jede Aufnahme ist die Vorgabe für den nächsten Spieler
+        function submitChallenge(p) {
+            if (!numpadBuffer) {
+                showToast('Gib zuerst deine Punkte ein, ohne Treffer eine 0.', true);
+                return;
+            }
+            const val = Number(numpadBuffer);
+            if (val > 0 && !minDarts(val, false)) {
+                showToast(`${val} ist mit 3 Darts nicht möglich.`, true);
+                return;
+            }
+            pushUndo();
+            const goal = game.challenge;
+            const failed = goal !== null && val < goal;
+            const exact = goal !== null && val === goal && val > 0;
+            if (failed) {
+                p.penalties += 1;
+                p.eliminated = p.penalties >= challengerLimit();
+                showToast(p.eliminated ? `${p.name} ist ausgeschieden.` : `Strafpunkt für ${p.name}.`, true);
+            }
+            game.challenge = val;
+            game.bonusTask = exact ? Math.floor(Math.random() * BONUS_TASKS.length) : null;
+            game.turnDarts.push({ label: failed ? `${val} (Strafpunkt)` : String(val), pts: val, darts: 3 });
+            advanceTurn();
+            if (exact && !game.finished) showToast(`Genau ${val}! ${game.players[game.activeIdx].name} bekommt eine Zusatzaufgabe.`);
+            renderMatch();
+        }
+
         function isCricketFieldDead(field) {
             const req = Number(game.cfg.cricketMarks) || 3;
             return game.players.every(p => (p.marks[field] || 0) >= req);
@@ -5782,6 +6061,69 @@ uniquePlayers.forEach(ensureLeague);
                 return;
             }
 
+            if (mode === 'chaos') {
+                const [title, text, goal] = chaosTask();
+                const key = `${game.round}/${game.players.map(x => x.legs + x.sets).join()}`;
+                const fresh = panel.dataset.task !== key;
+                panel.dataset.task = key;
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">${game.tiebreak ? 'Stechen' : 'Chaos Darts'} · ${escapeHtml(p.name)}</span>
+                        <span class="text-xs text-slate-400">${game.tiebreak ? 'Zusatzrunde' : `Runde ${game.round} von ${game.cfg.chaosRounds}`}</span>
+                    </div>
+                    <div class="task-card${fresh ? ' fresh' : ''}">
+                        <h3>${title}</h3>
+                        <p>${text}</p>
+                        <p class="goal"><b>Geschafft:</b> ${goal}</p>
+                    </div>
+                    <div class="chaos-keys">
+                        <button type="button" data-chaos="0">Nicht geschafft</button>
+                        <button type="button" data-chaos="1">Geschafft</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (mode === 'challenger') {
+                panel.dataset.inputType = 'numpad';
+                const bonus = BONUS_TASKS[game.bonusTask];
+                const open = game.challenge === null;
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">${escapeHtml(p.name)} ${open ? 'gibt vor' : 'ist dran'}</span>
+                        <span class="text-xs text-slate-400">Punkte mit 3 Darts</span>
+                    </div>
+                    ${bonus ? `<div class="bonus-card"><b>Zusatzaufgabe: ${bonus[0]}</b><span>${bonus[1]}</span></div>` : ''}
+                    <div class="challenge-row">
+                        <div><small>${open ? 'Vorgabe' : 'Mindestens'}</small><strong>${open ? '–' : game.challenge}</strong></div>
+                        <div><small>Geworfen</small><strong class="numpad-value">${numpadBuffer || '–'}</strong></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        ${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-num="${n}" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 text-lg font-black">${n}</button>`).join('')}
+                        <button type="button" data-num-clear class="rounded-2xl bg-rose-500/20 py-3 text-sm font-black text-rose-200">C</button>
+                        <button type="button" data-num="0" class="rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 text-lg font-black">0</button>
+                        <button type="button" data-challenge-ok class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
+                    </div>
+                `;
+                bindNumpadButtons();
+                return;
+            }
+
+            if (mode === 'bulljagd') {
+                const locked = game.turnDarts.length >= 3;
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-white">Bullseye-Jagd · ${escapeHtml(p.name)}</span>
+                        <span class="text-xs text-slate-400">Darts übrig: ${3 - game.turnDarts.length}/3</span>
+                    </div>
+                    <div class="bull-keys">
+                        ${Object.entries(BULL_HITS).map(([hit, h]) => `<button type="button" data-bull-hit="${hit}" ${locked ? 'disabled' : ''}><b>${h.name}</b><span>${h.pts ? `${h.pts} Punkte` : 'auch Single, 0 Punkte'}</span></button>`).join('')}
+                    </div>
+                    <button type="button" data-special-ok class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3.5 text-base font-black text-slate-950"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
+                `;
+                return;
+            }
+
             // Catch 40 (61-100), im Stechen ab 101
             const target = 61 + p.catchStage;
             const resultRecorded = game.turnDarts.length > 0;
@@ -5837,7 +6179,7 @@ uniquePlayers.forEach(ensureLeague);
                 if (active) {
                     modeBadge.textContent = isX01
                         ? `${active.name} · Rest ${active.score} · S:${active.sets} L:${active.legs}`
-                        : `${active.name} · ${active.score} Pkt · S:${active.sets} L:${active.legs}`;
+                        : `${active.name} · ${game.cfg.mode === 'challenger' ? `${active.penalties} Strafpunkte` : `${active.score} Pkt`} · S:${active.sets} L:${active.legs}`;
                 } else {
                     modeBadge.textContent = game.cfg.mode.toUpperCase();
                 }
@@ -5847,7 +6189,7 @@ uniquePlayers.forEach(ensureLeague);
             document.getElementById('undo-btn').disabled = undoStack.length === 0;
             const announcement = document.getElementById('match-status-announcement');
             if (announcement && active) {
-                const standing = game.cfg.mode === 'killer' ? `${active.lives} Leben` : game.cfg.mode === 'atc' ? `Ziel ${atcLabel(active)}` : `Punktestand ${active.score}`;
+                const standing = game.cfg.mode === 'chaos' ? `Aufgabe: ${chaosTask()[0]}. ${active.score} geschafft` : game.cfg.mode === 'challenger' ? `${game.challenge === null ? 'Gibt vor' : `Mindestens ${game.challenge}`}. ${active.penalties} Strafpunkte` : game.cfg.mode === 'killer' ? `${active.lives} Leben` : game.cfg.mode === 'atc' ? `Ziel ${atcLabel(active)}` : `Punktestand ${active.score}`;
                 announcement.textContent = `${active.name} am Zug. ${standing}. Runde ${game.round}.`;
             }
 
@@ -5878,6 +6220,7 @@ uniquePlayers.forEach(ensureLeague);
                     : '';
                 const scoreHtml = isKiller
                     ? `<div class="score-num score-lives mt-1" role="img" aria-label="${p.lives} Leben">${'<span>♥\uFE0E</span>'.repeat(p.lives)}${'<span class="lost">♥\uFE0E</span>'.repeat(3 - p.lives)}</div>`
+                    : game.cfg.mode === 'challenger' ? `<div class="score-num mt-1 font-bold tabular-nums">${p.penalties}<span class="of">/${challengerLimit()}</span></div>`
                     : `<div class="score-num mt-1 font-bold tabular-nums">${game.cfg.mode === 'atc' ? atcLabel(p) : p.score}</div>`;
                 const watching = game.tiebreak && !game.tiebreak.includes(idx);
 
@@ -5889,7 +6232,7 @@ uniquePlayers.forEach(ensureLeague);
                         </div>
                         ${scoreHtml}
                         <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[11px] sm:text-xs text-slate-400">
-                            ${isX01 ? `<span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span><span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>` : game.cfg.mode === 'cricket' ? `<span class="mpr">Marks/Runde ${mpr(stOf(p))}</span>` : game.cfg.mode === 'atc' ? '<span>Nächstes Ziel</span>' : ''}
+                            ${isX01 ? `<span>Leg Ø ${calcAvg(p.legPoints, p.legDarts)}</span><span>Set Ø ${calcAvg(p.setPoints, p.setDarts)}</span>` : game.cfg.mode === 'cricket' ? `<span class="mpr">Marks/Runde ${mpr(stOf(p))}</span>` : game.cfg.mode === 'atc' ? '<span>Nächstes Ziel</span>' : game.cfg.mode === 'chaos' ? '<span>Aufgaben geschafft</span>' : game.cfg.mode === 'challenger' ? `<span>${p.eliminated ? 'Ausgeschieden' : 'Strafpunkte'}</span>` : game.cfg.mode === 'bulljagd' ? `<span>${p.score >= bullTarget() ? 'Ziel erreicht' : `Noch ${bullTarget() - p.score}`}</span>` : ''}
                             <span class="w-full">Zuletzt: ${p.last ?? '–'}</span>
                         </div>
                         ${cricketMini}
@@ -5900,7 +6243,7 @@ uniquePlayers.forEach(ensureLeague);
 
             const turnCard = document.getElementById('turn-summary-card');
             const isCricket = game.cfg.mode === 'cricket';
-            turnCard.classList.toggle('hidden', isX01 ? game.cfg.inputStyle !== 'darts' : !isCricket && game.cfg.mode !== 'elim');
+            turnCard.classList.toggle('hidden', isX01 ? game.cfg.inputStyle !== 'darts' : !isCricket && !['elim', 'bulljagd'].includes(game.cfg.mode));
             document.getElementById('turn-darts-pills').innerHTML = game.turnDarts.length
                 ? game.turnDarts.map(d => `<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-black text-sky-200">${escapeHtml(d.label)}</span>`).join('')
                 : '—';
@@ -6356,6 +6699,13 @@ uniquePlayers.forEach(ensureLeague);
             });
 
             document.getElementById('mode-tiles').addEventListener('click', e => {
+                const group = e.target.closest('[data-category]');
+                if (group || e.target.closest('#category-back-btn')) {
+                    category = group ? group.dataset.category : null;
+                    renderSetup();
+                    window.scrollTo(0, 0);
+                    return;
+                }
                 const tile = e.target.closest('[data-mode]');
                 if (!tile) return;
                 state.cfg.mode = tile.dataset.mode === 'x01' ? state.cfg.x01Start : tile.dataset.mode;
@@ -6400,6 +6750,18 @@ uniquePlayers.forEach(ensureLeague);
                 saveState();
                 if (e.target.checked) cueSound('checkout');
                 else stopCues();
+            });
+            document.getElementById('cfg-chaos-rounds').addEventListener('change', e => {
+                state.cfg.chaosRounds = Number(e.target.value);
+                saveState();
+            });
+            document.getElementById('cfg-challenger-limit').addEventListener('change', e => {
+                state.cfg.challengerLimit = Number(e.target.value);
+                saveState();
+            });
+            document.getElementById('cfg-bull-target').addEventListener('change', e => {
+                state.cfg.bullTarget = Number(e.target.value) === 50 ? 50 : 30;
+                saveState();
             });
             document.getElementById('cfg-cricket-marks').addEventListener('change', e => {
                 state.cfg.cricketMarks = Number(e.target.value) || 3;
@@ -6457,6 +6819,10 @@ uniquePlayers.forEach(ensureLeague);
 
             document.getElementById('cfg-league-format').addEventListener('change', e => {
                 changeLeagueFormat(e.target.value);
+            });
+
+            document.getElementById('cfg-reset-btn').addEventListener('click', () => {
+                requestConfirmation('Einstellungen zurücksetzen?', `Die Spielregeln für ${document.getElementById('setup-title').textContent} werden auf Standard gesetzt. Spieler, Statistik und Turnierergebnisse bleiben erhalten.`, 'Zurücksetzen', resetRules);
             });
 
             document.getElementById('killer-randomize-btn').addEventListener('click', () => {
@@ -6690,7 +7056,7 @@ uniquePlayers.forEach(ensureLeague);
             // Doppeltipp: Direkt nach dem Wechsel schließt „Next“ keine leere Aufnahme für den nächsten Spieler ab
             document.getElementById('view-match').addEventListener('click', e => {
                 if (!game || numpadBuffer || game.turnDarts.length || performance.now() - turnChangedAt > 700) return;
-                if (e.target.closest('#numpad-ok-btn, #numpad-noscore-btn, #darts-ok-btn, #darts-noscore-btn, [data-special-ok], [data-halfit-numpad-ok]')) e.stopPropagation();
+                if (e.target.closest('#numpad-ok-btn, #numpad-noscore-btn, #darts-ok-btn, #darts-noscore-btn, [data-special-ok], [data-halfit-numpad-ok], [data-chaos], [data-challenge-ok]')) e.stopPropagation();
             }, true);
             bindNumpadButtons();
             document.getElementById('numpad-ok-btn').addEventListener('click', () => submitNumpadTurn());
@@ -6807,6 +7173,35 @@ uniquePlayers.forEach(ensureLeague);
                     if (game.cfg.mode === 'cricket' && !game.turnDarts.length) stOf(p).turns += 1;
                     if (game.cfg.mode === 'halfit' && !game.halfitUsedTarget) p.score = Math.ceil(p.score / 2);
                     advanceTurn();
+                    renderMatch();
+                    return;
+                }
+
+                const chaosBtn = e.target.closest('[data-chaos]');
+                if (chaosBtn) {
+                    pushUndo();
+                    const done = chaosBtn.dataset.chaos === '1';
+                    if (done) p.score += 1;
+                    game.turnDarts.push({ label: done ? 'Geschafft' : 'Nicht geschafft', pts: done ? 1 : 0, darts: 3 });
+                    advanceTurn();
+                    renderMatch();
+                    return;
+                }
+
+                if (e.target.closest('[data-challenge-ok]')) {
+                    submitChallenge(p);
+                    return;
+                }
+
+                const bullBtn = e.target.closest('[data-bull-hit]');
+                if (bullBtn) {
+                    const hit = BULL_HITS[bullBtn.dataset.bullHit];
+                    if (!hit || game.turnDarts.length >= 3) return;
+                    pushUndo();
+                    game.turnDarts.push({ label: hit.short, pts: hit.pts, darts: 1 });
+                    p.score += hit.pts;
+                    // Wer das Ziel zuerst erreicht, gewinnt sofort, auch mitten in der Aufnahme
+                    if (p.score >= bullTarget()) awardLegWin(game.activeIdx);
                     renderMatch();
                     return;
                 }
