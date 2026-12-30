@@ -46,7 +46,6 @@
         :root[data-theme="light"] :is(#leave-match-modal, #confirm-action-modal, #champion-modal, #winner-modal) { background:rgb(0 0 0 / .45); }
         :root[data-theme="light"] #input-numpad-panel > .grid button:not(#numpad-ok-btn, #numpad-clear-btn, :active) { background:#fff; }
         :root[data-theme="light"] #input-special-panel .bg-slate-800, :root[data-theme="light"] #input-special-panel [data-halfit-hits]:not([data-halfit-hits="0"]) { background:#fff; }
-        :root[data-theme="light"] .bubble-anim { filter:brightness(1.2); }
         #input-special-panel [data-halfit-hits]:not([data-halfit-hits="0"]) { color:var(--ink) !important; }
         @media (hover:hover) { .hover\:bg-rose-500:hover { color:#fff !important; } }
         @media (hover:hover) { .hover\:bg-amber-400:hover { color:#1d1d1f !important; } }
@@ -99,13 +98,6 @@
             pointer-events: none;
             filter: grayscale(1);
         }
-        @keyframes subFloat {
-            0%, 100% { transform: translateY(0px) rotate(-1deg); }
-            50% { transform: translateY(-7px) rotate(1deg); }
-        }
-        .sub-anim {
-            animation: subFloat 2.2s ease-in-out infinite;
-        }
         @keyframes winnerPop {
             0% { opacity: 0; transform: scale(0.72) translateY(14px); }
             65% { opacity: 1; transform: scale(1.04) translateY(-4px); }
@@ -121,27 +113,6 @@
         .trophy-anim {
             animation: trophyPulse 1.6s ease-in-out infinite;
         }
-        @keyframes subDive {
-            0% {
-                opacity: 0;
-                transform: translateY(-28px) scale(0.92) rotate(-2deg);
-            }
-            20% {
-                opacity: 1;
-                transform: translateY(0px) scale(1) rotate(1.5deg);
-            }
-            55% {
-                opacity: 1;
-                transform: translateY(28px) scale(0.98) rotate(-1.5deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(115px) scale(0.86) rotate(2deg);
-            }
-        }
-        .sub-dive-anim {
-            animation: subDive 1.85s cubic-bezier(0.32, 0, 0.67, 1) forwards;
-        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -149,22 +120,6 @@
                 scroll-behavior: auto !important;
                 transition-duration: 0.01ms !important;
             }
-        }
-        @keyframes bubbleRise {
-            0% {
-                opacity: 0;
-                transform: translateY(12px) scale(0.5);
-            }
-            25% {
-                opacity: 0.9;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-95px) scale(1.25);
-            }
-        }
-        .bubble-anim {
-            animation: bubbleRise 1.35s ease-out infinite;
         }
         @media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
             html, body {
@@ -1072,6 +1027,9 @@
             #scoreboard-grid.many-players .mpr { display:none; }
             .cricket-fields { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
         }
+        #sub26-scene { position:fixed; inset:0; z-index:50; width:100%; height:100%; padding:0; border:0; border-radius:0 !important; background:none; }
+        #sub26-scene.hidden { display:none; }
+        #sub26-scene canvas { display:block; width:100%; height:100%; }
         .winner-actions { display:grid; gap:.6rem; }
         .winner-actions button { width:100%; min-height:3.1rem; border-radius:99px !important; background:var(--fill); color:var(--ink); font-size:1.0625rem; font-weight:600; }
         .winner-actions .primary { background:#0071e3; color:#fff; }
@@ -1091,8 +1049,6 @@ monospace;
 --color-emerald-300: #64b5ff;
 --color-emerald-400: #2997ff;
 --color-emerald-500: #0071e3;
---color-cyan-200: oklch(91.7% 0.08 205.041);
---color-cyan-300: oklch(86.5% 0.127 207.078);
 --color-sky-100: #e5f2ff;
 --color-sky-200: #b8dcff;
 --color-sky-300: #64b5ff;
@@ -1147,7 +1103,6 @@ monospace;
 --radius-xl: 0.75rem;
 --radius-2xl: 1rem;
 --radius-3xl: 1.5rem;
---ease-out: cubic-bezier(0, 0, 0.2, 1);
 --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 --animate-bounce: bounce 1s infinite;
 --blur-sm: 8px;
@@ -1303,9 +1258,6 @@ height: auto;
 [hidden]:where(:not([hidden='until-found'])) {
 display: none !important;
 }
-.pointer-events-none {
-pointer-events: none;
-}
 .visible {
 visibility: visible;
 }
@@ -1320,47 +1272,11 @@ clip-path: inset(50%);
 white-space: nowrap;
 border-width: 0;
 }
-.absolute {
-position: absolute;
-}
 .fixed {
 position: fixed;
 }
-.relative {
-position: relative;
-}
 .inset-0 {
 inset: 0px;
-}
-.-top-3 {
-top: calc(var(--spacing) * -3);
-}
-.-top-4 {
-top: calc(var(--spacing) * -4);
-}
-.-top-6 {
-top: calc(var(--spacing) * -6);
-}
-.top-1 {
-top: var(--spacing);
-}
-.top-2 {
-top: calc(var(--spacing) * 2);
-}
-.right-\[20\%\] {
-right: 20%;
-}
-.right-\[32\%\] {
-right: 32%;
-}
-.left-\[14\%\] {
-left: 14%;
-}
-.left-\[22\%\] {
-left: 22%;
-}
-.left-\[48\%\] {
-left: 48%;
 }
 .z-50 {
 z-index: 50;
@@ -1401,35 +1317,14 @@ display: none;
 .table {
 display: table;
 }
-.h-2\.5 {
-height: calc(var(--spacing) * 2.5);
-}
-.h-3 {
-height: calc(var(--spacing) * 3);
-}
-.h-3\.5 {
-height: calc(var(--spacing) * 3.5);
-}
 .h-4 {
 height: calc(var(--spacing) * 4);
 }
 .h-11 {
 height: calc(var(--spacing) * 11);
 }
-.h-auto {
-height: auto;
-}
 .max-h-\[90vh\] {
 max-height: 90vh;
-}
-.w-2\.5 {
-width: calc(var(--spacing) * 2.5);
-}
-.w-3 {
-width: calc(var(--spacing) * 3);
-}
-.w-3\.5 {
-width: calc(var(--spacing) * 3.5);
 }
 .w-4 {
 width: calc(var(--spacing) * 4);
@@ -1440,17 +1335,11 @@ width: calc(var(--spacing) * 11);
 .w-16 {
 width: calc(var(--spacing) * 16);
 }
-.w-\[50vw\] {
-width: 50vw;
-}
 .w-full {
 width: 100%;
 }
 .max-w-6xl {
 max-width: var(--container-6xl);
-}
-.max-w-\[360px\] {
-max-width: 360px;
 }
 .max-w-md {
 max-width: var(--container-md);
@@ -1460,9 +1349,6 @@ max-width: var(--container-sm);
 }
 .min-w-0 {
 min-width: 0px;
-}
-.min-w-\[200px\] {
-min-width: 200px;
 }
 .flex-1 {
 flex: 1;
@@ -1709,18 +1595,6 @@ background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 20%, transparent);
 background-color: color-mix(in oklab, var(--color-amber-500) 20%, transparent);
 }
 }
-.bg-cyan-200\/75 {
-background-color: color-mix(in srgb, oklch(91.7% 0.08 205.041) 75%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-background-color: color-mix(in oklab, var(--color-cyan-200) 75%, transparent);
-}
-}
-.bg-cyan-300\/80 {
-background-color: color-mix(in srgb, oklch(86.5% 0.127 207.078) 80%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-background-color: color-mix(in oklab, var(--color-cyan-300) 80%, transparent);
-}
-}
 .bg-emerald-500 {
 background-color: var(--color-emerald-500);
 }
@@ -1749,18 +1623,6 @@ background-color: color-mix(in oklab, var(--color-rose-500) 20%, transparent);
 background-color: color-mix(in srgb, #e0352b 25%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
 background-color: color-mix(in oklab, var(--color-rose-500) 25%, transparent);
-}
-}
-.bg-sky-200\/70 {
-background-color: color-mix(in srgb, #b8dcff 70%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-background-color: color-mix(in oklab, var(--color-sky-200) 70%, transparent);
-}
-}
-.bg-sky-300\/80 {
-background-color: color-mix(in srgb, #64b5ff 80%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-background-color: color-mix(in oklab, var(--color-sky-300) 80%, transparent);
 }
 }
 .bg-sky-500 {
@@ -1836,12 +1698,6 @@ background-color: color-mix(in oklab, var(--color-slate-950) 90%, transparent);
 background-color: color-mix(in srgb, #000000 95%, transparent);
 @supports (color: color-mix(in lab, red, red)) {
 background-color: color-mix(in oklab, var(--color-slate-950) 95%, transparent);
-}
-}
-.bg-white\/75 {
-background-color: color-mix(in srgb, #fff 75%, transparent);
-@supports (color: color-mix(in lab, red, red)) {
-background-color: color-mix(in oklab, var(--color-white) 75%, transparent);
 }
 }
 .p-2\.5 {
@@ -2083,11 +1939,6 @@ box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-o
 --tw-blur: blur(8px);
 filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
 }
-.drop-shadow-\[0_12px_24px_rgba\(14\,165\,233\,0\.45\)\] {
---tw-drop-shadow-size: drop-shadow(0 12px 24px var(--tw-drop-shadow-color, rgba(14,165,233,0.45)));
---tw-drop-shadow: var(--tw-drop-shadow-size);
-filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
-}
 .backdrop-blur-md {
 --tw-backdrop-blur: blur(var(--blur-md));
 -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
@@ -2106,10 +1957,6 @@ transition-duration: var(--tw-duration, var(--default-transition-duration));
 .ease-in-out {
 --tw-ease: var(--ease-in-out);
 transition-timing-function: var(--ease-in-out);
-}
-.ease-out {
---tw-ease: var(--ease-out);
-transition-timing-function: var(--ease-out);
 }
 .select-none {
 -webkit-user-select: none;
@@ -3127,9 +2974,17 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
                 <span>
                     <span class="block row-title">Soundeffekte</span>
-                    <span class="block text-xs text-slate-400">Bei 180, Bust, Checkout, Leg- und Set-Gewinn und beim U-Boot.</span>
+                    <span class="block text-xs text-slate-400">Bei 180, Bust, Checkout, Leg- und Set-Gewinn. Ausgeschaltet ist auch das U-Boot stumm.</span>
                 </span>
                 <input id="cfg-sound" type="checkbox" role="switch" class="switch">
+            </label>
+
+            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block row-title">U-Boot bei 26</span>
+                    <span class="block text-xs text-slate-400">Animation und Ton, wenn jemand 26 Punkte wirft. Antippen beendet sie.</span>
+                </span>
+                <input id="cfg-sub26" type="checkbox" role="switch" class="switch">
             </label>
 
             <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3">
@@ -3198,35 +3053,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
     </div>
 
     <!-- Modal: 26 U-Boot -->
-    <div id="sub26-modal" class="hidden fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-4">
-        <div class="sub-dive-anim relative w-[50vw] max-w-[360px] min-w-[200px] flex items-center justify-center select-none">
-            <!-- Blubberblasen -->
-            <span class="bubble-anim absolute -top-4 left-[22%] h-3.5 w-3.5 rounded-full bg-sky-300/80" style="animation-delay: 0.05s;"></span>
-            <span class="bubble-anim absolute top-1 left-[14%] h-2.5 w-2.5 rounded-full bg-cyan-200/75" style="animation-delay: 0.35s;"></span>
-            <span class="bubble-anim absolute -top-6 left-[48%] h-4 w-4 rounded-full bg-sky-200/70" style="animation-delay: 0.2s;"></span>
-            <span class="bubble-anim absolute top-2 right-[20%] h-3 w-3 rounded-full bg-cyan-300/80" style="animation-delay: 0.5s;"></span>
-            <span class="bubble-anim absolute -top-3 right-[32%] h-2.5 w-2.5 rounded-full bg-white/75" style="animation-delay: 0.7s;"></span>
-
-            <!-- U-Boot ohne Rahmen/Box -->
-            <svg viewBox="0 0 240 110" class="w-full h-auto drop-shadow-[0_12px_24px_rgba(14,165,233,0.45)]" aria-label="U-Boot">
-                <!-- Sehrohr -->
-                <path d="M116 32 V14 H134 V20" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- Turm -->
-                <rect x="92" y="28" width="54" height="22" rx="9" fill="#38bdf8" />
-                <rect x="98" y="33" width="42" height="6" rx="3" fill="#bae6fd" opacity="0.7" />
-                <!-- Rumpf -->
-                <rect x="28" y="46" width="184" height="44" rx="22" fill="#0284c7" />
-                <rect x="42" y="54" width="156" height="9" rx="4.5" fill="#7dd3fc" opacity="0.45" />
-                <!-- Bullaugen -->
-                <circle cx="76" cy="70" r="8" fill="#0f172a" stroke="#e0f2fe" stroke-width="3" />
-                <circle cx="114" cy="70" r="8" fill="#0f172a" stroke="#e0f2fe" stroke-width="3" />
-                <circle cx="152" cy="70" r="8" fill="#0f172a" stroke="#e0f2fe" stroke-width="3" />
-                <!-- Heck / Schraube -->
-                <path d="M28 60 L14 52 V84 L28 76 Z" fill="#0369a1" />
-                <ellipse cx="10" cy="68" rx="4" ry="12" fill="#cbd5e1" />
-            </svg>
-        </div>
-    </div>
+    <button id="sub26-scene" type="button" class="hidden" aria-label="U-Boot-Animation beenden"><canvas></canvas></button>
 
     <!-- Modal: Match-Sieger -->
     <div id="champion-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 p-4">
@@ -3258,7 +3085,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '3.1.0';
+        const APP_VERSION = '3.1.1';
         const STORAGE_KEY = 'darts_by_nico_v1';
         // Aufgaben: [Titel, Aufgabe, geschafft wenn …]. Neue Aufgaben nur hinten anfügen, laufende Matches merken sich die Nummer.
         const CHAOS_TASKS = [
@@ -5376,7 +5203,7 @@ uniquePlayers.forEach(ensureLeague);
 
         const soundUrl = file => `${file}?v=${APP_VERSION}`;
         const SOUND_FILES = {
-            sub: './blubbern.mp3',
+            sub: './uboot.mp3',
             bust: './sound-bust.mp3',
             max: './sound-180.mp3',
             checkout: './sound-checkout.mp3',
@@ -5404,6 +5231,7 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         const soundOn = () => state.cfg.sound !== false;
+        const sub26On = () => state.cfg.sub26 !== false;
 
         // Browser erlauben Ton erst nach einer Berührung; dabei werden die Dateien einmal geladen
         function unlockAudio() {
@@ -5651,24 +5479,185 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         function triggerSub26IfNeeded(points) {
-            if (points === 26 && game && game.cfg && X01.includes(game.cfg.mode)) {
-                const modal = document.getElementById('sub26-modal');
-                const diver = modal ? modal.querySelector('.sub-dive-anim') : null;
-                if (!modal) return;
-                modal.classList.remove('hidden');
-                if (triggerSub26IfNeeded._stop) triggerSub26IfNeeded._stop();
-                stopCues();
-                triggerSub26IfNeeded._stop = playSounds(['sub']);
-                if (diver) {
-                    diver.classList.remove('sub-dive-anim');
-                    void diver.offsetWidth;
-                    diver.classList.add('sub-dive-anim');
+            if (points !== 26 || !sub26On() || !game || !isX01Mode()) return;
+            endSub26(true);
+            stopCues();
+            triggerSub26IfNeeded._stop = playSounds(['sub']);
+            const scene = document.getElementById('sub26-scene');
+            const canvas = scene.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+            scene.classList.remove('hidden');
+            // Wer Bewegungen am Gerät reduziert hat, sieht ein Standbild
+            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const start = performance.now();
+            const frame = () => {
+                const t = (performance.now() - start) / 1000;
+                if (t >= SUB_LENGTH) {
+                    endSub26(false);
+                    return;
                 }
-                clearTimeout(triggerSub26IfNeeded._t);
-                triggerSub26IfNeeded._t = setTimeout(() => {
-                    modal.classList.add('hidden');
-                }, 1900);
+                const { width, height } = scene.getBoundingClientRect();
+                const ratio = Math.min(2, window.devicePixelRatio || 1);
+                if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+                    canvas.width = Math.round(width * ratio);
+                    canvas.height = Math.round(height * ratio);
+                }
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                drawSub(ctx, width, height, still ? 2 : t);
+                triggerSub26IfNeeded._frame = requestAnimationFrame(frame);
+            };
+            frame();
+        }
+
+        function endSub26(silence) {
+            cancelAnimationFrame(triggerSub26IfNeeded._frame);
+            document.getElementById('sub26-scene').classList.add('hidden');
+            if (silence && triggerSub26IfNeeded._stop) triggerSub26IfNeeded._stop();
+            triggerSub26IfNeeded._stop = null;
+        }
+
+        // Zeichnet ein Bild der U-Boot-Szene zum Zeitpunkt t (Sekunden)
+        const SUB_LENGTH = 5;
+        const DIVE_AT = 2.6;
+        function drawSub(ctx, W, H, t) {
+            const clamp = v => Math.max(0, Math.min(1, v));
+            const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+            const out = v => 1 - Math.pow(1 - clamp(v), 3);
+            const rand = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+            const show = smooth(t / .6) * (1 - smooth((t - 4.45) / .55));
+            const surface = H - H * .57 * show;
+            const amp = Math.min(9, H * .011);
+            const wave = (x, time, shift = 0) => amp * (Math.sin(x * .017 - time * 2.1 + shift) + .55 * Math.sin(x * .031 - time * 2.9 + shift * 2));
+            const S = Math.min(W * .66, H * .5, 440) / 240;
+            const at = time => {
+                const dive = clamp((time - DIVE_AT) / 1.8);
+                const d = dive * dive * (1.6 - .6 * dive);
+                const x = -W * .45 + (W * .95) * out((time - .2) / 2.1) + W * .16 * d;
+                const calm = 1 - smooth(dive * 3);
+                return {
+                    x, d, y: H * .43 + H * .57 * (1 - smooth(time / .6)) + (wave(x, time) * .8 - 4 * S) * calm + d * (H * .57 + 130 * S),
+                    r: (Math.cos(x * .017 - time * 2.1) * -.035) * calm + .3 * smooth(dive * 2.2) * (1 - .45 * smooth((dive - .55) * 2.2))
+                };
+            };
+            const body = (shift, lift) => {
+                ctx.beginPath(); ctx.moveTo(0, H + 2);
+                for (let x = 0; x <= W + 6; x += 6) ctx.lineTo(x, surface - lift + wave(x, t, shift));
+                ctx.lineTo(W + 6, H + 2); ctx.closePath();
+            };
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = `rgba(3,10,22,${.62 * show})`; ctx.fillRect(0, 0, W, H);
+
+            // Hintere Wellen und Wasser
+            body(2.4, amp * 1.9); ctx.fillStyle = '#0b5fa5'; ctx.fill();
+            let g = ctx.createLinearGradient(0, surface, 0, H);
+            g.addColorStop(0, '#0f7cc4'); g.addColorStop(.45, '#0a4f8f'); g.addColorStop(1, '#05254d');
+            body(0, 0); ctx.fillStyle = g; ctx.fill();
+            ctx.save(); body(0, 0); ctx.clip();
+            // Lichtstrahlen
+            for (let i = 0; i < 5; i++) {
+                const x = W * (.05 + i * .24) + Math.sin(t * .5 + i * 2) * W * .03, w = W * (.05 + .05 * rand(i));
+                const l = ctx.createLinearGradient(0, surface, 0, surface + H * .45);
+                l.addColorStop(0, 'rgba(190,232,255,.2)'); l.addColorStop(1, 'rgba(190,232,255,0)');
+                ctx.fillStyle = l; ctx.beginPath(); ctx.moveTo(x, surface - 20); ctx.lineTo(x + w, surface - 20);
+                ctx.lineTo(x + w * 2 - W * .14, H); ctx.lineTo(x - W * .16, H); ctx.fill();
             }
+            ctx.restore();
+
+            const p = at(t);
+            // Sonarwellen, passend zu den drei Tönen
+            ctx.save(); body(0, 0); ctx.clip();
+            [1.2, 2.3, 3.4].forEach(ping => {
+                const from = at(ping);
+                for (let i = 0; i < 3; i++) {
+                    const q = (t - ping - i * .14) / 1.2;
+                    if (q <= 0 || q >= 1) continue;
+                    ctx.strokeStyle = `rgba(150,235,255,${.75 * (1 - q) * (1 - q)})`; ctx.lineWidth = 3 * S;
+                    ctx.beginPath(); ctx.arc(from.x + 60 * S, from.y + 26 * S, 24 * S + out(q) * W * .75, 0, 7); ctx.stroke();
+                }
+            });
+            ctx.restore();
+
+            drawHull(ctx, p, S, t, clamp((t - DIVE_AT) / .7));
+
+            // Vorderes Wasser liegt durchscheinend über dem Rumpf
+            ctx.save();
+            g = ctx.createLinearGradient(0, surface, 0, H);
+            g.addColorStop(0, 'rgba(20,130,200,.42)'); g.addColorStop(.5, 'rgba(8,72,132,.4)'); g.addColorStop(1, 'rgba(4,30,64,.78)');
+            body(0, 0); ctx.fillStyle = g; ctx.fill();
+            ctx.beginPath();
+            for (let x = 0; x <= W + 6; x += 6) ctx[x ? 'lineTo' : 'moveTo'](x, surface + wave(x, t));
+            ctx.strokeStyle = 'rgba(215,242,255,.85)'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.restore();
+
+            // Gischt an Bug und Heck, beim Abtauchen Schaum über dem Turm
+            const speed = clamp((2.4 - t) / 1.6) * clamp((t - .35) / .25);
+            for (let i = 0; i < 26; i++) {
+                const life = (t * (1.3 + rand(i)) + rand(i + 50)) % 1, bow = i % 2;
+                const x = p.x + (bow ? 108 + life * 26 : -112 - life * 95) * S, y = surface + wave(x, t) - Math.sin(life * 3.14) * (bow ? 20 : 7) * S * rand(i + 9);
+                ctx.fillStyle = `rgba(255,255,255,${speed * (1 - life) * .85})`; ctx.beginPath(); ctx.arc(x, y, (2 + 4 * rand(i + 20)) * S, 0, 7); ctx.fill();
+            }
+            const foam = smooth((t - DIVE_AT - .2) / .3) * (1 - smooth((t - 3.8) / .6));
+            for (let i = 0; i < 34; i++) {
+                const sx = at(Math.min(t, 3.47)).x + (rand(i) - .5) * 190 * S * (.6 + .5 * foam), y = surface + wave(sx, t) + Math.sin(t * 7 + i) * 2;
+                ctx.fillStyle = `rgba(240,251,255,${foam * (.35 + .5 * rand(i + 3))})`; ctx.beginPath(); ctx.ellipse(sx, y, (5 + 9 * rand(i + 7)) * S, (2.5 + 3 * rand(i + 8)) * S, 0, 0, 7); ctx.fill();
+            }
+
+            // Luftblasen steigen dort auf, wo das Boot gerade war
+            for (let i = 0; i < 90; i++) {
+                const born = DIVE_AT + .08 + 1.8 * rand(i + 100), age = t - born;
+                if (age <= 0) continue;
+                const from = at(born), r = (2 + 7 * rand(i + 200) * rand(i + 300)) * S * (1 + age * .25);
+                const x = from.x + (rand(i + 400) - .5) * 200 * S + Math.sin(age * 5 + i) * 6 * S, y = from.y + 10 * S - age * (125 + 125 * rand(i + 500)) * S;
+                if (y < surface + wave(x, t) + r) continue;
+                const a = .85 * show;
+                ctx.fillStyle = `rgba(190,232,255,${.22 * a})`; ctx.strokeStyle = `rgba(230,248,255,${a})`; ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.arc(x - r * .35, y - r * .35, r * .22, 0, 7); ctx.fill();
+            }
+        }
+
+        function drawHull(ctx, p, S, t, lamp) {
+            const fill = (c, path) => { ctx.fillStyle = c; ctx.beginPath(); path(); ctx.fill(); };
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(S, S);
+            // Scheinwerfer beim Abtauchen
+            if (lamp > 0) {
+                const l = ctx.createLinearGradient(110, 0, 300, 0);
+                l.addColorStop(0, `rgba(255,240,180,${.6 * lamp})`); l.addColorStop(1, 'rgba(255,240,180,0)');
+                fill(l, () => { ctx.moveTo(112, 14); ctx.lineTo(300, -34); ctx.lineTo(300, 74); ctx.lineTo(112, 24); });
+            }
+            // Schraube: dreht sich, daher wechselnde Breite
+            const spin = Math.sin(t * 22);
+            fill('#c9a24a', () => { ctx.ellipse(-126, 18 - 11, 3.5, 11 * Math.abs(spin) + 1, 0, 0, 7); ctx.ellipse(-126, 18 + 11, 3.5, 11 * Math.abs(spin) + 1, 0, 0, 7); });
+            fill('#7a828c', () => ctx.rect(-130, 15, 16, 6));
+            // Ruder
+            fill('#59626d', () => { ctx.moveTo(-116, 12); ctx.lineTo(-122, -12); ctx.lineTo(-104, -12); ctx.lineTo(-88, 8); });
+            fill('#59626d', () => { ctx.moveTo(-116, 24); ctx.lineTo(-122, 46); ctx.lineTo(-104, 46); ctx.lineTo(-88, 28); });
+            // Sehrohr und Mast
+            ctx.strokeStyle = '#8d97a3'; ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(14, -34); ctx.lineTo(14, -68); ctx.lineTo(25, -68); ctx.stroke();
+            fill('#9fe3ff', () => ctx.arc(27, -68, 3.4, 0, 7));
+            ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-4, -34); ctx.lineTo(-4, -56); ctx.stroke();
+            // Turm
+            let g = ctx.createLinearGradient(0, -38, 0, 0); g.addColorStop(0, '#aab4bf'); g.addColorStop(1, '#6f7a86');
+            fill(g, () => { ctx.moveTo(-26, 0); ctx.lineTo(-20, -33); ctx.quadraticCurveTo(-19, -38, -13, -38); ctx.lineTo(28, -38); ctx.quadraticCurveTo(35, -38, 37, -31); ctx.lineTo(46, 0); });
+            ctx.fillStyle = '#fff'; ctx.font = '700 23px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('26', 10, -11);
+            // Rumpf, unten rot
+            const hull = () => { ctx.moveTo(-118, 18); ctx.bezierCurveTo(-92, -6, -60, -9, -30, -9); ctx.lineTo(70, -9); ctx.bezierCurveTo(104, -9, 120, 4, 120, 18); ctx.bezierCurveTo(120, 34, 102, 45, 70, 45); ctx.lineTo(-30, 45); ctx.bezierCurveTo(-62, 45, -92, 40, -118, 18); };
+            g = ctx.createLinearGradient(0, -9, 0, 45); g.addColorStop(0, '#c3ccd5'); g.addColorStop(.52, '#7b8692'); g.addColorStop(.53, '#c8322f'); g.addColorStop(1, '#7d1716');
+            fill(g, hull);
+            ctx.save(); ctx.beginPath(); hull(); ctx.clip();
+            fill('rgba(255,255,255,.35)', () => ctx.rect(-120, -6, 240, 4));
+            ctx.strokeStyle = 'rgba(30,38,48,.28)'; ctx.lineWidth = 1.4;
+            [-62, -18, 40, 84].forEach(x => { ctx.beginPath(); ctx.moveTo(x, -9); ctx.lineTo(x, 45); ctx.stroke(); });
+            ctx.restore();
+            // Bullaugen
+            [-44, -8, 28, 64].forEach(x => {
+                fill('#3f4853', () => ctx.arc(x, 8, 8, 0, 7));
+                fill('#ffe08a', () => ctx.arc(x, 8, 5.4, 0, 7));
+                fill('rgba(255,255,255,.8)', () => ctx.arc(x - 1.8, 6.2, 1.5, 0, 7));
+            });
+            fill('#fff2bf', () => ctx.arc(113, 19, 4.5, 0, 7));
+            ctx.restore();
         }
 
         function showWinnerModal(winner) {
@@ -5742,7 +5731,7 @@ uniquePlayers.forEach(ensureLeague);
                 p.setPoints += val;
                 p.setDarts += darts;
                 recordTurn(p, val, darts, nextScore === 0);
-                triggerSub26IfNeeded(val);
+                if (nextScore !== 0) triggerSub26IfNeeded(val);
 
                 if (nextScore === 0) {
                     numpadBuffer = '';
@@ -5807,7 +5796,6 @@ uniquePlayers.forEach(ensureLeague);
 
             if (nextScore === 0) {
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
-                triggerSub26IfNeeded(sum);
                 recordTurn(p, sum, game.turnDarts.length, true);
                 awardLegWin(game.activeIdx);
             }
@@ -6737,6 +6725,7 @@ uniquePlayers.forEach(ensureLeague);
             const settings = document.getElementById('settings-dialog');
             document.getElementById('settings-btn').addEventListener('click', () => {
                 document.getElementById('cfg-sound').checked = soundOn();
+                document.getElementById('cfg-sub26').checked = sub26On();
                 settings.showModal();
             });
             document.getElementById('settings-close-btn').addEventListener('click', () => settings.close());
@@ -6745,6 +6734,11 @@ uniquePlayers.forEach(ensureLeague);
                 const r = settings.getBoundingClientRect();
                 if (e.target === settings && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) settings.close();
             });
+            document.getElementById('cfg-sub26').addEventListener('change', e => {
+                state.cfg.sub26 = e.target.checked;
+                saveState();
+            });
+            document.getElementById('sub26-scene').addEventListener('click', () => endSub26(true));
             document.getElementById('cfg-sound').addEventListener('change', e => {
                 state.cfg.sound = e.target.checked;
                 saveState();
