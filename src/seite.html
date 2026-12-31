@@ -1,0 +1,638 @@
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
+    <!-- Startanimation: läuft sofort los, während der Rest der Seite lädt -->
+    <button id="start-scene" type="button" aria-label="Startanimation überspringen"><canvas></canvas></button>
+<!-- STARTANIMATION -->
+    <div id="edge-bar" aria-hidden="true"></div>
+    <div id="app" class="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 space-y-5">
+        <!-- Kopfzeile -->
+        <header class="app-header flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="board-mark" aria-hidden="true"></div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Darts by Nico</h1>
+                    <p class="text-xs text-slate-400">Turnier-, Liga- &amp; Party-Scorer · <span data-app-version>v2.0.0</span></p>
+                </div>
+            </div>
+            <nav id="main-nav" aria-label="Hauptmenü">
+                <button id="nav-setup-btn" type="button" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 21 3"/></svg><span>Setup</span></button>
+                <button id="nav-rules-btn" type="button" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Regeln</span></button>
+                <button id="nav-profile-btn" type="button" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.700-7 8-7s7.400 2.600 8 7"/></svg><span>Profile</span></button>
+                <button id="nav-league-btn" type="button" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Liga</span></button>
+                <button id="nav-bracket-btn" type="button" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5v14H4M9 12h5M14 7h6M14 7v10h6"/></svg><span>Turnierbaum</span></button>
+                <button id="nav-match-btn" type="button" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Match</span></button>
+            </nav>
+            <div class="top-tools">
+                <button type="button" data-theme-toggle class="icon-btn"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+                <button id="settings-btn" type="button" class="icon-btn" aria-label="Einstellungen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 15a1.650 1.650 0 0 0 .33 1.820l.06.06a2 2 0 1 1-2.830 2.830l-.06-.06a1.650 1.650 0 0 0-2.800 1.170V21a2 2 0 0 1-4 0v-.09A1.650 1.650 0 0 0 7.200 19.700l-.06.06a2 2 0 1 1-2.830-2.830l.06-.06A1.650 1.650 0 0 0 3.200 14H3a2 2 0 0 1 0-4h.09A1.650 1.650 0 0 0 4.300 7.200l-.06-.06a2 2 0 1 1 2.830-2.830l.06.06A1.650 1.650 0 0 0 10 3.200V3a2 2 0 0 1 4 0v.09a1.650 1.650 0 0 0 2.800 1.170l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06A1.650 1.650 0 0 0 20.800 10H21a2 2 0 0 1 0 4h-.09a1.650 1.650 0 0 0-1.510 1z"/></svg></button>
+            </div>
+        </header>
+
+        <!-- Toast / Hinweis -->
+        <div id="toast-banner" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold transition" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- SETUP-ANSICHT -->
+        <section id="view-setup" class="space-y-5">
+            <div id="setup-select" class="space-y-5">
+            <!-- Spielmodus & Regeln -->
+            <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+                <div id="mode-tiles">
+                    <div id="category-start" class="space-y-4">
+                        <h2 class="text-base sm:text-lg font-extrabold text-white">Spiel auswählen</h2>
+                        <div class="category-tiles">
+                            <button type="button" data-mode="x01" class="mode-tile">
+                                <div class="mode-name">X01</div>
+                                <div class="mode-info">301, 501 oder 701</div>
+                            </button>
+                            <button type="button" data-category="party" class="mode-tile"><div class="mode-name">Party-Spiele</div><div class="mode-info">6 Spiele für die Runde</div></button>
+                            <button type="button" data-category="training" class="mode-tile"><div class="mode-name">Trainings-Spiele</div><div class="mode-info">5 Spiele zum Üben</div></button>
+                        </div>
+                    </div>
+                    <div id="category-page" class="hidden space-y-4">
+                        <div class="flex items-center gap-3">
+                            <button id="category-back-btn" type="button" aria-label="Zurück zur Übersicht" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                            <h2 id="category-title" class="text-lg font-extrabold text-white"></h2>
+                        </div>
+                        <div data-games="party" class="game-tiles">
+                        <button type="button" data-mode="chaos" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></svg><div class="mode-name">Chaos Darts</div><div class="mode-info">Jede Runde eine neue Aufgabe</div></button>
+                        <button type="button" data-mode="challenger" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/></svg><div class="mode-name">Der Herausforderer</div><div class="mode-info">Vorgabe schlagen oder Strafpunkt</div></button>
+                        <button type="button" data-mode="killer" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/></svg><div class="mode-name">Killer</div><div class="mode-info">Doubles, 3 Leben</div></button>
+                        <button type="button" data-mode="elim" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.500 8.500 7 7M15.500 8.500l-7 7"/></svg><div class="mode-name">Elimination</div><div class="mode-info">Genau 301 erreichen</div></button>
+                        <button type="button" data-mode="cricket" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div class="mode-name">Cricket</div><div class="mode-info">15 bis Bull oder eigene Zahlen</div></button>
+                        <button type="button" data-mode="halfit" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><div class="mode-name">Half-It</div><div class="mode-info">Treffen oder halbieren</div></button>
+                        </div>
+                        <div data-games="training" class="game-tiles">
+                        <button type="button" data-mode="atc" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><div class="mode-name">Around the Clock</div><div class="mode-info">1 bis 20, dann Bull</div></button>
+                        <button type="button" data-mode="shanghai" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4-9 5 9 5 9-5zM3 14l9 5 9-5"/></svg><div class="mode-name">Shanghai</div><div class="mode-info">Single, Double, Triple</div></button>
+                        <button type="button" data-mode="catch40" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5v-5h5V9h6V5"/></svg><div class="mode-name">Catch 40</div><div class="mode-info">Checkouts von 61 bis 100</div></button>
+                        <button type="button" data-mode="bulljagd" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.01" stroke-width="3"/></svg><div class="mode-name">Bullseye-Jagd</div><div class="mode-info">Bis 30 oder 50 Punkte</div></button>
+                        <button type="button" id="training-tile" class="mode-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9.500v5M18 7v10M21 9.500v5M6 12h12"/></svg><div class="mode-name">Doppel-Training</div><div class="mode-info">Bob’s 27, allein üben</div></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <details id="setup-stats" class="glass-card p-4 sm:p-5">
+                <summary class="cursor-pointer row-title">Spielerstatistik</summary>
+                <div id="stats-table" class="mt-3 overflow-x-auto"></div>
+                <button id="reset-stats-btn" type="button" class="mt-3 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 py-2 text-xs font-bold text-rose-200">Statistik zurücksetzen</button>
+            </details>
+            </div>
+
+            <div id="setup-config" class="hidden space-y-5">
+            <div class="flex items-center gap-3">
+                <button id="setup-back-btn" type="button" aria-label="Zurück" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                <h2 id="setup-title" class="text-lg font-extrabold text-white"></h2>
+            </div>
+            <!-- Spieler & Reihenfolge -->
+            <div id="setup-players" class="glass-card p-4 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-extrabold text-white">Wer spielt mit?</h2>
+                    <button id="roster-edit-btn" type="button" class="text-btn" aria-pressed="false">Bearbeiten</button>
+                </div>
+                <div id="saved-roster" class="roster-chips"></div>
+                <p id="guest-hint" class="hidden text-sm text-slate-400">Gäste gibt es nur auf diesem Handy und nicht in der Statistik.</p>
+                <div class="player-add">
+                    <input id="new-player-name" type="text" placeholder="Neuer Spieler" aria-label="Name des neuen Spielers" class="min-w-0 rounded-2xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-sm font-semibold text-white placeholder:text-slate-500">
+                    <button id="add-player-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-extrabold text-white transition">Hinzufügen</button>
+                    <button id="add-guest-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-extrabold text-white transition">+ Gast</button>
+                </div>
+                <div id="player-order" class="space-y-2">
+                    <h3 class="text-sm font-bold text-slate-400">Reihenfolge</h3>
+                    <ul id="player-list"></ul>
+                </div>
+                <p id="bot-hint" class="hidden text-xs font-bold text-slate-400"></p>
+            </div>
+
+            <!-- Regeln: Kurzfassung, Details auf Wunsch -->
+            <details id="setup-more" class="glass-card">
+                <summary><span><b>Spielregeln</b><small id="setup-summary"></small></span><em class="when-closed">Anpassen</em><em class="when-open">Schließen</em></summary>
+                <div class="setup-more-body">
+            <div id="cfg-settings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div id="cfg-mode-wrap">
+                        <label for="cfg-mode" class="block text-xs font-bold text-slate-400 mb-1.5">Startpunkte</label>
+                        <select id="cfg-mode" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white"><option value="301">301</option><option value="501">501</option><option value="701">701</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-x01-out-wrap">
+                        <label for="cfg-x01-out" class="block text-xs font-bold text-slate-400 mb-1.5">Checkout-Regel</label>
+                        <select id="cfg-x01-out" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="double">Double Out</option>
+                            <option value="straight">Straight Out</option>
+</select>
+</div>
+<div id="cfg-x01-in-wrap">
+                    <label for="cfg-x01-in" class="block text-xs font-bold text-slate-400 mb-1.5">Check-in</label>
+                    <select id="cfg-x01-in" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white"><option value="straight">Straight In</option><option value="double">Double In</option></select>
+                </div>
+                <div id="cfg-bot-wrap">
+                    <label for="cfg-bot" class="block text-xs font-bold text-slate-400 mb-1.5">Computergegner</label>
+                    <select id="cfg-bot" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white"><option value="0">Aus</option><option value="40">Leicht (Ø 40)</option><option value="60">Mittel (Ø 60)</option><option value="80">Stark (Ø 80)</option></select>
+                </div>
+
+                    <div id="cfg-chaos-wrap" class="hidden">
+                        <label for="cfg-chaos-rounds" class="block text-xs font-bold text-slate-400 mb-1.5">Runden</label>
+                        <select id="cfg-chaos-rounds" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="10">10 Runden</option>
+                            <option value="15">15 Runden</option>
+                            <option value="20">20 Runden</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-challenger-wrap" class="hidden">
+                        <label for="cfg-challenger-limit" class="block text-xs font-bold text-slate-400 mb-1.5">Ausgeschieden nach</label>
+                        <select id="cfg-challenger-limit" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="3">3 Strafpunkten</option>
+                            <option value="5">5 Strafpunkten</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-bull-wrap" class="hidden">
+                        <label for="cfg-bull-target" class="block text-xs font-bold text-slate-400 mb-1.5">Punkte zum Sieg</label>
+                        <select id="cfg-bull-target" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="30">30 Punkte</option>
+                            <option value="50">50 Punkte</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-cricket-wrap" class="hidden">
+                        <label for="cfg-cricket-marks" class="block text-xs font-bold text-slate-400 mb-1.5">Cricket Treffer pro Feld</label>
+                        <select id="cfg-cricket-marks" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="3">3× Treffer (Standard)</option>
+                            <option value="5">5× Treffer (Hardcore)</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-cricket-numbers-wrap" class="hidden">
+                        <label for="cfg-cricket-numbers" class="block text-xs font-bold text-slate-400 mb-1.5">Zahlen</label>
+                        <select id="cfg-cricket-numbers" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="standard">15 bis 20 und Bull</option>
+                            <option value="random">7 zufällige</option>
+                            <option value="custom">7 eigene</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-cricket-pick" class="hidden sm:col-span-2 lg:col-span-4">
+                        <p id="cricket-pick-text" aria-live="polite"></p>
+                        <div id="cricket-pick-grid" role="group" aria-label="Eigene Cricket-Zahlen"></div>
+                    </div>
+
+                    <div id="cfg-killer-wrap" class="hidden sm:col-span-2 lg:col-span-4 rounded-2xl bg-slate-900/80 border border-slate-700/80 p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-amber-300">Killer-Zahlen (1–20)</span>
+                            <button id="killer-randomize-btn" type="button" class="rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 px-3 py-1.5 text-xs font-extrabold text-amber-200 transition">
+                                Zufällig auslosen
+                            </button>
+                        </div>
+                        <div id="killer-numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+                    </div>
+
+                    <div id="cfg-input-style-wrap">
+                        <label for="cfg-input-style" class="block text-xs font-bold text-slate-400 mb-1.5">Eingabeart</label>
+                        <select id="cfg-input-style" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="numpad">Numpad</option>
+                            <option value="darts">Einzel-Pfeile (S/D/T)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cfg-sets" class="block text-xs font-bold text-slate-400 mb-1.5">Sets zum Sieg</label>
+                        <input id="cfg-sets" type="number" inputmode="numeric" min="1" max="15" value="1" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                    </div>
+
+                    <div>
+                        <label for="cfg-legs" class="block text-xs font-bold text-slate-400 mb-1.5">Legs zum Set-Gewinn</label>
+                        <input id="cfg-legs" type="number" inputmode="numeric" min="1" max="15" value="3" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                    </div>
+
+                    <div id="cfg-handicap-wrap" class="flex items-end"><label class="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 w-full cursor-pointer"><input id="cfg-handicap" type="checkbox" class="h-4 w-4 rounded accent-sky-400"><span class="text-sm font-semibold text-white">Handicap aktivieren</span></label></div>
+                    <div>
+                        <label for="cfg-tournament" class="block text-xs font-bold text-slate-400 mb-1.5">Turnier</label>
+                        <select id="cfg-tournament" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="none">Aus (Einzelmatch)</option>
+                            <option value="league">Liga (jeder gegen jeden)</option>
+                            <option value="ko">K.-o.-Turnierbaum</option>
+                        </select>
+                    </div>
+
+                    <div id="cfg-league-format-wrap" class="hidden">
+                        <label for="cfg-league-format" class="block text-xs font-bold text-slate-400 mb-1.5">Liga-Spielplan</label>
+                        <select id="cfg-league-format" class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white">
+                            <option value="double">Hin- und Rückspiele (Standard)</option>
+                            <option value="single">Nur Hinspiele</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="cfg-reset-btn" type="button">Auf Standardeinstellungen zurücksetzen</button>
+                </div>
+            </details>
+
+            <!-- Untere Startleiste -->
+            <div id="setup-start" class="glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                
+                <button id="start-match-btn" type="button" class="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-6 py-3.5 text-base font-black text-slate-950 transition">
+                    Match starten
+                </button>
+                <button id="setup-league-btn" type="button" class="hidden sm:w-auto rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 px-6 py-3.5 text-sm font-extrabold text-amber-200 transition">
+                    Liga anzeigen
+                </button>
+            </div>
+            </div>
+        </section>
+
+        <!-- MATCH-ANSICHT -->
+        <section id="view-match" class="hidden space-y-2.5 sm:space-y-4">
+            <!-- Match-Kopf -->
+            <div class="glass-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+                <div class="space-y-1 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                        
+                        <span id="match-round-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-sm font-bold text-slate-300">Runde 1</span>
+                        <span id="match-format-badge" class="text-[11px] sm:text-sm font-semibold text-slate-400">Sets 1 · Legs 1</span>
+                    </div>
+                </div>
+                <div class="match-actions">
+                    <button type="button" data-theme-toggle class="icon-btn"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+                    <button id="input-toggle-btn" type="button"></button>
+                    <button id="undo-btn" type="button" aria-label="Letzte Eingabe zurücknehmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12h-2"/></svg>Zurück</button>
+                    <button id="match-menu-btn" type="button" aria-label="Weitere Aktionen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+                </div>
+            </div>
+            <p id="match-status-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+            <!-- Spieler-Scoreboard -->
+            <div id="scoreboard-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5" role="region" aria-label="Spielstand"></div>
+
+            <!-- Aktuelle Aufnahme (X01) -->
+            <div id="turn-summary-card" class="glass-card rounded-2xl sm:rounded-3xl px-3 py-2 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] sm:text-xs font-black text-slate-400 shrink-0">Aufnahme</span>
+                    <div id="turn-darts-pills" class="flex flex-wrap gap-1 text-xs sm:text-sm font-bold text-slate-200">—</div>
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-300 shrink-0">
+                    Summe <span id="turn-sum" class="text-white text-sm sm:text-lg ml-1">0</span>
+                </div>
+            </div>
+
+            <div id="checkout-bar" class="hidden"></div>
+
+            <!-- Numpad-Eingabe (X01) -->
+            <div id="input-numpad-panel" class="glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-2.5 sm:space-y-4">
+                <div class="flex gap-2">
+<div class="flex-1 rounded-xl sm:rounded-2xl bg-slate-950/90 border border-slate-800 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center justify-between">
+                    <span id="numpad-live-preview" class="text-xs sm:text-sm font-bold text-slate-400"></span>
+                    <span id="numpad-display" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</span>
+                </div>
+<button id="numpad-noscore-btn" type="button" class="shrink-0 rounded-xl bg-rose-500/20 border border-rose-400/40 px-3 text-xs sm:text-sm font-black text-rose-200">No Score</button>
+</div>
+
+                
+                <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                    <button type="button" data-num="1" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">1</button>
+                    <button type="button" data-num="2" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">2</button>
+                    <button type="button" data-num="3" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">3</button>
+                    <button type="button" data-num="4" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">4</button>
+                    <button type="button" data-num="5" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">5</button>
+                    <button type="button" data-num="6" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">6</button>
+                    <button type="button" data-num="7" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">7</button>
+                    <button type="button" data-num="8" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">8</button>
+                    <button type="button" data-num="9" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">9</button>
+                    <button type="button" id="numpad-clear-btn" class="rounded-xl sm:rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 py-3 sm:py-4 text-sm sm:text-base font-black text-rose-200 transition">C</button>
+                    <button type="button" data-num="0" class="rounded-xl sm:rounded-2xl bg-slate-800 hover:bg-slate-700 py-3 sm:py-4 text-lg sm:text-xl font-black text-white transition">0</button>
+                    <button type="button" id="numpad-ok-btn" class="rounded-xl sm:rounded-2xl bg-emerald-500 hover:bg-emerald-400 py-3 sm:py-4 text-base sm:text-lg font-black text-slate-950 transition"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
+                </div>
+            </div>
+
+            <!-- Einzel-Pfeil-Eingabe (X01) -->
+            <div id="input-darts-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4">
+                <div id="darts-keys"></div>
+                <div class="darts-actions">
+                    <button id="darts-clear-turn-btn" type="button">Clear</button>
+                    <button id="darts-noscore-btn" type="button">No Score</button>
+                    <button id="darts-ok-btn" type="button"><span class="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
+                </div>
+            </div>
+
+            <!-- Spezial-Eingabemasken (ATC, Cricket, Shanghai, Half-It, Killer, Catch 40) -->
+            <div id="input-special-panel" class="hidden glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3 sm:space-y-4"></div>
+        </section>
+
+        <!-- REGELN-ANSICHT -->
+        <section id="view-rules" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Spielregeln</h2>
+                    <p class="text-xs text-slate-400">Kurzübersicht aller unterstützten Dart-Modi</p>
+                </div>
+                <button id="rules-back-btn" type="button" class="rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-4 py-2 text-sm font-bold text-sky-200 transition">
+                    Zurück zum Setup
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">X01 (301 / 501 / 701)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Die gewählten Startpunkte (301, 501 oder 701) auf exakt 0 herunterspielen. Je nach Einstellung gilt Double Out oder Straight Out. Bei Überwurf (Bust) bleibt der Punktestand des Zuges ungültig.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Elimination</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Alle starten bei 0 und zählen nach oben. Gespielt wird mit der Einzelpfeil-Eingabe. Erreichst du mit einem Pfeil genau den Punktestand eines Gegners, fällt er auf 0 zurück, auch mitten in der Aufnahme. Die restlichen Pfeile wirfst du weiter. Genau 301 gewinnt das Leg sofort. Kommst du über 301, ist die Aufnahme ungültig; schon zurückgeworfene Gegner bleiben auf 0.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Doppel-Training (Bob’s 27)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Für einen Spieler. Start mit 27 Punkten, je drei Darts auf Doppel 1 bis 20 und Bull. Jeder Treffer zählt den Wert des Doppels, ohne Treffer wird er einmal abgezogen. Bei 0 oder weniger ist das Training vorbei. Unter „Deine Doppel“ kannst du auch ein einzelnes Doppel üben, mit 10, 20 oder 30 Runden oder ohne Limit.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Around the Clock (ATC)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Die Zahlen 1 bis 20 sowie Bull müssen der Reihe nach getroffen werden. Double (+2) und Triple (+3) können Ziele überspringen. Wer Bull trifft, gewinnt das Leg.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Cricket</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Gespielt wird auf 15–20 und Bull, auf 7 zufällige oder auf 7 selbst gewählte Zahlen (3× oder 5× Marks zum Schließen). Zufällige Zahlen werden zu jedem Match neu ausgelost und gelten für alle Legs. Pro Aufnahme sind max. 3 Darts erlaubt; offene Felder bringen Zusatzpunkte, solange noch nicht alle Spieler geschlossen haben.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Shanghai</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">In den Runden 1 bis 7 ist die Rundennummer das Ziel. Single, Double und Triple addieren entsprechende Punkte. Wer in einer Runde Single, Double und Triple trifft, erzielt ein Shanghai. Bei Gleichstand folgt ein Stechen auf 8, 9, 10 …</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Half-It</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Start mit 40 Punkten. Die Zielsequenz lautet 15, 16, Double, 17, 18, Triple, Bull. Bei Zahlenzielen ist pro Aufnahme nur eine Auswahl (1×–9×, bei Bull max. 6×) möglich; Miss halbiert den Punktestand (aufgerundet). In den Runden Double und Triple gibst du die erzielten Punkte ein. Bei Gleichstand folgt ein Stechen auf Bull.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5">
+                    <h3 class="text-sm font-black text-sky-300">Killer</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Jeder Spieler erhält eine eigene Zahl (1–20, manuell oder zugelost) und 3 Leben. Gespielt wird ab zwei Spielern. Zuerst muss das eigene Double aktiviert werden; danach sind Selbst- und Gegner-Treffer möglich. Ausgeschiedene Spieler werden übersprungen, der letzte Verbleibende gewinnt.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Chaos Darts</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Vor jeder Runde wird eine von 16 Aufgaben ausgelost, sie gilt für alle. Jeder wirft 3 Darts und gibt an, ob er die Aufgabe geschafft hat. Nach 10, 15 oder 20 Runden gewinnt, wer die meisten Aufgaben geschafft hat. Bei Gleichstand folgt ein Stechen mit weiteren Aufgaben.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Der Herausforderer</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Gespielt wird ab zwei Spielern. Der erste Spieler wirft 3 Darts und gibt damit die Punktzahl vor. Der nächste muss sie erreichen oder übertreffen, sonst bekommt er einen Strafpunkt. Danach ist seine Punktzahl die Vorgabe für den nächsten. Wer genau die Vorgabe wirft, gibt dem nächsten Spieler eine zugeloste Zusatzaufgabe (nicht bei 0 Punkten). Nach 3 oder 5 Strafpunkten scheidet man aus, der letzte Verbleibende gewinnt.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Bullseye-Jagd</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Pro Aufnahme gibt es 3 Darts. Das Bullseye bringt 10 Punkte, das äußere Bull 5, jedes Triple 3 und jedes Double 2. Single-Felder und Fehlwürfe zählen nicht. Wer zuerst 30 oder 50 Punkte (vor dem Match wählbar) erreicht oder überschreitet, gewinnt das Leg sofort.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Hasenjagd (Catch 40)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Die Ziele steigen von 61 bis 100. Je weniger Darts für das aktuelle Ziel benötigt werden, desto mehr Punkte gibt es (2 Darts: 3 Pkt, 3 Darts: 2 Pkt, 4–6 Darts: 1 Pkt). Bei Gleichstand folgt ein Stechen mit den Zielen ab 101.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4 space-y-1.5 md:col-span-2">
+                    <h3 class="text-sm font-black text-sky-300">Turniere: Liga und K.-o.</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Liga: Jeder spielt gegen jeden, ein Sieg bringt 1 Punkt. Bei Punktgleichheit zählen nacheinander der direkte Vergleich (gewonnene Spiele gegeneinander), der bessere Average in den Ligaspielen und die Leg-Differenz. K.-o.: Wer verliert, scheidet aus. Passt die Spielerzahl nicht auf 2, 4, 8 usw., gibt es Freilose. Die Paarungen werden ausgelost und lassen sich vor dem ersten Match tauschen. In X01 spielt ein gewählter Computergegner als Teilnehmer mit.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIGA-ANSICHT -->
+        <section id="view-league" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Liga-Tabelle (1v1 · 1 Pkt/Sieg)</h2>
+                    <p id="league-format-subtitle" class="text-xs text-slate-400">Hin- und Rückspiele · erst alle Hinspiele, dann alle Rückspiele</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="league-format-select" class="rounded-2xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+                        <option value="double">Hin- und Rückspiele</option>
+                        <option value="single">Nur Hinspiele</option>
+                    </select>
+                    <button id="regenerate-league-btn" type="button" class="rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-4 py-2 text-xs font-extrabold text-sky-200 transition">
+                        Spielplan neu erstellen
+                    </button>
+                    <button id="reset-league-btn" type="button" class="rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 px-4 py-2 text-xs font-extrabold text-rose-200 transition">
+                        Liga zurücksetzen
+                    </button>
+                </div>
+            </div>
+            <div id="league-season-done" class="hidden flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3">
+                <p id="league-season-text" class="text-sm font-bold text-white"></p>
+                <button id="new-season-btn" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2 text-xs font-black text-slate-950">Neue Saison</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-xs text-slate-400">
+                            <th class="py-2.5 pr-1.5 sm:pr-3">#</th>
+                            <th class="py-2.5 px-1.5 sm:px-3">Spieler</th>
+                            <th class="py-2.5 px-1.5 sm:px-3"><span class="sm:hidden">Sp</span><span class="hidden sm:inline">Spiele</span></th>
+                            <th class="py-2.5 px-1.5 sm:px-3"><span class="sm:hidden">S</span><span class="hidden sm:inline">Siege</span></th>
+                            <th class="py-2.5 px-1.5 sm:px-3"><span class="sm:hidden">Legs</span><span class="hidden sm:inline">Legs +/−</span></th>
+                            <th class="py-2.5 px-1.5 sm:px-3"><span class="sm:hidden">Ø</span><span class="hidden sm:inline">Average</span></th>
+                            <th class="py-2.5 pl-1.5 sm:pl-3 text-right"><span class="sm:hidden">Pkt</span><span class="hidden sm:inline">Punkte</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="league-table-body" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base font-extrabold text-white">1v1-Spielplan</h3>
+                    <span id="league-progress-label" class="text-xs font-bold text-slate-400"></span>
+                </div>
+                <p id="league-schedule-warning" class="hidden rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200" role="status"></p>
+                <div id="league-fixtures-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- TURNIERBAUM-ANSICHT -->
+        <section id="view-bracket" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">K.-o.-Turnierbaum</h2>
+                    <p id="ko-subtitle" class="text-xs text-slate-400"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="ko-random-btn" type="button" class="rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-4 py-2 text-xs font-extrabold text-sky-200 transition">Zufällig auslosen</button>
+                    <button id="ko-order-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 text-xs font-extrabold text-slate-100 transition">Wie Spielerliste</button>
+                </div>
+            </div>
+            <p id="ko-warning" class="hidden rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200" role="status"></p>
+            <p id="ko-champion" class="hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-base font-black text-white"></p>
+            <div id="ko-tree" class="ko-tree"></div>
+        </section>
+
+        <!-- PROFIL-ANSICHT -->
+        <section id="view-training" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+                <button id="training-back-btn" type="button" aria-label="Zurück zur Spielauswahl" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                <h2 class="text-lg font-extrabold text-white">Doppel-Training</h2>
+            </div>
+            <div id="training-body" class="space-y-4"></div>
+        </section>
+        <section id="view-profile" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+                <button id="profile-back-btn" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-xl font-black text-white">←</button>
+                <h2 class="text-lg font-extrabold text-white">Spielerprofil</h2>
+            </div>
+            <div id="profile-players" class="flex flex-wrap gap-2" role="group" aria-label="Spieler wählen"></div>
+            <div id="profile-body" class="space-y-4"></div>
+        </section>
+    </div>
+
+    <!-- Modal: Match verlassen -->
+    <!-- Einstellungen -->
+    <!-- Abfrage beim Öffnen, solange kein Gruppencode hinterlegt ist -->
+    <dialog id="code-dialog" class="sheet" aria-labelledby="code-title">
+        <div class="settings-head">
+            <h2 id="code-title" class="font-bold text-white">Gruppencode eingeben</h2>
+        </div>
+        <p class="code-text">Mit dem Code siehst du die gemeinsame Statistik deiner Gruppe. Du gibst ihn auf diesem Handy nur einmal ein.</p>
+        <input id="code-input" type="text" placeholder="Gruppencode" aria-label="Gruppencode" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+        <p id="code-status" role="status"></p>
+        <button id="code-connect-btn" type="button">Verbinden</button>
+        <button id="code-skip-btn" type="button">Ohne Code spielen</button>
+    </dialog>
+
+    <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title">
+        <div class="settings-head">
+            <h2 id="settings-title" class="font-bold text-white">Einstellungen</h2>
+            <button id="settings-close-btn" type="button">Fertig</button>
+        </div>
+            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block row-title">Dunkles Design</span>
+                    <span class="block text-xs text-slate-400">Ausschalten für die helle Ansicht.</span>
+                </span>
+                <input id="cfg-theme" type="checkbox" role="switch" class="switch">
+            </label>
+
+            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block row-title">Soundeffekte</span>
+                    <span class="block text-xs text-slate-400">Bei 180, Bust, Checkout, Leg- und Set-Gewinn. Ausgeschaltet ist auch das U-Boot stumm.</span>
+                </span>
+                <input id="cfg-sound" type="checkbox" role="switch" class="switch">
+            </label>
+
+            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block row-title">U-Boot bei 26</span>
+                    <span class="block text-xs text-slate-400">Animation und Ton, wenn jemand 26 Punkte wirft. Antippen beendet sie.</span>
+                </span>
+                <input id="cfg-sub26" type="checkbox" role="switch" class="switch">
+            </label>
+
+            <label class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block row-title">Startanimation</span>
+                    <span class="block text-xs text-slate-400">Beim Öffnen der App. Antippen überspringt sie.</span>
+                </span>
+                <input id="cfg-start-anim" type="checkbox" role="switch" class="switch">
+            </label>
+
+            <div id="cloud-card" class="glass-card p-4 sm:p-5">
+                <h2 class="row-title">Gemeinsame Statistik</h2>
+                <div id="cloud-off">
+                    <p class="text-xs text-slate-400">Mit demselben Gruppencode zählen alle Handys auf dieselben Spieler. Du siehst dann die Statistik der Gruppe. Deine bisherige zählt nicht mit, bleibt aber auf diesem Handy gespeichert.</p>
+                    <div class="cloud-row">
+                        <input id="cloud-input" type="text" placeholder="Gruppencode" aria-label="Gruppencode" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+                        <button id="cloud-connect-btn" type="button" class="primary">Verbinden</button>
+                    </div>
+                </div>
+                <div id="cloud-on" class="hidden">
+                    <p class="text-xs text-slate-400">Gruppencode: <b id="cloud-code"></b></p>
+                    <div class="cloud-row">
+                        <button id="cloud-sync-btn" type="button">Jetzt abgleichen</button>
+                        <button id="cloud-leave-btn" type="button" class="danger">Trennen</button>
+                    </div>
+                </div>
+                <p id="cloud-status" role="status"></p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                <div>
+                    <h2 class="row-title">Datensicherung</h2>
+                    <p class="text-xs text-slate-400">Spieler, Statistik, Turniere und Einstellungen als Datei sichern oder wiederherstellen.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="export-data-btn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-100">Sicherung exportieren</button>
+                    <button id="import-data-btn" type="button" class="rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3.5 py-2 text-xs font-bold text-sky-200">Sicherung importieren</button>
+                    <input id="import-data-file" type="file" accept="application/json,.json" aria-label="Sicherungsdatei auswählen" tabindex="-1" class="sr-only">
+                </div>
+            </div>
+
+            <div class="glass-card p-4 sm:p-5">
+                <h2 class="row-title">Offline spielen</h2>
+                <p id="offline-status" class="text-xs text-slate-400" role="status">Wird vorbereitet …</p>
+            </div>
+    </dialog>
+
+    <!-- Einzelnes Doppel üben -->
+    <dialog id="drill-dialog" class="sheet" aria-labelledby="drill-title">
+        <div class="settings-head">
+            <h2 id="drill-title" class="font-bold text-white">Doppel üben</h2>
+            <button id="drill-close-btn" type="button">Abbrechen</button>
+        </div>
+        <div id="drill-options" class="sheet-options"></div>
+    </dialog>
+
+    <!-- Match-Menü -->
+    <dialog id="match-menu" class="sheet" aria-labelledby="match-menu-title">
+        <div class="settings-head">
+            <h2 id="match-menu-title" class="font-bold text-white">Match</h2>
+            <button id="match-menu-close-btn" type="button">Schließen</button>
+        </div>
+        <div class="sheet-options">
+            <button id="new-leg-btn" type="button"><b>Leg neu starten</b><span>Die Würfe aus diesem Leg zählen nicht</span></button>
+            <button id="match-exit-btn" type="button"><b>Match verlassen</b><span>Zurück zum Setup, das Match wird beendet</span></button>
+        </div>
+    </dialog>
+
+    <div id="leave-match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4" role="alertdialog" aria-modal="true" aria-labelledby="leave-match-title" aria-describedby="leave-match-description" tabindex="-1">
+            <h3 id="leave-match-title" class="text-lg font-black text-white">Spiel verlassen?</h3>
+            <p id="leave-match-description" class="text-sm text-slate-300">Das laufende Match wird beendet, wenn du zum Setup wechselst.</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="cancel-leave-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-bold text-slate-200">
+                    Abbrechen
+                </button>
+                <button id="confirm-leave-btn" type="button" class="rounded-2xl bg-rose-500 hover:bg-rose-400 px-4 py-2.5 text-sm font-extrabold text-white">
+                    Verlassen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-action-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4" role="alertdialog" aria-modal="true" aria-labelledby="confirm-action-title" aria-describedby="confirm-action-description" tabindex="-1">
+            <h3 id="confirm-action-title" class="text-lg font-black text-white"></h3>
+            <p id="confirm-action-description" class="text-sm text-slate-300"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="cancel-confirm-action-btn" type="button" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-bold text-slate-200">Abbrechen</button>
+                <button id="confirm-action-btn" type="button" class="rounded-2xl bg-rose-500 hover:bg-rose-400 px-4 py-2.5 text-sm font-extrabold text-white"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 26 U-Boot -->
+    <button id="sub26-scene" type="button" class="hidden" aria-label="U-Boot-Animation beenden"><canvas></canvas></button>
+
+    <!-- Modal: Match-Sieger -->
+    <div id="champion-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 p-4">
+        <div role="dialog" aria-modal="true" aria-labelledby="champion-name" class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto p-6 text-center space-y-4">
+            <div class="text-7xl animate-bounce" aria-hidden="true">👑</div>
+            <div id="champion-label" class="text-xs font-black text-slate-400">Liga-Sieger</div>
+            <h2 id="champion-name" class="text-4xl font-black text-white"></h2>
+            <div id="champion-table" class="overflow-x-auto"></div>
+            <button id="champion-ok-btn" type="button" class="w-full rounded-2xl bg-emerald-500 py-3 text-sm font-black text-slate-950">Zum Startbildschirm</button>
+        </div>
+    </div>
+
+<div id="winner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="winner-anim glass-card rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 text-center space-y-5 border-emerald-400/40 shadow-2xl shadow-emerald-500/20" role="dialog" aria-modal="true" aria-labelledby="winner-name" aria-describedby="winner-subtitle" tabindex="-1">
+            <div class="trophy-anim text-6xl select-none">🏆</div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-black text-emerald-300">Match gewonnen</div>
+                <h3 id="winner-name" class="text-3xl sm:text-4xl font-black text-white tracking-tight"></h3>
+                <p id="winner-subtitle" class="text-sm font-semibold text-slate-300"></p>
+            </div>
+            <div id="winner-stats" class="overflow-x-auto"></div>
+            <div class="winner-actions">
+                <button id="winner-rematch-btn" type="button" class="primary">Revanche</button>
+                <button id="winner-ok-btn" type="button">Fertig</button>
+                <button id="winner-undo-btn" type="button">Letzte Eingabe zurücknehmen</button>
+            </div>
+        </div>
+    </div>
+
