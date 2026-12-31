@@ -1032,6 +1032,16 @@
         #sub26-scene { position:fixed; inset:0; z-index:50; width:100%; height:100%; padding:0; border:0; border-radius:0 !important; background:none; }
         #sub26-scene.hidden { display:none; }
         #sub26-scene canvas { display:block; width:100%; height:100%; }
+        #code-dialog > * { width:100%; }
+        .code-text { font-size:1rem; line-height:1.4; color:var(--soft); }
+        #code-dialog input { min-height:3.1rem; padding:0 1rem; border-radius:1rem; background:var(--field); border:1px solid var(--line); color:var(--ink); font-size:1.15rem; font-weight:600; letter-spacing:.06em; text-align:center; text-transform:uppercase; }
+        #code-dialog input::placeholder { font-weight:400; letter-spacing:0; text-transform:none; color:var(--muted); }
+        #code-status { font-size:.9rem; line-height:1.4; color:var(--ink); text-align:center; }
+        #code-status:empty { display:none; }
+        #code-dialog > button { min-height:3.1rem; border-radius:99px !important; font-size:1.0625rem; font-weight:600; }
+        #code-connect-btn { background:#0071e3 !important; color:#fff !important; }
+        #code-connect-btn:disabled { opacity:.5; }
+        #code-skip-btn { background:none !important; color:var(--link) !important; }
         .cloud-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
         .cloud-row input { flex:1 1 9rem; min-width:0; min-height:2.75rem; padding:0 .9rem; border-radius:.9rem; background:var(--field); border:1px solid var(--line); color:var(--ink); font-size:1rem; text-transform:uppercase; }
         .cloud-row input::placeholder { text-transform:none; color:var(--muted); }
@@ -3135,6 +3145,18 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <!-- Modal: Match verlassen -->
     <!-- Einstellungen -->
+    <!-- Abfrage beim Öffnen, solange kein Gruppencode hinterlegt ist -->
+    <dialog id="code-dialog" class="sheet" aria-labelledby="code-title">
+        <div class="settings-head">
+            <h2 id="code-title" class="font-bold text-white">Gruppencode eingeben</h2>
+        </div>
+        <p class="code-text">Mit dem Code siehst du die gemeinsame Statistik deiner Gruppe. Du gibst ihn auf diesem Handy nur einmal ein.</p>
+        <input id="code-input" type="text" placeholder="Gruppencode" aria-label="Gruppencode" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+        <p id="code-status" role="status"></p>
+        <button id="code-connect-btn" type="button">Verbinden</button>
+        <button id="code-skip-btn" type="button">Ohne Code spielen</button>
+    </dialog>
+
     <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title">
         <div class="settings-head">
             <h2 id="settings-title" class="font-bold text-white">Einstellungen</h2>
@@ -3289,7 +3311,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
     <script>
     (() => {
-        const APP_VERSION = '3.2.0';
+        const APP_VERSION = '3.2.1';
         const STORAGE_KEY = 'darts_by_nico_v1';
         // Aufgaben: [Titel, Aufgabe, geschafft wenn …]. Neue Aufgaben nur hinten anfügen, laufende Matches merken sich die Nummer.
         const CHAOS_TASKS = [
@@ -4953,19 +4975,31 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         function setupCloud(settings) {
-            const button = document.getElementById('cloud-connect-btn');
-            const input = document.getElementById('cloud-input');
-            const connect = async () => {
-                if (button.disabled) return;
-                button.disabled = true;
-                renderCloud('Wird verbunden …');
-                const problem = await connectCloud(input.value);
-                button.disabled = false;
-                if (!problem) input.value = '';
-                renderCloud(problem);
+            // Dieselbe Eingabe gibt es in den Einstellungen und in der Abfrage beim Öffnen
+            const wire = (buttonId, inputId, tell, done) => {
+                const button = document.getElementById(buttonId);
+                const input = document.getElementById(inputId);
+                const connect = async () => {
+                    if (button.disabled) return;
+                    button.disabled = true;
+                    tell('Wird verbunden …');
+                    const problem = await connectCloud(input.value);
+                    button.disabled = false;
+                    if (!problem) input.value = '';
+                    tell(problem);
+                    if (!problem) done();
+                };
+                button.addEventListener('click', connect);
+                input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); connect(); } });
             };
-            button.addEventListener('click', connect);
-            input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); connect(); } });
+            wire('cloud-connect-btn', 'cloud-input', renderCloud, () => {});
+            const ask = document.getElementById('code-dialog');
+            const askStatus = document.getElementById('code-status');
+            wire('code-connect-btn', 'code-input', text => { askStatus.textContent = text; }, () => {
+                ask.close();
+                showToast(cloudError ? 'Der Code ist gespeichert. Abgeglichen wird, sobald die Verbindung steht.' : 'Verbunden. Du siehst jetzt die gemeinsame Statistik.');
+            });
+            document.getElementById('code-skip-btn').addEventListener('click', () => ask.close());
             document.getElementById('cloud-sync-btn').addEventListener('click', () => syncStats(true));
             document.getElementById('cloud-leave-btn').addEventListener('click', () => {
                 settings.close();
@@ -4977,6 +5011,21 @@ uniquePlayers.forEach(ensureLeague);
             document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cloudSoon(); });
             renderCloud();
             cloudSoon();
+            askForCode(ask);
+        }
+
+        // Beim Öffnen nach dem Gruppencode fragen, solange keiner hinterlegt ist. Ein laufendes Match geht vor.
+        function askForCode(ask) {
+            try {
+                if (loadCloud() || game || sessionStorage.getItem('darts_code_asked')) return;
+            } catch { return; }
+            const timer = setInterval(() => {
+                if (document.getElementById('start-scene')) return;
+                clearInterval(timer);
+                if (loadCloud() || game || document.querySelector('dialog[open]')) return;
+                sessionStorage.setItem('darts_code_asked', '1');
+                ask.showModal();
+            }, 100);
         }
 
         function statsFor(name) {
