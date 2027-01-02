@@ -4,7 +4,7 @@ url=serve(8995)
 P8=['Nico','Alex','Maximilian-Alexander','Lisa','Jo','Christina','Bernd','Ute']
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ims=[]
-    def shot(a): a.p.mouse.move(0,0); a.p.wait_for_timeout(250); a.p.screenshot(path='bilder/t.png'); ims.append(Image.open('bilder/t.png').convert('RGB').copy())
+    def shot(a): a.p.mouse.move(0,0); a.p.wait_for_timeout(250); a.p.screenshot(path='bilder/t_bullseye_jagd.png'); ims.append(Image.open('bilder/t_bullseye_jagd.png').convert('RGB').copy())
     def go(ps=None,w=390,h=844,**c):
         s=base_state(**c); s['players']=ps or s['players']; a=App(b,url,state=s,w=w,h=h); a.mode('bulljagd'); return a
     hit=lambda a,k:a.click(f'[data-bull-hit="{k}"]'); S=lambda a:[p['score'] for p in a.game()['players']]

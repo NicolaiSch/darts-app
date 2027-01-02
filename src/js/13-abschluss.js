@@ -48,7 +48,9 @@
                 const score = game.players.map(p => game.cfg.setsToWin > 1 ? num(p.sets) : num(game.matchLegs[p.name]));
                 state.ko.results[koKey(round, index)] = { winner: game.winner, score };
             }
+            keepMatch();
             saveMatchStats();
+            flushMatches();
             const fixtures = state.leagueSchedule.fixtures || [];
             if (game.cfg.leagueEnabled && fixtures.length && fixtures.every(f => f.completed)) {
                 settleTitle(state.leagueSchedule, leagueChampions(), 'leagues');

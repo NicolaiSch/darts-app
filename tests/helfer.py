@@ -95,3 +95,35 @@ def play_x01_leg(a, limit=60):
         g = a.game(); p = g['players'][g['activeIdx']]
         a.enter(100 if p['score'] > 140 else (p['score'] - 40 if p['score'] > 40 else 0))
     return a.vis('#winner-modal')
+
+# ----- Zufällig spielen, in jedem Modus -----
+X01 = ('301', '501', '701')
+SPECIAL = '''hit => [...document.querySelectorAll('#input-special-panel button')].filter(b => !b.disabled && !b.matches('[data-num], [data-num-clear], [data-special-ok], .cricket-dead button'))
+    .map(b => { b.dataset.t = Math.random().toString(36).slice(2); return b.dataset.t; })'''
+
+def turn(a, rnd):
+    """Ein Tipp wie von Hand; nutzt nur Knöpfe, die gerade erlaubt sind."""
+    p, g = a.p, a.game(); mode = g['cfg']['mode']; me = g['players'][g['activeIdx']]
+    if rnd.random() < .06 and p.is_enabled('#undo-btn'): return p.click('#undo-btn')
+    if mode in X01:
+        if a.vis('#checkout-bar [data-co]') and rnd.random() < .6: return p.locator('#checkout-bar [data-co]').last.click()
+        return a.enter(rnd.choice([0, 26, 45, 60, 85, 100, 140, 180]))
+    if mode == 'elim':
+        if len(g['turnDarts']) >= 3 or (g['turnDarts'] and rnd.random() < .1): return a.click('#darts-ok-btn')
+        rest = 301 - me['score']
+        return a.click(f'#darts-keys [data-dart-val="{rest}"]') if rest <= 20 and rnd.random() < .7 else a.click(f'[data-dart-mult="3"][data-dart-val="{rnd.choice([20, 19, 17, 5])}"]')
+    if mode == 'challenger' or a.vis('[data-halfit-numpad-ok]'):
+        for d in str(rnd.choice([26, 60, 60, 100, 140]) if mode == 'challenger' else rnd.choice([0, 6, 12, 60])): a.click(f'#input-special-panel [data-num="{d}"]')
+        return a.click('#input-special-panel [data-challenge-ok]' if mode == 'challenger' else '#input-special-panel [data-halfit-numpad-ok]')
+    keys = p.evaluate(SPECIAL)
+    if a.vis('#input-special-panel [data-special-ok]') and p.is_enabled('#input-special-panel [data-special-ok]') and (not keys or rnd.random() < .12): return a.special_ok()
+    if mode == 'chaos': p.wait_for_timeout(720)
+    if keys: p.click(f'[data-t="{rnd.choice(keys)}"]', timeout=3000)
+    else: a.special_ok()
+
+# Gibt Tests Zugriff auf Funktionen der App, die Seite selbst bleibt unverändert
+def open_up(ctx, names):
+    html = pathlib.Path(ROOT, 'index.html').read_text(encoding='utf-8')
+    cut = html.rindex('})();')
+    page = html[:cut] + 'window.T = {' + ', '.join(f'{n}: (...a) => {n}(...a)' for n in names.split()) + ', get game() { return game; }, get state() { return state; }};\n' + html[cut:]
+    ctx.route('**/index.html*', lambda r: r.fulfill(body=page, content_type='text/html; charset=utf-8'))

@@ -6,7 +6,8 @@
 
         function saveMatchStats() {
             const mode = game.cfg.mode;
-            const now = Date.now();
+            // Gleiche Zeit wie im gespeicherten Match, daran erkennt das Profil zusammengehörige Legs
+            const now = game.endedAt || Date.now();
             game.players.forEach(p => {
                 if (p.bot || isGuest(p.name)) return;
                 const a = statsFor(p.name);
@@ -69,6 +70,7 @@
             p.setPoints += rest;
             p.legDarts += d;
             p.setDarts += d;
+            logVisit([sum, game.turnDarts.length + d]);
             recordTurn(p, sum, game.turnDarts.length + d, true);
             awardLegWin(game.activeIdx);
             renderMatch();

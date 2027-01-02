@@ -1063,3 +1063,79 @@
         .value-bars strong { min-width:3rem; text-align:right; color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
         .bar-detail { min-height:2.4em; font-size:.8rem; line-height:1.2; color:var(--muted); }
         .avg-chart .mean-line { stroke:var(--muted); stroke-width:1; stroke-dasharray:3 4; }
+        /* Profil: Reiter, Verlauf, Matches und Vergleich */
+        :root { --high1:#1d5a96; --high2:#0a84ff; --high3:#7fc1ff; --high4:#f5f5f7; }
+        :root[data-theme="light"] { --high1:#7db8f7; --high2:#3d97f2; --high3:#0a5fbd; --high4:#06294f; }
+        .profile-tabs { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.2rem; padding:.2rem; border-radius:.9rem; background:var(--fill); }
+        .profile-tabs button { min-height:2.75rem; border-radius:.75rem; color:var(--soft); font-size:.875rem; font-weight:600; }
+        .profile-tabs button[aria-pressed="true"] { background:var(--fill3); color:var(--ink); }
+        :root[data-theme="light"] .profile-tabs button[aria-pressed="true"] { background:#fff; }
+        .filter-block > p { margin-bottom:.35rem; font-size:.8rem; font-weight:600; color:var(--muted); }
+        .info-note { padding:.7rem .9rem; border-radius:.875rem; background:var(--fill); color:var(--soft); font-size:.85rem; line-height:1.45; }
+        .trend-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+        .trend-head strong { font-size:1.5rem; line-height:1.1; font-weight:700; color:var(--ink); }
+        .trend-card .avg-chart { min-height:190px; }
+        .trend-card .avg-chart.empty { min-height:0; }
+        .trend-note { font-size:.8rem; line-height:1.4; color:var(--muted); }
+        .avg-chart .faint-dot { fill:var(--faint); opacity:.55; }
+        .fill-h100 { fill:var(--high1); background:var(--high1); } .fill-h140 { fill:var(--high2); background:var(--high2); }
+        .fill-h171 { fill:var(--high3); background:var(--high3); } .fill-h180 { fill:var(--high4); background:var(--high4); }
+        .trend-legend { display:flex; flex-wrap:wrap; gap:.35rem 1rem; font-size:.8rem; color:var(--soft); }
+        .trend-legend li { display:flex; align-items:center; gap:.4rem; }
+        .trend-legend i { width:.7rem; height:.7rem; border-radius:.2rem; }
+        .trend-legend b { color:var(--ink); font-variant-numeric:tabular-nums; }
+        .record-list { margin:0 -.5rem; }
+        .record-list :is(button, div) { display:grid; grid-template-columns:1fr auto .8rem; align-items:center; gap:.7rem; width:100%; min-height:3.25rem; padding:.35rem .5rem; text-align:left; border-radius:.7rem; font-size:.9rem; color:var(--soft); }
+        .record-list small, .match-main small { display:block; font-size:.75rem; font-weight:500; color:var(--muted); }
+        .record-list strong { font-size:1.1rem; font-weight:700; color:var(--ink); }
+        .record-list i, .match-list i { color:var(--faint); font-style:normal; font-size:1.3rem; line-height:1; }
+        .record-list li + li, .match-list li + li { border-top:1px solid var(--line); }
+        .match-list { overflow:hidden; border-radius:1.1rem; background:var(--card); }
+        .match-list button { display:grid; grid-template-columns:2rem minmax(0, 1fr) auto .8rem; align-items:center; gap:.75rem; width:100%; min-height:4rem; padding:.6rem .9rem; text-align:left; }
+        .match-mark { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--fill); color:var(--muted); font-size:.85rem; font-weight:700; }
+        .match-mark.won { background:#0071e3; color:#fff; }
+        .match-main b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.95rem; font-weight:600; color:var(--ink); }
+        .match-list strong { font-size:1.15rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+        .wide-btn { width:100%; min-height:2.9rem; border-radius:.9rem; background:var(--fill); color:var(--ink); font-size:.9rem; font-weight:600; }
+        .back-link { min-height:2.75rem; padding-right:1rem; color:var(--link); font-size:.95rem; font-weight:600; }
+        .result-list li { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.3rem 0; font-size:1.2rem; font-weight:600; color:var(--muted); }
+        .result-list li span { min-width:0; overflow-wrap:anywhere; }
+        .result-list li.winner { color:var(--ink); }
+        .result-list strong { font-size:2rem; line-height:1.15; font-weight:700; font-variant-numeric:tabular-nums; }
+        .result-list small { margin-left:.6rem; padding:.15rem .5rem; border-radius:99px; background:#0071e3; color:#fff; font-size:.7rem; font-weight:600; vertical-align:middle; }
+        .fact-list { border-radius:1.1rem; background:var(--card); padding:.2rem 1rem; font-size:.875rem; }
+        .fact-list div { display:flex; justify-content:space-between; gap:1.5rem; padding:.6rem 0; }
+        .fact-list div + div { border-top:1px solid var(--line); }
+        .fact-list dt { flex:none; color:var(--muted); }
+        .fact-list dd { margin:0; text-align:right; color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+        .duel-table { font-size:.85rem; }
+        .duel-table th:first-child { font-weight:500; }
+        .leg-row { display:flex; gap:.4rem; overflow-x:auto; scrollbar-width:none; }
+        .leg-row::-webkit-scrollbar { display:none; }
+        .leg-row button { flex:none; min-width:4.25rem; max-width:7rem; min-height:3.1rem; padding:.3rem .8rem; border-radius:.9rem; background:var(--fill); color:var(--ink); }
+        .leg-row b { display:block; font-size:.85rem; font-weight:600; }
+        .leg-row small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.7rem; color:var(--muted); }
+        .leg-row button[aria-pressed="true"] { background:#0071e3; color:#fff; }
+        .leg-row button[aria-pressed="true"] small { color:#fff; }
+        .visit-table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; }
+        .visit-table :is(th, td) { padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; color:var(--soft); }
+        .visit-table th:first-child { width:2.6rem; padding-left:0; color:var(--muted); font-weight:500; font-size:.8rem; }
+        .visit-table th small { display:block; max-width:6rem; font-size:.7rem; line-height:1.2; }
+        .visit-table thead th { border-bottom:0; color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+        .visit-table td { min-width:5.4rem; }
+        .visit-table td:first-child { min-width:0; }
+        .visit-table td span { display:flex; justify-content:space-between; gap:.6rem; white-space:nowrap; }
+        .visit-table td b { font-weight:600; color:var(--ink); }
+        .visit-table td em { font-style:normal; color:var(--muted); }
+        .visit-table td small { display:block; font-size:.7rem; line-height:1.3; color:var(--muted); }
+        .visit-table .legend-row td, .visit-table .legend-row b { padding-top:0; color:var(--muted); font-size:.7rem; font-weight:500; }
+        .visit-table :is(.high, .top, .finish) b { color:var(--link); }
+        .visit-table .bust b { color:var(--red); }
+        .versus-head, .versus-table [role="row"] { display:grid; grid-template-columns:minmax(0, 1fr) minmax(5.5rem, .9fr) minmax(0, 1fr); align-items:center; gap:.5rem; padding:.6rem 0; text-align:center; }
+        .versus-table [role="row"] + [role="row"] { border-top:1px solid var(--line); }
+        .versus-head b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1rem; font-weight:700; color:var(--ink); }
+        .versus-table [role="rowheader"] { font-size:.8rem; line-height:1.25; color:var(--muted); }
+        .versus-table strong { display:block; font-size:1.25rem; line-height:1.2; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+        .versus-table small { display:block; font-size:.7rem; line-height:1.3; color:var(--muted); }
+        .versus-table .lead strong { color:var(--link); font-weight:700; }
+        .versus-table .few strong { color:var(--faint); font-weight:500; }

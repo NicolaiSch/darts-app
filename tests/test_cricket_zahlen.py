@@ -3,7 +3,7 @@ from PIL import Image
 url=serve(8991)
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ims=[]
-    def shot(a): a.p.mouse.move(0,0); a.p.wait_for_timeout(250); a.p.screenshot(path='bilder/t.png'); ims.append(Image.open('bilder/t.png').convert('RGB').copy())
+    def shot(a): a.p.mouse.move(0,0); a.p.wait_for_timeout(250); a.p.screenshot(path='bilder/t_cricket_zahlen.png'); ims.append(Image.open('bilder/t_cricket_zahlen.png').convert('RGB').copy())
     F=lambda a:a.game()['cfg']['cricketFields']
     a=App(b,url,state=base_state(),w=390,h=844); a.mode('cricket'); check('Standard',a.p.input_value('#cfg-cricket-numbers')=='standard' and not a.vis('#cfg-cricket-pick')); a.click('#start-match-btn'); check('Standardzahlen',F(a)==[15,16,17,18,19,20,25]); a.click('#match-exit-btn'); a.click('#confirm-leave-btn')
     a.mode('cricket'); a.p.select_option('#cfg-cricket-numbers','random'); check('Zufall Hinweis',a.vis('#cricket-pick-text') and a.p.locator('[data-cricket-pick]').count()==0 and '7 zufällige' in a.text('#setup-summary')); a.p.evaluate("document.getElementById('cfg-cricket-pick').scrollIntoView({block:'center'})"); shot(a)

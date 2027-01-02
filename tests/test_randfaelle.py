@@ -5,7 +5,7 @@ url=serve(8981)
 P8=['Nico','Alex','Maximilian-Alexander','Lisa','Jo','Christina','Bernd','Ute']
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ims=[]
-    def shot(a): a.p.wait_for_timeout(200); a.p.screenshot(path='bilder/t.png'); ims.append(Image.open('bilder/t.png').convert('RGB').copy())
+    def shot(a): a.p.wait_for_timeout(200); a.p.screenshot(path='bilder/t_randfaelle.png'); ims.append(Image.open('bilder/t_randfaelle.png').convert('RGB').copy())
     def go(m,ps=None,w=390,h=844,**c):
         s=base_state(**c); s['players']=ps or s['players']; a=App(b,url,state=s,w=w,h=h); a.mode(m); a.click('#start-match-btn'); return a
     G=lambda a:a.game()

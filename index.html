@@ -1088,6 +1088,82 @@
         .value-bars strong { min-width:3rem; text-align:right; color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
         .bar-detail { min-height:2.4em; font-size:.8rem; line-height:1.2; color:var(--muted); }
         .avg-chart .mean-line { stroke:var(--muted); stroke-width:1; stroke-dasharray:3 4; }
+        /* Profil: Reiter, Verlauf, Matches und Vergleich */
+        :root { --high1:#1d5a96; --high2:#0a84ff; --high3:#7fc1ff; --high4:#f5f5f7; }
+        :root[data-theme="light"] { --high1:#7db8f7; --high2:#3d97f2; --high3:#0a5fbd; --high4:#06294f; }
+        .profile-tabs { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.2rem; padding:.2rem; border-radius:.9rem; background:var(--fill); }
+        .profile-tabs button { min-height:2.75rem; border-radius:.75rem; color:var(--soft); font-size:.875rem; font-weight:600; }
+        .profile-tabs button[aria-pressed="true"] { background:var(--fill3); color:var(--ink); }
+        :root[data-theme="light"] .profile-tabs button[aria-pressed="true"] { background:#fff; }
+        .filter-block > p { margin-bottom:.35rem; font-size:.8rem; font-weight:600; color:var(--muted); }
+        .info-note { padding:.7rem .9rem; border-radius:.875rem; background:var(--fill); color:var(--soft); font-size:.85rem; line-height:1.45; }
+        .trend-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+        .trend-head strong { font-size:1.5rem; line-height:1.1; font-weight:700; color:var(--ink); }
+        .trend-card .avg-chart { min-height:190px; }
+        .trend-card .avg-chart.empty { min-height:0; }
+        .trend-note { font-size:.8rem; line-height:1.4; color:var(--muted); }
+        .avg-chart .faint-dot { fill:var(--faint); opacity:.55; }
+        .fill-h100 { fill:var(--high1); background:var(--high1); } .fill-h140 { fill:var(--high2); background:var(--high2); }
+        .fill-h171 { fill:var(--high3); background:var(--high3); } .fill-h180 { fill:var(--high4); background:var(--high4); }
+        .trend-legend { display:flex; flex-wrap:wrap; gap:.35rem 1rem; font-size:.8rem; color:var(--soft); }
+        .trend-legend li { display:flex; align-items:center; gap:.4rem; }
+        .trend-legend i { width:.7rem; height:.7rem; border-radius:.2rem; }
+        .trend-legend b { color:var(--ink); font-variant-numeric:tabular-nums; }
+        .record-list { margin:0 -.5rem; }
+        .record-list :is(button, div) { display:grid; grid-template-columns:1fr auto .8rem; align-items:center; gap:.7rem; width:100%; min-height:3.25rem; padding:.35rem .5rem; text-align:left; border-radius:.7rem; font-size:.9rem; color:var(--soft); }
+        .record-list small, .match-main small { display:block; font-size:.75rem; font-weight:500; color:var(--muted); }
+        .record-list strong { font-size:1.1rem; font-weight:700; color:var(--ink); }
+        .record-list i, .match-list i { color:var(--faint); font-style:normal; font-size:1.3rem; line-height:1; }
+        .record-list li + li, .match-list li + li { border-top:1px solid var(--line); }
+        .match-list { overflow:hidden; border-radius:1.1rem; background:var(--card); }
+        .match-list button { display:grid; grid-template-columns:2rem minmax(0, 1fr) auto .8rem; align-items:center; gap:.75rem; width:100%; min-height:4rem; padding:.6rem .9rem; text-align:left; }
+        .match-mark { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--fill); color:var(--muted); font-size:.85rem; font-weight:700; }
+        .match-mark.won { background:#0071e3; color:#fff; }
+        .match-main b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.95rem; font-weight:600; color:var(--ink); }
+        .match-list strong { font-size:1.15rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+        .wide-btn { width:100%; min-height:2.9rem; border-radius:.9rem; background:var(--fill); color:var(--ink); font-size:.9rem; font-weight:600; }
+        .back-link { min-height:2.75rem; padding-right:1rem; color:var(--link); font-size:.95rem; font-weight:600; }
+        .result-list li { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.3rem 0; font-size:1.2rem; font-weight:600; color:var(--muted); }
+        .result-list li span { min-width:0; overflow-wrap:anywhere; }
+        .result-list li.winner { color:var(--ink); }
+        .result-list strong { font-size:2rem; line-height:1.15; font-weight:700; font-variant-numeric:tabular-nums; }
+        .result-list small { margin-left:.6rem; padding:.15rem .5rem; border-radius:99px; background:#0071e3; color:#fff; font-size:.7rem; font-weight:600; vertical-align:middle; }
+        .fact-list { border-radius:1.1rem; background:var(--card); padding:.2rem 1rem; font-size:.875rem; }
+        .fact-list div { display:flex; justify-content:space-between; gap:1.5rem; padding:.6rem 0; }
+        .fact-list div + div { border-top:1px solid var(--line); }
+        .fact-list dt { flex:none; color:var(--muted); }
+        .fact-list dd { margin:0; text-align:right; color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+        .duel-table { font-size:.85rem; }
+        .duel-table th:first-child { font-weight:500; }
+        .leg-row { display:flex; gap:.4rem; overflow-x:auto; scrollbar-width:none; }
+        .leg-row::-webkit-scrollbar { display:none; }
+        .leg-row button { flex:none; min-width:4.25rem; max-width:7rem; min-height:3.1rem; padding:.3rem .8rem; border-radius:.9rem; background:var(--fill); color:var(--ink); }
+        .leg-row b { display:block; font-size:.85rem; font-weight:600; }
+        .leg-row small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.7rem; color:var(--muted); }
+        .leg-row button[aria-pressed="true"] { background:#0071e3; color:#fff; }
+        .leg-row button[aria-pressed="true"] small { color:#fff; }
+        .visit-table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; }
+        .visit-table :is(th, td) { padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; color:var(--soft); }
+        .visit-table th:first-child { width:2.6rem; padding-left:0; color:var(--muted); font-weight:500; font-size:.8rem; }
+        .visit-table th small { display:block; max-width:6rem; font-size:.7rem; line-height:1.2; }
+        .visit-table thead th { border-bottom:0; color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+        .visit-table td { min-width:5.4rem; }
+        .visit-table td:first-child { min-width:0; }
+        .visit-table td span { display:flex; justify-content:space-between; gap:.6rem; white-space:nowrap; }
+        .visit-table td b { font-weight:600; color:var(--ink); }
+        .visit-table td em { font-style:normal; color:var(--muted); }
+        .visit-table td small { display:block; font-size:.7rem; line-height:1.3; color:var(--muted); }
+        .visit-table .legend-row td, .visit-table .legend-row b { padding-top:0; color:var(--muted); font-size:.7rem; font-weight:500; }
+        .visit-table :is(.high, .top, .finish) b { color:var(--link); }
+        .visit-table .bust b { color:var(--red); }
+        .versus-head, .versus-table [role="row"] { display:grid; grid-template-columns:minmax(0, 1fr) minmax(5.5rem, .9fr) minmax(0, 1fr); align-items:center; gap:.5rem; padding:.6rem 0; text-align:center; }
+        .versus-table [role="row"] + [role="row"] { border-top:1px solid var(--line); }
+        .versus-head b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1rem; font-weight:700; color:var(--ink); }
+        .versus-table [role="rowheader"] { font-size:.8rem; line-height:1.25; color:var(--muted); }
+        .versus-table strong { display:block; font-size:1.25rem; line-height:1.2; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+        .versus-table small { display:block; font-size:.7rem; line-height:1.3; color:var(--muted); }
+        .versus-table .lead strong { color:var(--link); font-weight:700; }
+        .versus-table .few strong { color:var(--faint); font-weight:500; }
     </style>
     <style id="tailwind">
 @layer properties;
@@ -3344,7 +3420,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
     </div>
     <script>
     (() => {
-        const APP_VERSION = '3.3.2';
+        const APP_VERSION = '3.4.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         // Aufgaben: [Titel, Aufgabe, geschafft wenn …]. Neue Aufgaben nur hinten anfügen, laufende Matches merken sich die Nummer.
         const CHAOS_TASKS = [
@@ -3718,6 +3794,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
             const winner = game && game.finished && !open && currentView === 'match' && game.players.find(p => p.name === game.winner);
             if (winner) showWinnerModal(winner);
             syncing = false;
+            loadMatches();
         }
 
         function parseBackup(payload) {
@@ -3805,6 +3882,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 },
                 activeGame: data.activeGame || null,
                 activeUndoStack: undoHistory.slice(-60),
+                unsaved: [],
                 activeNumpadBuffer: buffer
             };
         }
@@ -3812,6 +3890,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
         async function exportBackup() {
             const backupData = {
                 ...state,
+                unsaved: [],
                 activeGame: game,
                 activeUndoStack: undoStack.slice(-60),
                 activeNumpadBuffer: numpadBuffer
@@ -3820,7 +3899,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                 schemaVersion: 1,
                 appVersion: APP_VERSION,
                 exportedAt: new Date().toISOString(),
-                data: backupData
+                data: backupData,
+                matches: allMatches()
             };
             const fileName = `darts-by-nico-backup-${new Date().toISOString().slice(0, 10)}.json`;
             const file = new File([JSON.stringify(payload, null, 2)], fileName, { type: 'application/json' });
@@ -3848,11 +3928,13 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 
         async function importBackupFile(file) {
             try {
-                if (file.size > 5 * 1024 * 1024) {
-                    throw new Error('Die Sicherungsdatei ist größer als 5 MB.');
+                if (file.size > 30 * 1024 * 1024) {
+                    throw new Error('Die Sicherungsdatei ist größer als 30 MB.');
                 }
                 const text = await file.text();
-                const backup = parseBackup(JSON.parse(text));
+                const payload = JSON.parse(text);
+                const backup = parseBackup(payload);
+                const saved = (Array.isArray(payload.matches) ? payload.matches : []).map(cleanMatch).filter(Boolean);
                 requestConfirmation(
                     'Sicherung importieren?',
                     `Die aktuellen Spieler-, Liga- und Matchdaten werden durch die Daten aus der Datei ersetzt.${loadCloud() ? ' Die gemeinsame Statistik bleibt unverändert.' : ''}`,
@@ -3864,6 +3946,8 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                             backup.stats = state.stats;
                             saveCloud(cloud);
                         }
+                        // Matches kommen nur dazu, die Nummer verhindert doppelte. Noch nicht abgelegte bleiben erhalten.
+                        backup.unsaved = [...(state.unsaved || []), ...saved.map(m => ({ scope: '', m }))];
                         state = backup;
                         game = null;
                         undoStack = [];
@@ -3871,6 +3955,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
                         activeLeagueFixtureId = null;
                         if (!restoreActiveGame(false)) showView('setup');
                         saveState();
+                        flushMatches();
                         showToast(game ? 'Sicherung importiert und Match wiederhergestellt.' : 'Sicherung importiert.');
                         const focusId = game ? (game.finished ? 'winner-ok-btn' : 'undo-btn') : 'start-match-btn';
                         document.getElementById(focusId).focus();
@@ -4527,6 +4612,7 @@ uniquePlayers.forEach(ensureLeague);
                 chaosTasks: cfg.mode === 'chaos' ? drawChaosTasks() : null,
                 challenge: null,
                 bonusTask: null,
+                ...newMatchLog(),
                 ...extra
             };
             game.players.forEach(p => {
@@ -4608,7 +4694,8 @@ uniquePlayers.forEach(ensureLeague);
 
         function pushUndo() {
             if (!game) return;
-            undoStack.push(JSON.stringify({ game, numpadBuffer }));
+            // Die Aufnahmen wachsen nur an: Für „Zurück“ reicht es, ihre Anzahl zu merken
+            undoStack.push(JSON.stringify({ game: { ...game, log: undefined }, numpadBuffer, ...(game.log ? { cut: game.log.length } : {}) }));
             if (undoStack.length > 60) undoStack.shift();
         }
 
@@ -4616,10 +4703,12 @@ uniquePlayers.forEach(ensureLeague);
             if (!undoStack.length) return;
             stopCues();
             dartMult = 1;
+            const log = game.log;
             let snap;
             do { snap = JSON.parse(undoStack.pop()); } while (undoStack.length && snap.game.players[snap.game.activeIdx].bot);
             const style = game.cfg.inputStyle;
             game = snap.game;
+            if (log && snap.cut !== undefined) game.log = log.slice(0, snap.cut);
             numpadBuffer = snap.numpadBuffer || '';
             if (isX01Mode() && game.cfg.inputStyle !== style) switchInput(style);
             renderMatch();
@@ -4923,7 +5012,7 @@ uniquePlayers.forEach(ensureLeague);
                     do {
                         run.again = false;
                         // Bei zwei offenen Fenstern gleicht immer nur eines ab
-                        cloudError = navigator.locks ? await navigator.locks.request(CLOUD_KEY, () => syncOnce(force)) : await syncOnce(force);
+                        cloudError = navigator.locks ? await navigator.locks.request(CLOUD_KEY, () => syncAll(force)) : await syncAll(force);
                     } while (run.again && !cloudError);
                 } catch {
                     cloudError = 'offline';
@@ -4937,6 +5026,9 @@ uniquePlayers.forEach(ensureLeague);
             renderCloud();
             return run.promise;
         }
+
+        // Erst die Statistik, dann die gespeicherten Matches
+        const syncAll = async force => await syncOnce(force) || await syncMatches(force);
 
         async function syncOnce(force) {
             let c = loadCloud();
@@ -4981,6 +5073,7 @@ uniquePlayers.forEach(ensureLeague);
             cloudPulledAt = Date.now();
             if (JSON.stringify([state.stats, state.roster, state.players]) !== before.text) {
                 saveState();
+                matchesPulledAt = 0;
                 refreshShared();
             }
             return c.purge ? purgeRemoved(code, docs) : '';
@@ -5054,6 +5147,7 @@ uniquePlayers.forEach(ensureLeague);
             state.stats = {};
             names.forEach(name => statsFor(name));
             saveState();
+            await loadMatches();
             refreshShared();
             await syncStats(true);
             return '';
@@ -5064,7 +5158,9 @@ uniquePlayers.forEach(ensureLeague);
             if (!c) return;
             clearTimeout(cloudTimer);
             state.stats = cleanStats(c.local);
+            dropMatches(c.code);
             saveCloud(null);
+            loadMatches();
             cloudError = '';
             saveState();
             refreshShared();
@@ -5101,7 +5197,7 @@ uniquePlayers.forEach(ensureLeague);
             document.getElementById('cloud-off').classList.toggle('hidden', Boolean(c));
             document.getElementById('cloud-on').classList.toggle('hidden', !c);
             const status = document.getElementById('cloud-status');
-            const waiting = c && Boolean(c.inflight || pendingChanges(c.base));
+            const waiting = c && Boolean(c.inflight || pendingChanges(c.base) || matchesWaiting());
             const at = c && c.at ? new Date(c.at).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
             status.textContent = message || (!c ? '' : cloudBusy ? 'Wird abgeglichen …'
                 : cloudError ? `${cloudError === 'offline' ? 'Gerade keine Verbindung.' : cloudError}${waiting ? ' Neue Ergebnisse sind gespeichert und werden nachgereicht.' : ''}`
@@ -5139,7 +5235,7 @@ uniquePlayers.forEach(ensureLeague);
             document.getElementById('cloud-leave-btn').addEventListener('click', () => {
                 settings.close();
                 const c = loadCloud();
-                const waiting = c && (c.inflight || pendingChanges(c.base));
+                const waiting = c && (c.inflight || pendingChanges(c.base) || matchesWaiting());
                 requestConfirmation('Verbindung trennen?', `Dieses Handy zeigt dann wieder seine eigene Statistik. Die gemeinsame bleibt für die anderen erhalten.${waiting ? ' Achtung: Noch nicht übertragene Ergebnisse gehen verloren.' : ''}`, 'Trennen', disconnectCloud);
             });
             // In Auswahl und Profil regelmäßig nachsehen, damit neue Spieler anderer Handys von selbst erscheinen.
@@ -5183,7 +5279,8 @@ uniquePlayers.forEach(ensureLeague);
 
         function saveMatchStats() {
             const mode = game.cfg.mode;
-            const now = Date.now();
+            // Gleiche Zeit wie im gespeicherten Match, daran erkennt das Profil zusammengehörige Legs
+            const now = game.endedAt || Date.now();
             game.players.forEach(p => {
                 if (p.bot || isGuest(p.name)) return;
                 const a = statsFor(p.name);
@@ -5246,6 +5343,7 @@ uniquePlayers.forEach(ensureLeague);
             p.setPoints += rest;
             p.legDarts += d;
             p.setDarts += d;
+            logVisit([sum, game.turnDarts.length + d]);
             recordTurn(p, sum, game.turnDarts.length + d, true);
             awardLegWin(game.activeIdx);
             renderMatch();
@@ -5377,12 +5475,619 @@ uniquePlayers.forEach(ensureLeague);
         // ----- Spielerprofil -----
         function openProfile(name) {
             if (name) profileName = name;
+            matchOpen = null;
+            loadMatches();
             showView('profile');
             window.scrollTo(0, 0);
         }
 
         const formatDate = time => num(time) ? new Date(num(time)).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '–';
 
+
+        // ===== Gespeicherte Matches =====
+        // Ein Match ist nur die Liste seiner Aufnahmen. Punktestände, Sieger und Durchschnitte rechnet 10b daraus nach.
+        // { v, id, e: Ende, dur: Sekunden, g: Spiel, c: Regeln, p: [Namen], k: Liga oder Turnier, l: [Legs] }
+        // Leg: { s: Platz des Beginners, v: Aufnahmen, w: Platz des Siegers (nicht bei X01), t: Chaos-Aufgaben }
+        // Aufnahme: [Platz, …]. X01: [Platz, Punkte, Darts falls nicht 3], überworfen als negative Zahl, einzeln eingegebene Pfeile als „T20“.
+
+        // ----- Mitschreiben während des Matches -----
+        const LONG_BREAK = 10 * 60000;
+        const newMatchId = () => `${Date.now().toString(36)}-${Array.from(crypto.getRandomValues(new Uint8Array(6)), n => (n % 36).toString(36)).join('')}`;
+        const newMatchLog = () => ({ id: newMatchId(), startedAt: Date.now(), lastAt: Date.now(), log: [{ s: 0 }] });
+        const dartCode = label => label === '25' ? 'S25' : label === 'Bull' ? 'D25' : label;
+        const BULL_KEYS = Object.keys(BULL_HITS);
+
+        // Nach einer langen Pause sagt die Zeit nichts mehr über die Spieldauer
+        function logTime() {
+            const now = Date.now();
+            if (!(now >= game.lastAt && now - game.lastAt <= LONG_BREAK)) game.paused = true;
+            game.lastAt = now;
+        }
+
+        function logVisit(codes) {
+            if (!game.log) return;
+            logTime();
+            game.log.push([game.activeIdx, ...codes]);
+        }
+
+        // Alle Spiele außer X01: geworfene Pfeile stehen in game.turnDarts
+        const TURN_CODE = {
+            elim: d => d.c || dartCode(d.label),
+            cricket: d => `${'SDT'[d.pts - 1]}${d.label.startsWith('Bull') ? 25 : parseInt(d.label, 10)}`,
+            shanghai: d => parseInt(d.label, 10) || 0,
+            killer: d => d.c,
+            catch40: d => parseInt(d.label, 10) || 0,
+            bulljagd: d => BULL_KEYS.findIndex(k => BULL_HITS[k].short === d.label)
+        };
+        function logTurn(always = false) {
+            if (!game.log || isX01Mode() || game.turnLogged || !(always || game.turnDarts.length)) return;
+            logVisit(game.turnDarts.flatMap(TURN_CODE[game.cfg.mode] || (d => d.pts)));
+            game.turnLogged = true;
+        }
+
+        function logLegStart() {
+            game.turnLogged = false;
+            game.log?.push({ s: game.legStarter || 0 });
+        }
+
+        const logLegEnd = winnerIdx => game.log?.push({ w: winnerIdx, ...(game.cfg.mode === 'chaos' ? { t: game.chaosTasks } : {}) });
+
+        // Nur was vom Üblichen abweicht oder zum Nachrechnen nötig ist
+        function matchRules(cfg) {
+            const rules = { sets: cfg.setsToWin, legs: cfg.legsPerSet };
+            const mode = cfg.mode;
+            if (X01.includes(mode)) {
+                rules.out = cfg.x01Out === 'double' ? 'double' : 'single';
+                if (cfg.x01In === 'double') rules.in = 'double';
+                if (game.players.some(p => p.start !== Number(mode))) rules.starts = game.players.map(p => p.start);
+                if (game.players.some(p => p.bot)) rules.bot = game.players.find(p => p.bot).bot;
+            }
+            if (mode === 'cricket') Object.assign(rules, { marks: Number(cfg.cricketMarks) || 3, fields: cricketFields(cfg) });
+            if (mode === 'bulljagd') rules.target = bullTarget();
+            if (mode === 'chaos') rules.rounds = cfg.chaosRounds;
+            if (mode === 'challenger') rules.limit = challengerLimit();
+            if (mode === 'killer') rules.nums = game.players.map(p => p.killerNum);
+            return rules;
+        }
+
+        // Aus dem Mitschrieb werden Legs; abgebrochene fallen weg
+        function loggedLegs() {
+            const legs = [];
+            let leg = null;
+            game.log.forEach(x => {
+                if (Array.isArray(x)) leg?.v.push(x);
+                else if (x.s !== undefined) leg = { ...(x.s ? { s: x.s } : {}), v: [] };
+                else if (x.w !== undefined && leg) {
+                    if (!isX01Mode()) leg.w = x.w;
+                    if (x.t) leg.t = x.t.slice(0, Math.max(...game.players.map((_, i) => leg.v.filter(v => v[0] === i).length)));
+                    legs.push(leg);
+                    leg = null;
+                }
+            });
+            return legs;
+        }
+
+        // Gäste bleiben auf diesem Handy: im Match stehen sie nur als „Gast“, „Gast 2“ …
+        function keepMatch() {
+            if (!game.log || game.players.every(p => p.bot || withoutStats(p.name))) return;
+            let guests = 0;
+            const names = game.players.map(p => !isGuest(p.name) ? statsKey(p.name) : ++guests > 1 ? `${GUEST_NAME} ${guests}` : GUEST_NAME);
+            const seconds = Math.round((game.endedAt - game.startedAt) / 1000);
+            const m = {
+                v: 1, id: game.id, e: game.endedAt, ...(!game.paused && seconds > 0 ? { dur: seconds } : {}), g: game.cfg.mode,
+                c: matchRules(game.cfg), p: names, ...(game.ko ? { k: 'ko' } : game.cfg.leagueEnabled ? { k: 'liga' } : {}), l: loggedLegs()
+            };
+            // Liegt bis zum Ablegen im Archiv zusammen mit der Statistik im Spielstand, so geht beim Schließen nichts verloren
+            state.unsaved = [...(state.unsaved || []), { scope: matchScope(), m }];
+        }
+
+        // Aus Datenbank und Sicherung nur übernehmen, was sich sicher nachrechnen lässt
+        function cleanMatch(raw) {
+            try {
+                if (!raw || typeof raw !== 'object' || raw.v !== 1 || !/^[a-z0-9]{6,12}-[a-z0-9]{4,12}$/.test(raw.id)) return null;
+                if (!Number.isFinite(raw.e) || raw.e < 1e12 || raw.e > 1e14 || !(X01.includes(raw.g) || MODE_IDS.includes(raw.g) && raw.g !== 'x01')) return null;
+                const names = raw.p, seat = i => Number.isInteger(i) && i >= 0 && i < names.length;
+                if (!Array.isArray(names) || !names.length || names.length > 64 || !names.every(n => typeof n === 'string' && n.trim() && n.length <= 80)) return null;
+                const c = raw.c || {}, small = v => Number.isInteger(v) && v >= 0 && v <= 1001;
+                const rules = { sets: clampCount(c.sets), legs: clampCount(c.legs) };
+                if (X01.includes(raw.g)) rules.out = c.out === 'double' ? 'double' : 'single';
+                if (c.in === 'double') rules.in = 'double';
+                ['bot', 'marks', 'target', 'rounds', 'limit'].forEach(k => { if (small(c[k])) rules[k] = c[k]; });
+                ['starts', 'nums', 'fields'].forEach(k => { if (Array.isArray(c[k]) && c[k].every(small) && c[k].length === (k === 'fields' ? 7 : names.length)) rules[k] = [...c[k]]; });
+                const code = v => Number.isInteger(v) && Math.abs(v) <= 1001 || typeof v === 'string' && /^([SDT]\d{1,2}|[asm])$/.test(v);
+                if (!Array.isArray(raw.l) || !raw.l.length || raw.l.length > 900) return null;
+                const legs = raw.l.map(leg => {
+                    if (!Array.isArray(leg.v) || !leg.v.every(v => Array.isArray(v) && v.length <= 4 && seat(v[0]) && v.slice(1).every(code))) throw new Error();
+                    if (leg.s !== undefined && !seat(leg.s) || leg.w !== undefined && !seat(leg.w)) throw new Error();
+                    return { ...(leg.s ? { s: leg.s } : {}), v: leg.v, ...(leg.w !== undefined ? { w: leg.w } : {}), ...(Array.isArray(leg.t) ? { t: leg.t.filter(t => CHAOS_TASKS[t]) } : {}) };
+                });
+                const m = { v: 1, id: raw.id, e: raw.e, ...(Number.isInteger(raw.dur) && raw.dur > 0 ? { dur: raw.dur } : {}), g: raw.g, c: rules, p: names.map(n => n.trim()), ...(['ko', 'liga'].includes(raw.k) ? { k: raw.k } : {}), l: legs };
+                return replayMatch(m).winner === null ? null : m;
+            } catch { return null; }
+        }
+
+        // ----- Archiv auf diesem Gerät (IndexedDB) -----
+        // Jedes Match liegt unter seiner Nummer, deshalb gibt es keines doppelt. Die gemeinsamen Matches sind von den eigenen getrennt, wie die Statistik.
+        let archive = null;
+        let matches = new Map();
+        let loadedScope = null;
+        let matchesPulledAt = 0;
+        const matchScope = () => loadCloud()?.code || '';
+        const scopeRange = scope => IDBKeyRange.bound([scope], [scope, []]);
+
+        function openArchive() {
+            return archive = archive || new Promise((resolve, reject) => {
+                const request = indexedDB.open('darts_by_nico_matches', 1);
+                request.onupgradeneeded = () => {
+                    request.result.createObjectStore('matches', { keyPath: ['scope', 'id'] });
+                    request.result.createObjectStore('meta', { keyPath: 'scope' });
+                };
+                request.onsuccess = () => {
+                    request.result.onversionchange = () => { request.result.close(); archive = null; };
+                    request.result.onclose = () => { archive = null; };
+                    resolve(request.result);
+                };
+                request.onerror = () => reject(request.error);
+            }).catch(error => { archive = null; throw error; });
+        }
+
+        // work bekommt beide Ablagen; das Ergebnis gilt erst, wenn alles sicher geschrieben ist
+        async function inArchive(mode, work) {
+            const db = await openArchive();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['matches', 'meta'], mode);
+                const out = {};
+                work(tx.objectStore('matches'), tx.objectStore('meta'), out);
+                tx.oncomplete = () => resolve(out);
+                tx.onerror = tx.onabort = () => reject(tx.error);
+            });
+        }
+
+        const allMatches = () => {
+            const scope = matchScope();
+            const list = new Map(loadedScope === scope ? [...matches].map(([id, rec]) => [id, rec.m]) : []);
+            (state.unsaved || []).filter(x => x.scope === scope && !list.has(x.m.id)).forEach(x => list.set(x.m.id, x.m));
+            return [...list.values()].sort((a, b) => a.e - b.e);
+        };
+        const matchesWaiting = () => (state.unsaved || []).some(x => x.scope) || [...matches.values()].some(rec => rec.scope && !rec.up);
+
+        async function loadMatches() {
+            await flushMatches();
+            const scope = matchScope();
+            try {
+                const got = await inArchive('readonly', (store, meta, out) => { store.getAll(scopeRange(scope)).onsuccess = e => { out.list = e.target.result; }; });
+                if (scope !== matchScope()) return;
+                const before = loadedScope === scope ? matches.size : -1;
+                matches = new Map(got.list.map(rec => [rec.id, rec]));
+                loadedScope = scope;
+                if (before !== matches.size && currentView === 'profile') renderProfile();
+            } catch (error) {
+                console.warn('Gespeicherte Matches sind gerade nicht lesbar.', error);
+            }
+        }
+
+        let flushing = null;
+        // Neue Matches aus dem Spielstand ins Archiv legen. Klappt das nicht, bleiben sie im Spielstand.
+        function flushMatches() {
+            return flushing = (flushing || Promise.resolve()).then(async () => {
+                const list = state.unsaved || [];
+                if (!list.length) return;
+                try {
+                    const fresh = [];
+                    await inArchive('readwrite', store => list.forEach(({ scope, m }) => {
+                        store.get([scope, m.id]).onsuccess = e => {
+                            const rec = e.target.result || { scope, id: m.id, up: 0, m };
+                            if (!e.target.result) store.put(rec);
+                            fresh.push(rec);
+                        };
+                    }));
+                    fresh.filter(rec => rec.scope === loadedScope).forEach(rec => matches.set(rec.id, rec));
+                    const done = new Set(list.map(x => `${x.scope}|${x.m.id}`));
+                    state.unsaved = (state.unsaved || []).filter(x => !done.has(`${x.scope}|${x.m.id}`));
+                    saveState();
+                    cloudSoon();
+                } catch (error) {
+                    console.warn('Match bleibt vorerst im Spielstand.', error);
+                }
+            });
+        }
+
+        function dropMatches(scope) {
+            state.unsaved = (state.unsaved || []).filter(x => x.scope !== scope);
+            if (loadedScope === scope) matches = new Map();
+            return inArchive('readwrite', (store, meta) => { store.delete(scopeRange(scope)); meta.delete(scope); }).catch(() => {});
+        }
+
+        // ----- Abgleich mit der Datenbank -----
+        // Matches liegen neben den Ergebnis-Nummern in „ergebnisse“: Dort lässt die Datenbank nur Anlegen zu, kein Ändern.
+        // „hochgeladen“ setzt der Server. Jedes Handy holt damit nur, was seit dem letzten Mal dazukam.
+        const matchPath = (code, id) => `${groupPath(code)}/ergebnisse/m_${id}`;
+        const STAMP = [{ fieldPath: 'hochgeladen', setToServerValue: 'REQUEST_TIME' }];
+
+        async function pushMatches(code) {
+            const { list } = await inArchive('readonly', (store, meta, out) => { store.getAll(scopeRange(code)).onsuccess = e => { out.list = e.target.result.filter(rec => !rec.up); }; });
+            for (let i = 0; i < list.length; i += 20) {
+                let part = list.slice(i, i + 20);
+                // Über 900 KB nimmt die Datenbank nicht an, so ein Match bleibt auf diesem Handy
+                const body = new Map(part.map(rec => [rec.id, JSON.stringify(rec.m)]));
+                part = part.filter(rec => body.get(rec.id).length < 900000);
+                for (let attempt = 0; part.length; attempt++) {
+                    const done = await cloudCall(`${FIRESTORE}:commit`, { writes: part.map(rec => ({
+                        update: { name: matchPath(code, rec.id), fields: { daten: { stringValue: body.get(rec.id) }, spieler: { stringValue: rec.m.p.join(', ') } } },
+                        updateTransforms: STAMP, currentDocument: { exists: false }
+                    })) });
+                    if (done.ok) break;
+                    // Schon da, etwa weil beim letzten Mal nur die Antwort verloren ging: nur den Rest senden
+                    const got = attempt < 3 && [400, 403, 409].includes(done.status) && await cloudCall(`${FIRESTORE}:batchGet`, { documents: part.map(rec => matchPath(code, rec.id)), mask: { fieldPaths: ['spieler'] } });
+                    const there = new Set(got && got.ok && Array.isArray(got.json) ? got.json.filter(x => x.found).map(x => x.found.name) : []);
+                    if (!there.size) return cloudProblem(done);
+                    part = part.filter(rec => !there.has(matchPath(code, rec.id)));
+                }
+                await inArchive('readwrite', store => list.slice(i, i + 20).forEach(rec => { rec.up = 1; store.put(rec); }));
+                list.slice(i, i + 20).forEach(rec => { if (loadedScope === code) matches.set(rec.id, rec); });
+            }
+            return '';
+        }
+
+        const uploadedQuery = (from, extra) => ({ structuredQuery: {
+            from: [{ collectionId: 'ergebnisse' }],
+            where: { fieldFilter: { field: { fieldPath: 'hochgeladen' }, op: 'GREATER_THAN_OR_EQUAL', value: { timestampValue: from } } },
+            orderBy: [{ field: { fieldPath: 'hochgeladen' }, direction: 'ASCENDING' }, { field: { fieldPath: '__name__' }, direction: 'ASCENDING' }],
+            limit: 200, ...extra
+        } });
+
+        async function uploadedSince(code, from, extra = {}) {
+            const docs = [];
+            for (;;) {
+                const last = docs[docs.length - 1];
+                const r = await cloudCall(`${groupPath(code)}:runQuery`, uploadedQuery(from, { ...extra, ...(last ? { startAt: { values: [last.fields.hochgeladen, { referenceValue: last.name }], before: false } } : {}) }));
+                if (!r.ok || !Array.isArray(r.json)) return { problem: cloudProblem(r) };
+                const page = r.json.filter(x => x.document).map(x => x.document);
+                docs.push(...page);
+                if (page.length < 200) return { docs };
+            }
+        }
+
+        async function syncMatches(force) {
+            const c = loadCloud();
+            if (!c || document.visibilityState !== 'visible') return '';
+            const code = c.code;
+            await flushMatches();
+            if (loadedScope !== code) await loadMatches();
+            // Ohne Archiv bleibt alles wie es ist, die Statistik läuft trotzdem
+            if (loadedScope !== code) return '';
+            const problem = await pushMatches(code);
+            if (problem) return problem;
+            if (!force && Date.now() - matchesPulledAt < (currentView === 'profile' ? 30000 : 180000)) return '';
+            const { mark } = await inArchive('readonly', (store, meta, out) => { meta.get(code).onsuccess = e => { out.mark = e.target.result; }; });
+            // Zwei Minuten überlappen, falls ein anderes Handy gerade gleichzeitig geschrieben hat
+            const from = new Date(Math.max(0, Date.parse(mark?.seen || 0) - 120000)).toISOString();
+            const { docs, problem: trouble } = await uploadedSince(code, from);
+            if (trouble) return trouble;
+            if (loadCloud()?.code !== code) return '';
+            matchesPulledAt = Date.now();
+            let changed = false;
+            let fresh = new Map();
+            let wiped = false;
+            docs.forEach(doc => {
+                if (doc.fields.zurueckgesetzt) {
+                    fresh = new Map();
+                    wiped = true;
+                    return;
+                }
+                let m = null;
+                try { m = cleanMatch(JSON.parse(doc.fields.daten.stringValue)); } catch { /* beschädigter Eintrag */ }
+                if (m && doc.name.endsWith(`/m_${m.id}`)) fresh.set(m.id, { scope: code, id: m.id, up: 1, m });
+            });
+            // Für alle zurückgesetzt: Übertragene Matches gehen, noch nicht übertragene bleiben
+            const gone = wiped ? [...matches.values()].filter(rec => rec.up && !fresh.has(rec.id)) : [];
+            const added = [...fresh.values()].filter(rec => !matches.get(rec.id)?.up);
+            changed = gone.length + added.length > 0;
+            const seen = docs.length ? docs[docs.length - 1].fields.hochgeladen.timestampValue : mark?.seen;
+            if (changed || seen !== mark?.seen) await inArchive('readwrite', (store, meta) => {
+                gone.forEach(rec => store.delete([code, rec.id]));
+                added.forEach(rec => store.put(rec));
+                meta.put({ scope: code, seen });
+            });
+            if (!changed || loadedScope !== code) return '';
+            gone.forEach(rec => matches.delete(rec.id));
+            added.forEach(rec => matches.set(rec.id, rec));
+            refreshShared();
+            return '';
+        }
+
+        // Für alle Handys: Eine Marke sagt den anderen, dass alle Matches davor nicht mehr gelten
+        async function resetSharedMatches() {
+            try {
+                const { code } = loadCloud();
+                const mark = await cloudCall(`${FIRESTORE}:commit`, { writes: [{
+                    update: { name: `${groupPath(code)}/ergebnisse/reset_${newMatchId()}`, fields: { zurueckgesetzt: { booleanValue: true } } },
+                    updateTransforms: STAMP, currentDocument: { exists: false }
+                }] });
+                if (!mark.ok) throw new Error();
+                const { docs, problem } = await uploadedSince(code, new Date(0).toISOString(), { select: { fields: [{ fieldPath: 'hochgeladen' }, { fieldPath: 'zurueckgesetzt' }] } });
+                if (problem) throw new Error();
+                const last = docs.findLastIndex(doc => doc.fields.zurueckgesetzt);
+                const old = docs.slice(0, Math.max(0, last));
+                for (let i = 0; i < old.length; i += 300) {
+                    const done = await cloudCall(`${FIRESTORE}:commit`, { writes: old.slice(i, i + 300).map(doc => ({ delete: doc.name })) });
+                    if (!done.ok) throw new Error();
+                }
+                if (!await syncStats(true)) throw new Error();
+                return true;
+            } catch {
+                showToast('Die Statistik ist zurückgesetzt, aber nicht alle Matches ließen sich löschen. Versuche es noch einmal.', true);
+                return false;
+            }
+        }
+
+        // ===== Auswertung gespeicherter Matches: alles wird aus den Aufnahmen nachgerechnet =====
+        const SUMS = ['turns', 'darts', 'pts', 'f9pts', 'f9darts', 'coTry', 'coHit', 'h100', 'h140', 'h171', 'h180', 'bust', 'legs', 'legsWon', 'marks', 'pen', 'hits'];
+        const newTally = () => ({ ...Object.fromEntries(SUMS.map(k => [k, 0])), best: 0, co: 0, bl: 0 });
+        function addTally(sum, t) {
+            SUMS.forEach(k => { sum[k] += num(t[k]); });
+            sum.best = Math.max(sum.best, num(t.best));
+            sum.co = Math.max(sum.co, num(t.co));
+            if (t.bl) sum.bl = sum.bl ? Math.min(sum.bl, t.bl) : t.bl;
+            return sum;
+        }
+        const avgOf = t => t.darts ? 3 * t.pts / t.darts : null;
+        const f9Of = t => t.f9darts ? 3 * t.f9pts / t.f9darts : null;
+        const coOf = t => t.coTry ? 100 * t.coHit / t.coTry : null;
+
+        const codeValue = code => {
+            const hit = /^([SDT])(\d+)$/.exec(code);
+            return hit ? { S: 1, D: 2, T: 3 }[hit[1]] * Number(hit[2]) : 0;
+        };
+        const codeText = code => code === 'D25' ? 'Bull' : !codeValue(code) ? '0' : code.replace('S', '');
+
+        // X01: eine Aufnahme ab dem Rest „left“
+        function x01Visit(codes, left, start, rules) {
+            const out = rules.out === 'double';
+            if (typeof codes[0] === 'number') {
+                const bust = codes[0] < 0;
+                const pts = bust ? 0 : codes[0];
+                return { pts, darts: codes[1] || 3, left: left - pts, bust, finish: !bust && left === pts };
+            }
+            let rest = left;
+            let bust = false;
+            codes.forEach(code => {
+                if (rules.in === 'double' && rest === start && code[0] !== 'D') return;
+                rest -= codeValue(code);
+                bust = bust || rest < 0 || (out && (rest === 1 || (rest === 0 && code[0] !== 'D')));
+            });
+            return { pts: bust ? 0 : left - rest, darts: !bust && !rest ? codes.length : 3, left: bust ? left : rest, bust, finish: !bust && !rest, text: codes.map(codeText).join(' ') };
+        }
+
+        // Alle anderen Spiele: Die Aufnahme verändert den Spielstand s und liefert Punkte, Darts und Text
+        const REPLAY = {
+            cricket: {
+                init: m => m.p.map(() => ({})),
+                visit(m, s, i, codes) {
+                    const req = m.c.marks || 3;
+                    let pts = 0, marks = 0;
+                    codes.forEach(code => {
+                        const field = Number(code.slice(1)), hit = { S: 1, D: 2, T: 3 }[code[0]];
+                        const next = num(s.extra[i][field]) + hit;
+                        if (next > req && s.extra.some((o, k) => k !== i && num(o[field]) < req)) pts += (next - req) * field;
+                        s.extra[i][field] = Math.min(req, next);
+                        marks += hit;
+                    });
+                    s.score[i] += pts;
+                    return { pts, marks, rank: marks, darts: 3, text: codes.map(codeText).join(' ') || 'kein Treffer', show: `${marks} ${marks === 1 ? 'Mark' : 'Marks'}` };
+                }
+            },
+            elim: {
+                visit(m, s, i, codes) {
+                    const from = s.score[i];
+                    let bust = false;
+                    const kicked = [];
+                    codes.forEach(code => {
+                        const v = codeValue(code);
+                        if (s.score[i] + v > 301) { bust = true; return; }
+                        s.score[i] += v;
+                        if (v && s.score[i] < 301) s.score.forEach((x, k) => { if (k !== i && x === s.score[i]) { s.score[k] = 0; kicked.push(m.p[k]); } });
+                    });
+                    const pts = bust ? 0 : s.score[i] - from;
+                    if (bust) s.score[i] = from;
+                    return { pts, bust, darts: bust ? codes.length : 3, text: [codes.map(codeText).join(' '), ...kicked.map(n => `${n} auf 0`)].join(', ') };
+                }
+            },
+            shanghai: {
+                visit(m, s, i, codes) {
+                    const target = shanghaiTarget(s.turns[i]);
+                    const pts = codes.reduce((sum, c) => sum + c * target, 0);
+                    s.score[i] += pts;
+                    return { pts, hits: codes.filter(Boolean).length, darts: 3, text: `Ziel ${target}: ${codes.map(c => ['daneben', 'Single', 'Double', 'Triple'][c]).join(', ') || 'daneben'}` };
+                }
+            },
+            halfit: {
+                start: 40,
+                visit(m, s, i, codes) {
+                    const pts = codes.reduce((sum, c) => sum + c, 0);
+                    s.score[i] = pts ? s.score[i] + pts : Math.ceil(s.score[i] / 2);
+                    const target = halfitTarget(s.turns[i]);
+                    return { pts, darts: 3, text: `Ziel ${{ D: 'Double', T: 'Triple', BULL: 'Bull' }[target] || target}${pts ? '' : ', halbiert'}` };
+                }
+            },
+            atc: {
+                start: 1,
+                visit(m, s, i, codes) {
+                    codes.forEach(step => { if (step) s.score[i] = s.score[i] > 20 ? 22 : Math.min(21, s.score[i] + step); });
+                    const hits = codes.filter(Boolean).length;
+                    return { pts: codes.reduce((a, b) => a + b, 0), hits, darts: 3, show: `${hits} ${hits === 1 ? 'Treffer' : 'Treffer'}`, text: codes.map(c => ['daneben', 'Treffer', 'Double', 'Triple'][c]).join(', ') || 'daneben' };
+                },
+                label: v => v > 21 ? 'fertig' : v > 20 ? 'Ziel Bull' : `Ziel ${v}`
+            },
+            killer: {
+                start: 3,
+                visit(m, s, i, codes) {
+                    let hits = 0;
+                    const text = codes.map(c => {
+                        if (c === 'a') return 'wird Killer';
+                        if (c === 's') { s.score[i] = Math.max(0, s.score[i] - 1); return 'Selbsttreffer'; }
+                        if (c === 'm') return 'daneben';
+                        if (!(c in s.score)) return '';
+                        s.score[c] = Math.max(0, s.score[c] - 1);
+                        hits += 1;
+                        return `${m.p[c]} −1`;
+                    });
+                    return { pts: 0, rank: hits, hits, darts: s.score[i] ? 3 : codes.length, show: hits ? `${hits} Leben` : '–', text: text.join(', ') || 'daneben' };
+                },
+                label: v => v ? `${v} Leben` : 'raus'
+            },
+            catch40: {
+                visit(m, s, i, codes) {
+                    const d = num(codes[0]), pts = d === 2 ? 3 : d === 3 ? 2 : d ? 1 : 0;
+                    s.score[i] += pts;
+                    return { pts, hits: d ? 1 : 0, darts: d || 6, text: `Ziel ${60 + s.turns[i]}: ${d ? `in ${d > 3 ? '4–6' : d} Darts` : 'nicht geschafft'}` };
+                }
+            },
+            bulljagd: {
+                visit(m, s, i, codes) {
+                    const darts = codes.map(c => BULL_HITS[BULL_KEYS[c]] || BULL_HITS.miss);
+                    const pts = darts.reduce((sum, d) => sum + d.pts, 0);
+                    s.score[i] += pts;
+                    return { pts, darts: 3, text: darts.map(d => d.short).join(' ') || 'daneben' };
+                }
+            },
+            chaos: {
+                visit(m, s, i, codes) {
+                    const pts = codes[0] ? 1 : 0;
+                    s.score[i] += pts;
+                    return { pts, hits: pts, darts: 3, show: pts ? '✓' : '✗', text: pts ? 'geschafft' : 'nicht geschafft' };
+                }
+            },
+            challenger: {
+                init: () => null,
+                visit(m, s, i, codes) {
+                    const pts = num(codes[0]), failed = s.extra !== null && pts < s.extra;
+                    if (failed) s.score[i] += 1;
+                    const text = s.extra === null ? 'Vorgabe' : failed ? 'Strafpunkt' : pts === s.extra && pts ? 'genau getroffen' : 'geschafft';
+                    s.extra = pts;
+                    return { pts, pen: failed ? 1 : 0, darts: 3, text };
+                },
+                label: v => `${v} Strafp.`
+            }
+        };
+        // Hier endet die letzte Aufnahme mit dem entscheidenden Pfeil
+        const STOPS_EARLY = ['cricket', 'elim', 'atc', 'killer', 'bulljagd'];
+
+        const replayed = new WeakMap();
+        function replayMatch(m) {
+            if (replayed.has(m)) return replayed.get(m);
+            const x01 = X01.includes(m.g);
+            const rule = REPLAY[m.g];
+            const seats = m.p.map((_, i) => i);
+            const total = seats.map(newTally);
+            const legsNow = seats.map(() => 0), sets = seats.map(() => 0), legsWon = seats.map(() => 0);
+            const startOf = i => x01 ? (m.c.starts || [])[i] || Number(m.g) : rule.start || 0;
+            let winner = null, setNo = 1, legNo = 1;
+            const legs = m.l.map(leg => {
+                const s = { score: seats.map(startOf), turns: seats.map(() => 0), extra: rule && rule.init ? rule.init(m) : null };
+                const tally = seats.map(newTally);
+                const thrown = seats.map(() => 0), waited = seats.map(() => 0);
+                let won = x01 ? null : leg.w ?? null;
+                const visits = leg.v.map(([i, ...codes], index) => {
+                    const t = tally[i];
+                    s.turns[i] += 1;
+                    let visit;
+                    if (x01) {
+                        const before = s.score[i];
+                        visit = x01Visit(codes, before, startOf(i), m.c);
+                        s.score[i] = visit.left;
+                        if (waitsForIn(visit.pts, before, startOf(i), m.c.in)) waited[i] += visit.darts;
+                        else {
+                            const first = first9Part(visit.pts, visit.darts, thrown[i], waited[i]);
+                            t.f9pts += first.pts;
+                            t.f9darts += first.darts;
+                        }
+                        if (m.c.out === 'double' && minDarts(before, true)) {
+                            t.coTry += 1;
+                            if (visit.finish) t.coHit += 1;
+                        }
+                        const p = visit.pts;
+                        const high = p === 180 ? 'h180' : p > 170 ? 'h171' : p >= 140 ? 'h140' : p >= 100 ? 'h100' : '';
+                        if (high) t[high] += 1;
+                        if (visit.finish) {
+                            won = i;
+                            t.co = p;
+                            t.bl = thrown[i] + visit.darts;
+                        }
+                    } else {
+                        visit = rule.visit(m, s, i, codes);
+                        if (index === leg.v.length - 1 && STOPS_EARLY.includes(m.g)) visit.darts = codes.length;
+                        ['marks', 'pen', 'hits'].forEach(k => { t[k] += num(visit[k]); });
+                    }
+                    thrown[i] += visit.darts;
+                    t.turns += 1;
+                    t.darts += visit.darts;
+                    t.pts += visit.pts;
+                    t.best = Math.max(t.best, visit.rank ?? visit.pts);
+                    if (visit.bust) t.bust += 1;
+                    return { ...visit, p: i, round: s.turns[i], all: [...s.score] };
+                });
+                const info = { start: num(leg.s), set: setNo, no: legNo, winner: won, visits, tally, score: s.score, tasks: leg.t || [] };
+                tally.forEach((t, i) => {
+                    t.legs = 1;
+                    t.legsWon = i === won ? 1 : 0;
+                    addTally(total[i], t);
+                });
+                if (won !== null) {
+                    legsWon[won] += 1;
+                    legsNow[won] += 1;
+                    legNo += 1;
+                    if (legsNow[won] >= m.c.legs) {
+                        sets[won] += 1;
+                        legsNow.fill(0);
+                        setNo += 1;
+                        legNo = 1;
+                    }
+                    if (sets[won] >= m.c.sets) winner = won;
+                }
+                return info;
+            });
+            const result = { legs, total, sets, legsWon, winner };
+            replayed.set(m, result);
+            return result;
+        }
+
+        // ----- Matches eines Spielers, älteste zuerst -----
+        // Vor der Match-Historie gab es nur Werte je Leg. Legs mit derselben Zeit gehören zum selben Match.
+        function olderMatches(name, known) {
+            const list = (state.stats?.[name] || {}).hist || [];
+            const groups = new Map();
+            (Array.isArray(list) ? list : []).forEach(leg => {
+                if (known.has(leg.t)) return;
+                groups.set(leg.t, [...(groups.get(leg.t) || []), leg]);
+            });
+            // Der Verlauf ist begrenzt, sein ältestes Match kann angeschnitten sein
+            const cut = {};
+            list.forEach(leg => { const id = modeGroup(leg.m); cut[id] = cut[id] || { n: 0, t: leg.t }; cut[id].n += 1; });
+            return [...groups].filter(([t, legs]) => { const c = cut[modeGroup(legs[0].m)]; return !(c.t === t && c.n >= (modeGroup(legs[0].m) === 'x01' ? 300 : 100)); }).map(([t, legs]) => {
+                const tally = newTally();
+                legs.forEach(leg => {
+                    // Ohne f ist First 9 für dieses Leg nicht erfasst, 0 ist dagegen ein echter Wert
+                    const first = leg.f !== undefined ? Math.min(9, num(leg.d)) : 0;
+                    addTally(tally, { darts: num(leg.d), pts: Math.round(num(leg.a) * num(leg.d) / 3), f9pts: Math.round(num(leg.f) * first / 3), f9darts: first, legs: 1, legsWon: leg.w ? 1 : 0, best: num(leg.b) });
+                });
+                return { old: true, id: `alt-${t}`, e: t, g: String(legs[0].m), group: modeGroup(legs[0].m), t: tally, solo: Boolean(legs[0].s), won: Boolean(legs[legs.length - 1].w), legs };
+            });
+        }
+
+        function entriesOf(name) {
+            const key = fold(name);
+            const own = allMatches().map(m => ({ m, i: m.p.findIndex(n => fold(n) === key) })).filter(x => x.i >= 0).map(({ m, i }) => {
+                const r = replayMatch(m);
+                return { m, i, id: m.id, e: m.e, g: m.g, group: modeGroup(m.g), t: r.total[i], solo: m.p.length < 2, won: r.winner === i, r };
+            });
+            const known = new Set(own.map(x => x.e));
+            return [...olderMatches(name, known), ...own].sort((a, b) => a.e - b.e);
+        }
+
+        const sumTally = entries => entries.reduce((sum, x) => addTally(sum, x.t), newTally());
+        const rated = entries => entries.filter(x => !x.solo);
+        const winRate = entries => { const list = rated(entries); return list.length ? 100 * list.filter(x => x.won).length / list.length : null; };
         // ----- Doppel-Training nach „Bob’s 27“ -----
         const TRAIN_TARGETS = [...Array.from({ length: 20 }, (_, i) => i + 1), 25];
         const trainLabel = n => n === 25 ? 'Bull' : `D${n}`;
@@ -5965,11 +6670,19 @@ uniquePlayers.forEach(ensureLeague);
                 body.innerHTML = '<p class="chart-empty">Noch keine Spieler. Lege im Setup einen Spieler an.</p>';
                 return;
             }
+            if (profileTab !== 'values') {
+                const left = body.querySelector('.mode-row')?.scrollLeft || 0;
+                body.innerHTML = tabsHtml() + profileTabHtml();
+                const row = body.querySelector('.mode-row');
+                if (row) row.scrollLeft = left;
+                drawTrends();
+                return;
+            }
             const a = stats[profileName] || {};
             // Gespielte Modi zuerst
             const modes = ['x01', ...MODE_IDS.slice(1), 'drill'].map(id => [id, playedMode(a, id)]).sort((x, y) => y[1] - x[1]);
             const scroll = body.querySelector('.mode-row')?.scrollLeft || 0;
-            body.innerHTML = `
+            body.innerHTML = `${tabsHtml()}
                 <div class="mode-row" role="group" aria-label="Spielmodus wählen">
                     <button type="button" data-profile-mode="all" aria-pressed="${profileMode === 'all'}">Übersicht</button>
                     ${modes.map(([id, played]) => `<button type="button" data-profile-mode="${id}" aria-pressed="${profileMode === id}" ${played ? '' : 'class="unplayed"'}>${modeTitle(id)}</button>`).join('')}
@@ -6131,6 +6844,542 @@ uniquePlayers.forEach(ensureLeague);
             });
         }
 
+
+        // ===== Profil: Reiter, Entwicklung über die Zeit und persönliche Rekorde =====
+        let profileTab = 'values';
+        let trendCount = 30;
+        let trendGroup = 'x01';
+        let trendStart = '';
+        const PROFILE_TABS = [['values', 'Werte'], ['trend', 'Verlauf'], ['matches', 'Matches'], ['versus', 'Vergleich']];
+        const TREND_COUNTS = [[10, '10'], [30, '30'], [50, '50'], [100, '100'], [0, 'Gesamt']];
+        const ROLLING = 10;
+
+        const tabsHtml = () => `<div class="profile-tabs" role="group" aria-label="Ansicht im Profil">${PROFILE_TABS.map(([id, label]) => `<button type="button" data-profile-tab="${id}" aria-pressed="${profileTab === id}">${label}</button>`).join('')}</div>`;
+        const choiceRow = (attr, list, active, label) => `<div class="range-row" role="group" aria-label="${label}">${list.map(([value, text]) => `<button type="button" data-${attr}="${value}" aria-pressed="${String(value) === String(active)}">${text}</button>`).join('')}</div>`;
+        const countRow = () => `<div class="filter-block"><p>Letzte Matches</p>${choiceRow('trend-count', TREND_COUNTS, trendCount, 'Letzte Matches')}</div>`;
+        const lastOf = (list, n) => n ? list.slice(-n) : list;
+        const fixed = (v, digits = 1, unit = '') => v === null || v === undefined ? '–' : `${v.toFixed(digits)}${unit}`;
+        const matchWord = n => `${n} ${n === 1 ? 'Match' : 'Matches'}`;
+
+        // Je Diagramm: Wert aus zusammengezählten Aufnahmen, welche Matches ihn kennen und wie er angezeigt wird
+        const TRENDS = {
+            avg: { title: 'Average', digits: 1, of: list => avgOf(sumTally(list)), has: x => x.t.darts > 0 },
+            f9: { title: 'First 9 Average', digits: 1, of: list => f9Of(sumTally(list)), has: x => x.t.f9darts > 0 },
+            win: { title: 'Gewinnquote', digits: 0, unit: ' %', share: true, of: winRate, has: x => !x.solo, one: x => x.won ? 'gewonnen' : 'verloren' },
+            co: { title: 'Checkout-Quote', digits: 0, unit: ' %', share: true, of: list => coOf(sumTally(list)), has: x => x.t.coTry > 0, one: x => `${x.t.coHit} von ${x.t.coTry} Chancen` }
+        };
+        const HIGHS = [['h100', '100–139'], ['h140', '140–170'], ['h171', '171–179'], ['h180', '180']];
+
+        function trendEntries() {
+            return entriesOf(profileName).filter(x => x.group === trendGroup && (!trendStart || x.g === trendStart));
+        }
+
+        function trendHtml() {
+            const entries = entriesOf(profileName);
+            const groups = MODE_IDS.filter(id => entries.some(x => x.group === id));
+            if (!groups.length) return `<p class="chart-empty">${escapeHtml(profileName)} hat noch kein Match gespielt. Der Verlauf beginnt mit dem ersten beendeten Match.</p>`;
+            if (!groups.includes(trendGroup)) trendGroup = groups[0];
+            const starts = trendGroup === 'x01' ? X01.filter(g => entries.some(x => x.g === g)) : [];
+            if (!starts.includes(trendStart)) trendStart = '';
+            const all = trendEntries();
+            const list = lastOf(all, trendCount);
+            const old = list.filter(x => x.old).length;
+            const x01 = trendGroup === 'x01';
+            const card = key => `<div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2 trend-card" data-trend="${key}">
+                <div class="trend-head"><h3 class="text-sm font-extrabold text-white">${TRENDS[key].title}</h3><strong></strong></div>
+                <div class="avg-chart"></div><p class="trend-note"></p></div>`;
+            return `
+                ${groups.length > 1 ? `<div class="mode-row" role="group" aria-label="Spielmodus wählen">${groups.map(id => `<button type="button" data-trend-group="${id}" aria-pressed="${trendGroup === id}">${modeTitle(id)}</button>`).join('')}</div>` : ''}
+                ${countRow()}
+                ${starts.length > 1 ? `<div class="filter-block"><p>Startpunkte</p>${choiceRow('trend-start', [['', 'Alle'], ...starts.map(g => [g, g])], trendStart, 'Startpunkte')}</div>` : ''}
+                <p class="text-sm text-slate-300" id="trend-range">${matchWord(list.length)}, ${formatDate(list[0].e)} bis ${formatDate(list[list.length - 1].e)}</p>
+                ${old ? `<p class="info-note">${old === 1 ? 'Ein älteres Match hat' : `${old} ältere Matches haben`} keine einzelnen Aufnahmen gespeichert. ${x01 ? `${old === 1 ? 'Es zählt' : 'Sie zählen'} bei Average, First 9 und Gewinnquote mit, aber nicht bei Checkout-Quote und High Scores.` : ''}</p>` : ''}
+                ${x01 ? `${card('avg')}${card('f9')}` : ''}${card('win')}${x01 ? `${card('co')}
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2 trend-card" data-trend="high">
+                    <div class="trend-head"><h3 class="text-sm font-extrabold text-white">180er und High Scores</h3><strong></strong></div>
+                    <div class="avg-chart"></div><ul class="trend-legend"></ul><p class="trend-note"></p></div>` : ''}
+                ${x01 ? recordsHtml(all) : ''}
+                <details class="glass-card rounded-3xl p-4 sm:p-5"><summary class="text-sm font-bold text-white">Als Tabelle anzeigen</summary><div class="mt-2 overflow-x-auto">${trendTable(list, x01)}</div></details>`;
+        }
+
+        function trendTable(list, x01) {
+            const head = ['Datum', 'Spiel', 'Ergebnis', ...(x01 ? ['Ø', 'First 9', 'Checkout', ...HIGHS.map(h => h[1])] : [])];
+            return `<table class="stat-table"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${[...list].reverse().map(x => `<tr><th>${formatDate(x.e)}</th><td>${x01 ? x.g : modeTitle(x.group)}</td><td>${x.solo ? 'allein' : x.won ? 'gewonnen' : 'verloren'}</td>${x01
+                ? `<td>${fixed(avgOf(x.t))}</td><td>${fixed(f9Of(x.t))}</td><td>${x.t.coTry ? `${x.t.coHit}/${x.t.coTry}` : '–'}</td>${HIGHS.map(([k]) => `<td>${x.old ? '–' : x.t[k]}</td>`).join('')}` : ''}</tr>`).join('')}</table>`;
+        }
+
+        // ----- Diagramme -----
+        function niceScale(values, share) {
+            if (share) return { lo: 0, hi: 100, step: 25 };
+            const min = Math.min(...values), max = Math.max(...values);
+            const step = [5, 10, 20, 50].find(s => (max - min + 4) / s <= 4) || 100;
+            return { lo: Math.max(0, Math.floor((min - 2) / step) * step), hi: Math.ceil((max + 2) / step) * step, step };
+        }
+
+        // Rahmen mit Achse, Hilfslinien und Anzeige beim Antippen; draw liefert die Zeichnung, tip den Text je Stelle
+        function chartFrame(host, { count, lo, hi, step, label, axis, draw, tip, center }) {
+            const width = Math.max(240, host.clientWidth), height = 190;
+            const pad = { top: 12, right: center ? 10 : 42, bottom: 24, left: 34 };
+            const w = width - pad.left - pad.right, h = height - pad.top - pad.bottom;
+            const x = i => center ? pad.left + (i + .5) * w / count : pad.left + (count > 1 ? i * w / (count - 1) : w / 2);
+            const y = v => pad.top + h - (v - lo) / (hi - lo) * h;
+            const ticks = Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step);
+            const marks = [...new Set(count > 2 ? [0, Math.floor((count - 1) / 2), count - 1] : [0, count - 1])];
+            const anchor = i => count === 1 ? 'middle' : i === 0 ? 'start' : i === count - 1 ? 'end' : 'middle';
+            host.innerHTML = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" tabindex="0" role="img" aria-label="${escapeHtml(label)}. Mit den Pfeiltasten einzelne Werte ansehen.">
+                ${ticks.map(v => `<line class="grid-line" x1="${pad.left}" x2="${pad.left + w}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${pad.left - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+                ${marks.map(i => `<text class="axis" x="${center && count > 1 ? (i === 0 ? pad.left : i === count - 1 ? pad.left + w : x(i)) : x(i)}" y="${height - 5}" text-anchor="${anchor(i)}">${axis(i)}</text>`).join('')}
+                <g class="cursor" style="display:none"><line y1="${pad.top}" y2="${pad.top + h}"/></g>
+                ${draw(x, y, w)}</svg><div class="chart-tip" style="display:none" role="status"></div>`;
+            const svg = host.querySelector('svg'), line = svg.querySelector('.cursor'), box = host.querySelector('.chart-tip');
+            let at = count - 1;
+            const show = i => {
+                at = Math.min(count - 1, Math.max(0, i));
+                line.style.display = '';
+                ['x1', 'x2'].forEach(k => line.firstElementChild.setAttribute(k, x(at)));
+                box.replaceChildren(...tip(at).map((text, k) => Object.assign(document.createElement(k ? 'span' : 'strong'), { textContent: text })));
+                box.style.display = '';
+                box.style.left = `${Math.min(width - box.offsetWidth, Math.max(0, x(at) + (x(at) > width / 2 ? -box.offsetWidth - 10 : 10)))}px`;
+                box.style.top = '8px';
+            };
+            const hide = () => { line.style.display = box.style.display = 'none'; };
+            const nearest = e => {
+                const rect = svg.getBoundingClientRect(), px = (e.clientX - rect.left) * width / rect.width - pad.left;
+                return center ? Math.floor(px / w * count) : count > 1 ? Math.round(px / w * (count - 1)) : 0;
+            };
+            svg.addEventListener('pointerdown', e => show(nearest(e)));
+            svg.addEventListener('pointermove', e => show(nearest(e)));
+            svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+            svg.addEventListener('focus', () => show(at));
+            svg.addEventListener('blur', hide);
+            svg.addEventListener('keydown', e => {
+                const move = { ArrowLeft: -1, ArrowRight: 1, Home: -count, End: count }[e.key];
+                if (move === undefined) return;
+                e.preventDefault();
+                show(at + move);
+            });
+        }
+
+        function drawTrends() {
+            if (profileTab !== 'trend' || currentView !== 'profile') return;
+            const all = trendEntries();
+            const cards = document.querySelectorAll('#profile-body .trend-card');
+            cards.forEach(card => card.dataset.trend === 'high' ? drawHighs(card, all) : drawTrend(card, all, TRENDS[card.dataset.trend]));
+        }
+
+        function drawTrend(card, all, trend) {
+            const host = card.querySelector('.avg-chart'), note = card.querySelector('.trend-note'), head = card.querySelector('strong');
+            // Der Zeitraum gilt für alle Diagramme gleich, auch wenn einem Match ein Wert fehlt
+            const period = lastOf(all, trendCount);
+            const list = period.filter(trend.has);
+            const text = v => fixed(v, trend.digits, trend.unit);
+            if (!list.length) {
+                head.textContent = '–';
+                host.classList.add('empty');
+                host.innerHTML = '<p class="chart-empty">In diesem Zeitraum gibt es dafür noch keine gespeicherten Daten.</p>';
+                note.textContent = '';
+                return;
+            }
+            host.classList.remove('empty');
+            const known = all.filter(trend.has);
+            const first = known.length - list.length;
+            const line = list.map((_, i) => trend.of(known.slice(Math.max(0, first + i + 1 - ROLLING), first + i + 1)));
+            const single = trend.share ? [] : list.map(x => trend.of([x]));
+            const scale = niceScale([...line, ...single], trend.share);
+            const last = list.length - 1;
+            const total = trend.of(list);
+            head.textContent = text(total);
+            chartFrame(host, {
+                ...scale, count: list.length, label: `${trend.title}: ${matchWord(list.length)}, im Schnitt ${text(total)}, zuletzt ${text(line[last])}`,
+                axis: i => formatDate(list[i].e),
+                draw: (x, y) => `${single.map((v, i) => `<circle class="faint-dot" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${list.length > 60 ? 2 : 3}"/>`).join('')}
+                    ${last ? `<path class="series" d="${line.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('')}"/>` : ''}
+                    <circle class="dot" cx="${x(last)}" cy="${y(line[last])}" r="4"/><text class="end-label" x="${x(last) + 8}" y="${y(line[last]) + 4}">${fixed(line[last], trend.digits)}</text>`,
+                tip: i => [text(line[i]), `Schnitt aus ${matchWord(Math.min(ROLLING, first + i + 1))}`, `${formatDate(list[i].e)} · ${modeGroup(list[i].g) === 'x01' ? list[i].g : modeTitle(list[i].group)}`, `Dieses Match: ${trend.one ? trend.one(list[i]) : text(single[i])}`]
+            });
+            // Vergleich mit gleich vielen Matches davor
+            const before = trendCount ? known.slice(Math.max(0, first - list.length), first) : [];
+            const diff = before.length >= 5 && list.length >= 5 ? total - trend.of(before) : null;
+            const unit = trend.share ? Math.abs(diff).toFixed(0) === '1' ? ' Prozentpunkt' : ' Prozentpunkte' : '';
+            note.textContent = `Linie: Schnitt der jeweils letzten ${ROLLING} Matches${single.length ? ', Punkte: einzelne Matches' : ''}.${diff === null ? '' : Math.abs(diff) < .5 * 10 ** -trend.digits ? ` Genauso gut wie in den ${before.length} Matches davor.` : ` ${Math.abs(diff).toFixed(trend.digits)}${unit} ${diff > 0 ? 'besser' : 'schwächer'} als in den ${before.length} Matches davor.`}`;
+        }
+
+        function drawHighs(card, all) {
+            const host = card.querySelector('.avg-chart'), note = card.querySelector('.trend-note'), head = card.querySelector('strong'), legend = card.querySelector('.trend-legend');
+            const list = lastOf(all, trendCount).filter(x => !x.old);
+            host.classList.toggle('empty', !list.length);
+            if (!list.length) {
+                head.textContent = '–';
+                host.innerHTML = '<p class="chart-empty">In diesem Zeitraum gibt es dafür noch keine gespeicherten Aufnahmen.</p>';
+                legend.innerHTML = note.textContent = '';
+                return;
+            }
+            const sum = sumTally(list);
+            const count = t => HIGHS.reduce((n, [k]) => n + t[k], 0);
+            head.textContent = String(count(sum));
+            legend.innerHTML = HIGHS.map(([k, label]) => `<li><i class="fill-${k}"></i>${label}<b>${sum[k]}</b></li>`).join('');
+            // Viele Matches zu gleich großen Säulen zusammenfassen, gezählt vom neuesten Match
+            const size = [1, 2, 5, 10, 20, 50, 100].find(n => list.length / n <= 15) || Math.ceil(list.length / 15);
+            const groups = [];
+            for (let end = list.length; end > 0; end -= size) groups.unshift(list.slice(Math.max(0, end - size), end));
+            const sums = groups.map(sumTally);
+            const top = Math.max(1, ...sums.map(count));
+            const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(s => top / s <= 4) || 1000;
+            chartFrame(host, {
+                count: groups.length, lo: 0, hi: Math.ceil(top / step) * step, step, center: true,
+                label: `180er und High Scores: ${HIGHS.map(([k, label]) => `${label}: ${sum[k]}`).join(', ')}`,
+                axis: i => formatDate(groups[i][0].e),
+                draw: (x, y, w) => {
+                    const bar = Math.min(24, w / groups.length - 2);
+                    return sums.map((t, i) => {
+                        let base = 0;
+                        const parts = HIGHS.filter(([k]) => t[k]);
+                        return parts.map(([k], n) => {
+                            const y1 = y(base + t[k]), y0 = y(base) - (base ? 2 : 0), left = x(i) - bar / 2, r = n === parts.length - 1 ? Math.min(4, (y0 - y1) / 2, bar / 2) : 0;
+                            base += t[k];
+                            return `<path class="fill-${k}" d="M${left} ${y0}V${y1 + r}Q${left} ${y1} ${left + r} ${y1}H${left + bar - r}Q${left + bar} ${y1} ${left + bar} ${y1 + r}V${y0}Z"/>`;
+                        }).join('');
+                    }).join('');
+                },
+                tip: i => [`${count(sums[i])} High Scores`, ...HIGHS.map(([k, label]) => `${label}: ${sums[i][k]}`), groups[i].length > 1 ? `${groups[i].length} Matches, ${formatDate(groups[i][0].e)}–${formatDate(groups[i][groups[i].length - 1].e)}` : formatDate(groups[i][0].e)]
+            });
+            note.textContent = `${size > 1 ? `Jede Säule fasst ${size} Matches zusammen, die erste kann weniger enthalten.` : 'Eine Säule je Match.'} Im Schnitt ${(count(sum) / list.length).toFixed(1)} je Match.`;
+        }
+
+        // ----- Rekorde -----
+        function recordsHtml(all) {
+            const rows = [];
+            const a = state.stats?.[profileName] || {};
+            const best = (list, value, low = false) => list.reduce((top, x) => {
+                const v = value(x);
+                return !v ? top : !top || (low ? v < top.v : v > top.v) ? { v, x } : top;
+            }, null);
+            // older: Bestwert aus der Zeit vor der Match-Historie, er hat kein Datum
+            const add = (label, found, text, older, low = false) => {
+                const wins = num(older) && (!found || (low ? older < found.v : older > found.v));
+                if (wins || found) rows.push({ label, value: text(wins ? older : found.v), x: wins ? null : found.x });
+            };
+            const exact = all.filter(x => !x.old);
+            const legs = exact.flatMap(x => x.r.legs.map(leg => ({ ...x, leg, lt: leg.tally[x.i] })));
+            add('Bester Match-Average', best(all.filter(x => x.t.darts >= 15), x => avgOf(x.t)), v => v.toFixed(1));
+            add('Beste First 9 in einem Leg', best([...legs.filter(x => x.lt.f9darts >= 9).map(x => ({ ...x, v: f9Of(x.lt) })), ...all.filter(x => x.old).flatMap(x => x.legs.filter(leg => num(leg.f) && leg.d >= 9).map(leg => ({ ...x, v: leg.f })))], x => x.v), v => v.toFixed(1));
+            add('Höchste Aufnahme', best(all, x => x.t.best), String, trendStart ? 0 : a.best);
+            add('Höchstes Checkout', best(exact, x => x.t.co), String, trendStart ? 0 : a.co);
+            (trendStart ? [trendStart] : X01).forEach(g => add(`Kürzestes Leg ${g}`, best(all.filter(x => x.g === g && !(x.m && x.m.c.starts)).map(x => ({ ...x, v: x.old ? Math.min(...x.legs.filter(leg => leg.w).map(leg => num(leg.d) || Infinity)) : x.t.bl })).filter(x => Number.isFinite(x.v)), x => x.v, true), v => `${v} Darts`, 0, true));
+            add('Meiste 180er in einem Match', best(exact, x => x.t.h180), String);
+            add('Meiste Aufnahmen ab 100 in einem Match', best(exact, x => HIGHS.reduce((n, [k]) => n + x.t[k], 0)), String);
+            let run = 0;
+            const streak = rated(all).reduce((top, x) => {
+                run = x.won ? run + 1 : 0;
+                return run > (top ? top.v : 1) ? { v: run, x } : top;
+            }, null);
+            add('Längste Siegesserie', streak, v => matchWord(v));
+            if (!rows.length) return '';
+            return `<div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2">
+                <h3 class="text-sm font-extrabold text-white">Persönliche Rekorde${trendStart ? ` in ${trendStart}` : ''}</h3>
+                <p class="trend-note">Aus dem gesamten Zeitraum. Tippe auf einen Rekord, um das Match zu öffnen.</p>
+                <ul class="record-list">${rows.map(r => {
+                    const inner = `<span>${r.label}<small>${r.x ? `${formatDate(r.x.e)}` : 'vor der Match-Historie'}</small></span><strong>${r.value}</strong>`;
+                    return `<li>${r.x ? `<button type="button" data-open-match="${r.x.id}">${inner}<i aria-hidden="true">›</i></button>` : `<div>${inner}<i></i></div>`}</li>`;
+                }).join('')}</ul></div>`;
+        }
+
+        // ===== Profil: gespielte Matches und ein Match im Einzelnen =====
+        let matchOpen = null;
+        let matchLeg = 0;
+        let matchGroup = '';
+        let matchLimit = 20;
+        let matchScroll = 0;
+
+        const formatTime = time => new Date(time).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const gameTitle = g => X01.includes(g) ? g : modeTitle(g);
+        const playerName = n => fold(n) === fold(BOT_NAME) ? BOT_NAME : n;
+        function formatDuration(seconds) {
+            const minutes = Math.round(seconds / 60);
+            return seconds < 60 ? `${seconds} Sekunden` : minutes < 60 ? `${minutes} Min.` : `${Math.floor(minutes / 60)} Std. ${minutes % 60} Min.`;
+        }
+
+        // Ein älteres Match steht bei jedem Spieler mit derselben Zeit, daraus ergeben sich die Gegner
+        function olderPlayers(t) {
+            return Object.keys(state.stats || {}).filter(name => !withoutStats(name)).map(name => ({ name, x: olderMatches(name, new Set()).find(x => x.e === t) })).filter(p => p.x);
+        }
+
+        function scoreOf(entry) {
+            if (!entry.old) {
+                const use = entry.m.c.sets > 1 ? entry.r.sets : entry.r.legsWon;
+                const other = use.filter((_, i) => i !== entry.i);
+                return { own: use[entry.i], other, names: entry.m.p.filter((_, i) => i !== entry.i), unit: entry.m.c.sets > 1 ? 'Sets' : 'Legs' };
+            }
+            const rest = olderPlayers(entry.e).filter(p => p.name !== profileName);
+            return { own: entry.t.legsWon, other: rest.length ? rest.map(p => p.x.t.legsWon) : [entry.t.legs - entry.t.legsWon], names: rest.map(p => p.name), unit: 'Legs' };
+        }
+
+        function matchesHtml() {
+            const entries = entriesOf(profileName).reverse();
+            if (matchOpen) {
+                const entry = entries.find(x => x.id === matchOpen);
+                if (entry) return entry.old ? olderHtml(entry) : matchHtml(entry);
+                matchOpen = null;
+            }
+            if (!entries.length) return `<p class="chart-empty">${escapeHtml(profileName)} hat noch kein Match gespielt. Jedes beendete Match erscheint hier von selbst.</p>`;
+            const groups = MODE_IDS.filter(id => entries.some(x => x.group === id));
+            if (!groups.includes(matchGroup)) matchGroup = '';
+            const list = entries.filter(x => !matchGroup || x.group === matchGroup);
+            const shown = list.slice(0, matchLimit);
+            return `
+                ${groups.length > 1 ? `<div class="mode-row" role="group" aria-label="Spielmodus wählen"><button type="button" data-match-group="" aria-pressed="${!matchGroup}">Alle</button>${groups.map(id => `<button type="button" data-match-group="${id}" aria-pressed="${matchGroup === id}">${modeTitle(id)}</button>`).join('')}</div>` : ''}
+                <p class="text-sm text-slate-400">${matchWord(list.length)}, das neueste zuerst</p>
+                <ul class="match-list">${shown.map(x => {
+                    const s = scoreOf(x);
+                    const against = x.solo ? 'Allein gespielt' : s.names.length ? `gegen ${s.names.map(playerName).join(', ')}` : 'Gegner ohne Statistik';
+                    const value = x.group === 'x01' ? `Ø ${fixed(avgOf(x.t))}` : '';
+                    return `<li><button type="button" data-open-match="${x.id}">
+                        <span class="match-mark ${x.solo ? '' : x.won ? 'won' : 'lost'}">${x.solo ? '–' : x.won ? 'S' : 'N'}<span class="sr-only">${x.solo ? '' : x.won ? 'gewonnen' : 'verloren'}</span></span>
+                        <span class="match-main"><b>${escapeHtml(gameTitle(x.g))} ${escapeHtml(against)}</b><small>${formatTime(x.e)}${value ? ` · ${value}` : ''}</small></span>
+                        <strong>${x.solo ? '' : `${s.own}:${s.other.length > 1 ? Math.max(...s.other) : s.other[0]}`}</strong><i aria-hidden="true">›</i></button></li>`;
+                }).join('')}</ul>
+                ${list.length > shown.length ? `<button type="button" class="wide-btn" data-match-more>Weitere ${Math.min(20, list.length - shown.length)} anzeigen</button>` : ''}
+                <p class="text-xs text-slate-400">S: gewonnen, N: verloren. Bei mehreren Gegnern zählt rechts der beste.</p>`;
+        }
+
+        const factsHtml = list => `<dl class="fact-list">${list.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}</dl>`;
+        const backButton = () => '<button type="button" class="back-link" data-match-back>‹ Alle Matches</button>';
+
+        function rulesText(m) {
+            const c = m.c, parts = [];
+            if (X01.includes(m.g)) parts.push(c.in === 'double' ? 'Double In' : '', c.out === 'double' ? 'Double Out' : 'Single Out', c.starts ? 'Handicap' : '');
+            if (c.marks && m.g === 'cricket') parts.push(c.marks === 3 ? '' : `${c.marks}× zum Schließen`);
+            if (c.target && m.g === 'bulljagd') parts.push(`bis ${c.target} Punkte`);
+            if (c.rounds && m.g === 'chaos') parts.push(`${c.rounds} Runden`);
+            if (c.limit && m.g === 'challenger') parts.push(`${c.limit} Strafpunkte`);
+            return [gameTitle(m.g), ...parts.filter(Boolean)].join(', ');
+        }
+
+        // Statistik je Spieler: [Name, Wert]. Zeilen ohne jeden Wert fallen weg.
+        function statRows(m, tallies, whole = true) {
+            const perTurn = (t, k = 'pts', d = 1) => t.turns ? (t[k] / t.turns).toFixed(d) : '–';
+            const rows = X01.includes(m.g) ? [
+                ['Average', t => fixed(avgOf(t))], ['First 9 Average', t => fixed(f9Of(t))],
+                ...(m.c.out === 'double' ? [['Checkout-Quote', t => fixed(coOf(t), 0, ' %')], ['Checkout-Chancen', t => t.coTry ? `${t.coHit} von ${t.coTry}` : '–']] : []),
+                ['Höchstes Checkout', t => t.co || '–'], ['Höchste Aufnahme', t => t.best],
+                ['180', t => t.h180], ['171–179', t => t.h171], ['140–170', t => t.h140], ['100–139', t => t.h100], ['Bust', t => t.bust],
+                ...(whole ? [['Kürzestes Leg', t => t.bl ? `${t.bl} Darts` : '–']] : [])
+            ] : {
+                cricket: [['Marks pro Runde', t => perTurn(t, 'marks', 2)], ['Beste Aufnahme', t => t.best ? `${t.best} Marks` : '–'], ['Punkte', t => t.pts]],
+                elim: [['Average', t => fixed(avgOf(t))], ['Höchste Aufnahme', t => t.best], ['Überworfen', t => t.bust]],
+                bulljagd: [['Punkte je Aufnahme', t => perTurn(t)], ['Beste Aufnahme', t => t.best]],
+                shanghai: [['Punkte je Aufnahme', t => perTurn(t)], ['Beste Aufnahme', t => t.best], ['Trefferquote', t => pct(t.hits, t.darts)]],
+                halfit: [['Punkte je Aufnahme', t => perTurn(t)], ['Beste Aufnahme', t => t.best]],
+                atc: [['Trefferquote', t => pct(t.hits, t.darts)], ['Treffer', t => t.hits]],
+                killer: [['Leben genommen', t => t.hits]],
+                catch40: [['Punkte', t => t.pts], ['Checkouts geschafft', t => `${t.hits} von ${t.turns}`]],
+                chaos: [['Aufgaben geschafft', t => `${t.hits} von ${t.turns}`]],
+                challenger: [['Punkte je Aufnahme', t => perTurn(t)], ['Höchste Aufnahme', t => t.best], ['Strafpunkte', t => t.pen]]
+            }[m.g];
+            return [...rows, ['Geworfene Darts', t => t.darts]].map(([label, f]) => [label, tallies.map(f)]).filter(([, values]) => values.some(v => ![0, '0', '0.0', '0.00', '–'].includes(v)));
+        }
+
+        const statTable = (names, rows) => `<div class="overflow-x-auto"><table class="stat-table duel-table"><tr><th></th>${names.map(n => `<th>${escapeHtml(n)}</th>`).join('')}</tr>${rows.map(([label, values]) => `<tr><th>${label}</th>${values.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+        function resultHtml(names, results, winner, note) {
+            return `<div class="glass-card rounded-3xl p-4 sm:p-5">
+                <p class="text-xs font-semibold text-slate-400">${note}</p>
+                <ol class="result-list">${names.map((name, i) => `<li class="${i === winner ? 'winner' : ''}"><span>${escapeHtml(name)}${i === winner ? '<small>Sieger</small>' : ''}</span>${results.map(r => `<strong>${r[i]}</strong>`).join('')}</li>`).join('')}</ol></div>`;
+        }
+
+        function matchHtml({ m, r }) {
+            const names = m.p.map(playerName);
+            const sets = m.c.sets > 1;
+            if (!r.legs[matchLeg]) matchLeg = 0;
+            const unit = sets ? 'Ergebnis in Sets' : 'Ergebnis in Legs';
+            const solo = names.length < 2;
+            return `
+                ${backButton()}
+                ${resultHtml(names, [sets ? r.sets : r.legsWon], r.winner, `${escapeHtml(rulesText(m))} · ${unit}`)}
+                ${factsHtml([
+                    ['Datum', `${formatTime(m.e)} Uhr`], ['Spielmodus', rulesText(m)], m.k && ['Wettbewerb', m.k === 'ko' ? 'Turnier' : 'Liga'],
+                    ['Spieler', names.map(n => n === BOT_NAME && m.c.bot ? `${n} (Ø ${m.c.bot})` : n).join(', ')],
+                    m.c.starts && ['Startpunkte', names.map((n, i) => `${n} ${m.c.starts[i]}`).join(', ')],
+                    ['Sets', sets ? `${r.sets.reduce((a, b) => a + b, 0)} gespielt, ${m.c.sets} zum Sieg` : '1'], ['Legs', `${r.legs.length} gespielt, ${m.c.legs} ${sets ? 'je Set' : 'zum Sieg'}`],
+                    ['Gewinner', solo ? 'allein gespielt' : names[r.winner]],
+                    ['Gesamtdauer', m.dur ? formatDuration(m.dur) : 'nicht messbar, das Match war unterbrochen'], ['Match-ID', m.id.toUpperCase()]
+                ])}
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-white">Statistik des Matches</h3>${statTable(names, statRows(m, r.total))}</div>
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3" id="leg-card">
+                    <h3 class="text-sm font-extrabold text-white">Aufnahmen je Leg</h3>
+                    <div class="leg-row" role="group" aria-label="Leg wählen">${r.legs.map((leg, i) => `<button type="button" data-match-leg="${i}" aria-pressed="${i === matchLeg}"><b>${sets ? `S${leg.set} L${leg.no}` : `Leg ${leg.no}`}</b><small>${escapeHtml(solo ? '' : names[leg.winner] || '–')}</small></button>`).join('')}</div>
+                    ${legHtml(m, r.legs[matchLeg], names)}
+                </div>`;
+        }
+
+        function legHtml(m, leg, names) {
+            const x01 = X01.includes(m.g), rule = REPLAY[m.g];
+            const label = v => rule && rule.label ? rule.label(v) : v;
+            const startOf = i => x01 ? (m.c.starts || [])[i] || Number(m.g) : rule.start || 0;
+            const rounds = Math.max(...leg.visits.map(v => v.round));
+            const at = new Map(leg.visits.map(v => [`${v.round}/${v.p}`, v]));
+            const cell = v => {
+                if (!v) return '<td></td>';
+                const shown = v.bust ? 'Bust' : v.finish ? `${v.pts} ✓` : v.show ?? v.pts;
+                const note = v.finish ? `${v.text ? `${v.text}, ` : ''}${v.darts} ${v.darts === 1 ? 'Dart' : 'Darts'}` : v.text || '';
+                const big = x01 && !v.bust ? v.pts === 180 ? ' top' : v.pts >= 100 ? ' high' : '' : '';
+                return `<td class="${v.finish ? 'finish' : v.bust ? 'bust' : ''}${big}"><span><b>${shown}</b><em>${label(v.all[v.p])}</em></span>${note ? `<small>${escapeHtml(note)}</small>` : ''}</td>`;
+            };
+            const task = n => CHAOS_TASKS[leg.tasks[n - 1]] ? `<small>${CHAOS_TASKS[leg.tasks[n - 1]][0]}</small>` : '';
+            return `
+                <p class="text-sm text-slate-300">${names.length > 1 ? `${escapeHtml(names[leg.start])} beginnt. ` : ''}${leg.winner === null ? '' : `${escapeHtml(names[leg.winner])} gewinnt${x01 && leg.tally[leg.winner].bl ? ` mit ${leg.tally[leg.winner].bl} Darts` : ''}.`}</p>
+                <div class="overflow-x-auto"><table class="visit-table">
+                    <thead><tr><th>Nr.</th>${names.map(n => `<th>${escapeHtml(n)}</th>`).join('')}</tr>
+                    <tr class="legend-row"><td></td>${names.map(() => `<td><span><b>${{ killer: 'Treffer', chaos: 'Aufgabe', atc: 'Treffer', cricket: 'Marks' }[m.g] || 'Punkte'}</b><em>${x01 ? 'Rest' : 'Stand'}</em></span></td>`).join('')}</tr></thead>
+                    <tbody><tr><th>Start</th>${names.map((_, i) => `<td><span><b></b><em>${label(startOf(i))}</em></span></td>`).join('')}</tr>
+                    ${Array.from({ length: rounds }, (_, n) => `<tr><th>${n + 1}${task(n + 1)}</th>${names.map((_, i) => cell(at.get(`${n + 1}/${i}`))).join('')}</tr>`).join('')}</tbody></table></div>
+                <h4 class="text-sm font-bold text-white">Statistik dieses Legs</h4>
+                ${statTable(names, statRows(m, leg.tally, false))}`;
+        }
+
+        // Matches aus der Zeit vor der Historie: Es gibt nur Werte je Leg, keine Aufnahmen
+        function olderHtml(x) {
+            const people = olderPlayers(x.e);
+            const names = people.map(p => p.name);
+            const same = people.every(p => p.x.legs.length === people[0].x.legs.length);
+            const x01 = x.group === 'x01';
+            const winner = people.findIndex(p => p.x.won);
+            const unit = x01 ? { name: 'Ø', digits: 1 } : { ...MODE_VIEW[x.group].leg };
+            return `
+                ${backButton()}
+                ${resultHtml(names, [people.map(p => p.x.t.legsWon)], x.solo ? -1 : winner, `${escapeHtml(gameTitle(x.g))} · Ergebnis in Legs`)}
+                <p class="info-note">Dieses Match stammt aus der Zeit vor der Match-Historie. Gespeichert sind nur Werte je Leg. Einzelne Aufnahmen, Punktestände, Dauer, Sets und Match-ID gibt es dafür nicht.${names.length < 2 && !x.solo ? ' Der Gegner hat keine Statistik oder ist nicht mehr gespeichert.' : ''}</p>
+                ${factsHtml([['Datum', `${formatTime(x.e)} Uhr`], ['Spielmodus', gameTitle(x.g)], ['Spieler', names.join(', ')], ['Legs', `${x.legs.length} gespielt`], ['Gewinner', x.solo ? 'allein gespielt' : winner >= 0 ? names[winner] : 'nicht gespeichert']])}
+                ${x01 ? `<div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-white">Statistik des Matches</h3>${statTable(names, [['Average', people.map(p => fixed(avgOf(p.x.t)))], ['First 9 Average', people.map(p => fixed(f9Of(p.x.t)))], ['Höchste Aufnahme', people.map(p => p.x.t.best || '–')], ['Geworfene Darts', people.map(p => p.x.t.darts)]])}</div>` : ''}
+                ${same ? `<div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-white">Werte je Leg</h3>${statTable(names, x.legs.map((_, i) => [`Leg ${i + 1}`, people.map(p => { const leg = p.x.legs[i]; return `${leg.w ? '✓ ' : ''}${unit.sign && !x01 ? unit.sign : x01 ? 'Ø ' : ''}${num(leg.a).toFixed(unit.digits)}${unit.unit || ''}, ${num(leg.d)} Darts`; })]))}</div>` : ''}`;
+        }
+
+        // ===== Profil: zwei Spieler vergleichen =====
+        // Verglichen wird nur innerhalb derselben Regeln, zum Beispiel 501 mit Double Out gegen 501 mit Double Out.
+        let versusName = '';
+        let versusKey = '';
+        const ENOUGH = { matches: 5, chances: 10 };
+
+        // Handicap-Matches und ältere Matches ohne gespeicherte Regeln haben keinen Schlüssel und bleiben draußen
+        function versusKeyOf(x) {
+            if (x.old || x.m.c.starts) return '';
+            return x.group === 'x01' ? `${x.g}|${x.m.c.in || 'straight'}|${x.m.c.out}` : x.g;
+        }
+        function versusTitle(key) {
+            const [g, start, out] = key.split('|');
+            return out ? `${g}, ${start === 'double' ? 'Double In, ' : ''}${out === 'double' ? 'Double Out' : 'Single Out'}` : modeTitle(g);
+        }
+
+        function versusHtml() {
+            const names = Object.keys(state.stats || {}).filter(n => !withoutStats(n) && n !== profileName);
+            const others = [...new Set([...state.players, ...state.roster].map(n => statsKey(n)).concat(names))].filter(n => !withoutStats(n) && n !== profileName);
+            if (!others.length) return '<p class="chart-empty">Für einen Vergleich brauchst du mindestens zwei Spieler.</p>';
+            const mine = entriesOf(profileName);
+            if (!others.includes(versusName)) {
+                const met = n => mine.filter(x => x.m && x.m.p.some(p => fold(p) === fold(n))).length;
+                versusName = [...others].sort((a, b) => met(b) - met(a))[0];
+            }
+            const rivalEntries = entriesOf(versusName);
+            const count = (list, key) => list.filter(x => versusKeyOf(x) === key).length;
+            const keys = [...new Set([...mine, ...rivalEntries].map(versusKeyOf).filter(Boolean))].map(key => ({ key, a: count(mine, key), b: count(rivalEntries, key) }))
+                .filter(k => k.a && k.b).sort((x, y) => Math.min(y.a, y.b) - Math.min(x.a, x.b) || y.a + y.b - x.a - x.b);
+            if (!keys.some(k => k.key === versusKey)) versusKey = keys.length ? keys[0].key : '';
+            const pick = `<label class="compare-row"><span>${escapeHtml(profileName)} gegen</span><select id="versus-name">${others.map(n => `<option value="${escapeHtml(n)}" ${n === versusName ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label>`;
+            const oldMeetings = meetingsOverall();
+            if (!keys.length) return `${pick}
+                <p class="info-note">${escapeHtml(profileName)} und ${escapeHtml(versusName)} haben noch keinen Spielmodus mit denselben Regeln gespielt, zu dem Aufnahmen gespeichert sind. Ältere Matches ohne gespeicherte Regeln lassen sich nicht fair vergleichen.</p>${oldMeetings}`;
+            return `${pick}
+                <label class="compare-row"><span>Spielmodus</span><select id="versus-key">${keys.map(k => `<option value="${k.key}" ${k.key === versusKey ? 'selected' : ''}>${escapeHtml(versusTitle(k.key))} (${k.a}/${k.b})</option>`).join('')}</select></label>
+                ${countRow()}
+                ${versusTable(mine, rivalEntries)}
+                ${oldMeetings}`;
+        }
+
+        // Bilanz über alle Regeln, auch aus der Zeit vor der Historie
+        function meetingsOverall() {
+            const rows = Object.entries((state.stats?.[profileName] || {}).vs || {}).filter(([key, v]) => Array.isArray(v) && num(v[1]) && validRival(key) && key.slice(key.indexOf('|') + 1) === fold(versusName))
+                .map(([key, v]) => ({ label: modeTitle(key.split('|')[0]), share: v[0] / v[1], value: `${v[0]} : ${v[1] - v[0]}`, detail: `${modeTitle(key.split('|')[0])}: ${pct(v[0], v[1])} gewonnen in ${matchWord(v[1])}` }));
+            return barsHtml('Alle direkten Begegnungen', rows);
+        }
+
+        function versusTable(mine, theirs) {
+            const pickList = list => lastOf(list.filter(x => versusKeyOf(x) === versusKey), trendCount);
+            const lists = [pickList(mine), pickList(theirs)];
+            const t = lists.map(sumTally);
+            // Siege gegen den Computer sagen nichts über den Vergleich zweier Menschen
+            const games = lists.map(list => list.filter(x => !x.solo && !x.m.p.some(n => fold(n) === fold(BOT_NAME))));
+            const x01 = versusKey.includes('|');
+            const few = (i, n = lists[i].length) => n < ENOUGH.matches ? `erst ${n} von ${ENOUGH.matches} Matches` : '';
+            const share = (label, hits) => [label, [0, 1].map(i => ({ v: t[i].turns ? 100 * hits(t[i]) / t[i].turns : null, text: fixed(t[i].turns ? 100 * hits(t[i]) / t[i].turns : null, 1, ' %'), note: `${hits(t[i])} von ${t[i].turns} Aufnahmen`, few: few(i) }))];
+            const rows = [
+                ...(x01 ? [
+                    ['Average', [0, 1].map(i => ({ v: avgOf(t[i]), text: fixed(avgOf(t[i])), note: `${whole(t[i].darts)} Darts`, few: few(i) }))],
+                    ['First 9 Average', [0, 1].map(i => ({ v: f9Of(t[i]), text: fixed(f9Of(t[i])), note: `${t[i].legs} Legs`, few: few(i) }))],
+                    ...(versusKey.endsWith('|double') ? [['Checkout-Quote', [0, 1].map(i => ({ v: coOf(t[i]), text: fixed(coOf(t[i]), 0, ' %'), note: `${t[i].coHit} von ${t[i].coTry} Chancen`, few: t[i].coTry < ENOUGH.chances ? `erst ${t[i].coTry} von ${ENOUGH.chances} Chancen` : few(i) }))]] : []),
+                    share('Aufnahmen ab 100', s => s.h100 + s.h140 + s.h171 + s.h180), share('Aufnahmen ab 140', s => s.h140 + s.h171 + s.h180),
+                    share('Aufnahmen ab 171', s => s.h171 + s.h180), share('180er', s => s.h180),
+                    ['Höchstes Checkout', [0, 1].map(i => ({ v: t[i].co || null, text: t[i].co || '–', note: '', few: few(i) }))]
+                ] : []),
+                ['Gewinnquote', [0, 1].map(i => { const v = winRate(games[i]); return { v, text: fixed(v, 0, ' %'), note: `${games[i].filter(x => x.won).length} von ${games[i].length} gewonnen`, few: few(i, games[i].length) }; })]
+            ];
+            const direct = lists[0].filter(x => x.m.p.length === 2 && x.m.p.some(n => fold(n) === fold(versusName)));
+            const won = direct.filter(x => x.won).length;
+            const thin = rows.some(([, pair]) => pair.some(c => c.few));
+            return `
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+                    <p class="text-xs font-semibold text-slate-400">${escapeHtml(versusTitle(versusKey))} · ${lists[0].length} und ${matchWord(lists[1].length)}</p>
+                    <div class="versus-table" role="table" aria-label="Vergleich">
+                        <div class="versus-head" role="row"><b role="columnheader">${escapeHtml(profileName)}</b><span role="columnheader"></span><b role="columnheader">${escapeHtml(versusName)}</b></div>
+                        ${rows.map(([label, pair]) => {
+                            const fair = pair.every(c => !c.few && c.v !== null);
+                            const cell = i => { const c = pair[i]; const lead = fair && c.v > pair[1 - i].v && c.text !== pair[1 - i].text; return `<div role="cell" class="${c.few ? 'few' : lead ? 'lead' : ''}"><strong>${c.text}${lead ? '<span class="sr-only"> (besser)</span>' : ''}</strong><small>${c.few || c.note}</small></div>`; };
+                            return `<div role="row">${cell(0)}<span role="rowheader">${label}</span>${cell(1)}</div>`;
+                        }).join('')}
+                        <div role="row"><div role="cell" class="${won > direct.length - won ? 'lead' : ''}"><strong>${won}</strong><small>Siege</small></div><span role="rowheader">Direkte Begegnungen</span><div role="cell" class="${won < direct.length - won ? 'lead' : ''}"><strong>${direct.length - won}</strong><small>Siege</small></div></div>
+                    </div>
+                    <p class="trend-note">${thin ? `Graue Werte beruhen auf zu wenigen Daten. Ab ${ENOUGH.matches} Matches und ${ENOUGH.chances} Checkout-Chancen je Spieler zeigt die App, wer vorne liegt.` : 'Blau markiert ist der bessere Wert.'} Handicap-Matches zählen hier nicht, bei der Gewinnquote auch keine Spiele gegen den Computer.</p>
+                </div>`;
+        }
+
+        // ----- Bedienung der neuen Reiter -----
+        function profileTabHtml() {
+            return { trend: trendHtml, matches: matchesHtml, versus: versusHtml }[profileTab]();
+        }
+
+        function bindMatchViews() {
+            const body = document.getElementById('profile-body');
+            body.addEventListener('click', e => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                const d = btn.dataset;
+                let focus = '';
+                const again = (attr, value) => { focus = `[data-${attr}="${value}"]`; };
+                if (d.profileTab !== undefined) { profileTab = d.profileTab; matchOpen = null; again('profile-tab', profileTab); }
+                else if (d.trendCount !== undefined) { trendCount = Number(d.trendCount); again('trend-count', trendCount); }
+                else if (d.trendGroup !== undefined) { trendGroup = d.trendGroup; again('trend-group', trendGroup); }
+                else if (d.trendStart !== undefined) { trendStart = d.trendStart; again('trend-start', trendStart); }
+                else if (d.matchGroup !== undefined) { matchGroup = d.matchGroup; matchLimit = 20; again('match-group', matchGroup); }
+                else if (d.matchMore !== undefined) matchLimit += 20;
+                else if (d.matchLeg !== undefined) { matchLeg = Number(d.matchLeg); again('match-leg', matchLeg); }
+                else if (d.openMatch !== undefined) { matchScroll = profileTab === 'matches' ? window.scrollY : 0; matchOpen = d.openMatch; matchLeg = 0; profileTab = 'matches'; focus = '[data-match-back]'; }
+                else if (d.matchBack !== undefined) { again('open-match', matchOpen); matchOpen = null; }
+                else return;
+                const legs = body.querySelector('.leg-row')?.scrollLeft || 0;
+                renderProfile();
+                if (d.matchLeg !== undefined) body.querySelector('.leg-row').scrollLeft = legs;
+                if (d.openMatch !== undefined) window.scrollTo(0, 0);
+                if (d.matchBack !== undefined) window.scrollTo(0, matchScroll);
+                if (focus) body.querySelector(focus)?.focus({ preventScroll: true });
+            });
+            body.addEventListener('change', e => {
+                if (e.target.id === 'versus-name') versusName = e.target.value;
+                else if (e.target.id === 'versus-key') versusKey = e.target.value;
+                else return;
+                const id = e.target.id;
+                renderProfile();
+                document.getElementById(id).focus({ preventScroll: true });
+            });
+        }
         function revertFixture(fix) {
             const [wl, ll] = String(fix.legsScore || '0:0').split(':').map(Number);
             const loser = fix.home === fix.winner ? fix.away : fix.home;
@@ -6181,7 +7430,9 @@ uniquePlayers.forEach(ensureLeague);
                 const score = game.players.map(p => game.cfg.setsToWin > 1 ? num(p.sets) : num(game.matchLegs[p.name]));
                 state.ko.results[koKey(round, index)] = { winner: game.winner, score };
             }
+            keepMatch();
             saveMatchStats();
+            flushMatches();
             const fixtures = state.leagueSchedule.fixtures || [];
             if (game.cfg.leagueEnabled && fixtures.length && fixtures.every(f => f.completed)) {
                 settleTitle(state.leagueSchedule, leagueChampions(), 'leagues');
@@ -6532,6 +7783,8 @@ uniquePlayers.forEach(ensureLeague);
         function awardLegWin(winnerIdx) {
             const winner = game.players[winnerIdx];
             const loser = game.players.find((_, idx) => idx !== winnerIdx);
+            logTurn();
+            logLegEnd(winnerIdx);
             game.matchLegs = game.matchLegs || {};
             game.matchLegs[winner.name] = (game.matchLegs[winner.name] || 0) + 1;
             game.matchLegs[loser ? loser.name : ''] = game.matchLegs[loser ? loser.name : ''] || 0;
@@ -6554,6 +7807,7 @@ uniquePlayers.forEach(ensureLeague);
             if (winner.sets >= game.cfg.setsToWin) {
                 game.finished = true;
                 game.winner = winner.name;
+                game.endedAt = Date.now();
                 const winnerMatchLegs = game.matchLegs[winner.name] || 0;
                 const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
                 game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
@@ -6597,6 +7851,7 @@ uniquePlayers.forEach(ensureLeague);
             game.winner = null;
             game.round = 1;
             game.activeIdx = game.legStarter || 0;
+            logLegStart();
             turnChangedAt = performance.now();
         }
 
@@ -6620,6 +7875,8 @@ uniquePlayers.forEach(ensureLeague);
         }
 
         function advanceTurn() {
+            logTurn(true);
+            game.turnLogged = false;
             if (!isX01Mode()) game.players[game.activeIdx].last = game.turnDarts.map(d => d.label).join(' ') || '–';
             game.turnDarts = [];
             game.halfitUsedTarget = false;
@@ -6679,6 +7936,7 @@ uniquePlayers.forEach(ensureLeague);
                 .map((p, idx) => (!p.eliminated ? { p, idx } : null))
                 .filter(Boolean);
             if (alive.length === 1) {
+                logTurn();
                 game.activeIdx = alive[0].idx;
                 awardLegWin(alive[0].idx);
                 return true;
@@ -6695,6 +7953,7 @@ uniquePlayers.forEach(ensureLeague);
                 const leads = game.players.every((op, opIdx) =>
                     opIdx === idx || p.score >= op.score);
                 if (closed && leads) {
+                    logTurn();
                     game.activeIdx = idx;
                     awardLegWin(idx);
                     return true;
@@ -6968,6 +8227,7 @@ uniquePlayers.forEach(ensureLeague);
             const nextScore = p.score - val;
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
 
+            logVisit(isBust ? [-val] : darts < 3 ? [val, darts] : [val]);
             if (!isBust) {
                 p.score = nextScore;
                 p.legPoints += val;
@@ -7017,6 +8277,7 @@ uniquePlayers.forEach(ensureLeague);
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && (nextScore === 1 || (nextScore === 0 && mult !== 2)));
 
             if (isBust) {
+                logVisit([...game.turnDarts, { label }].map(d => dartCode(d.label)));
                 p.legDarts += 3 - game.turnDarts.length;
                 p.setDarts += 3 - game.turnDarts.length;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -7042,6 +8303,7 @@ uniquePlayers.forEach(ensureLeague);
 
             if (nextScore === 0) {
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                logVisit(game.turnDarts.map(d => dartCode(d.label)));
                 recordTurn(p, sum, game.turnDarts.length, true);
                 awardLegWin(game.activeIdx);
             }
@@ -7055,7 +8317,7 @@ uniquePlayers.forEach(ensureLeague);
             const turnSum = game.turnDarts.reduce((s, d) => s + d.pts, 0) + pts;
             if (p.score + pts > 301) {
                 p.score -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
-                game.turnDarts = [{ label: 'Bust', pts: 0 }];
+                game.turnDarts = [{ label: 'Bust', pts: 0, c: [...game.turnDarts.map(d => dartCode(d.label)), dartCode(label)] }];
                 showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
                 cueSound('bust');
                 count(p, { bust: 1 });
@@ -7096,6 +8358,7 @@ uniquePlayers.forEach(ensureLeague);
             triggerSub26IfNeeded(sum);
             pushUndo();
             const p = game.players[game.activeIdx];
+            logVisit(game.turnDarts.map(d => dartCode(d.label)));
             p.legDarts += 3 - game.turnDarts.length;
             p.setDarts += 3 - game.turnDarts.length;
             recordTurn(p, sum, 3);
@@ -8323,6 +9586,7 @@ uniquePlayers.forEach(ensureLeague);
                         player.setDarts -= player.legDarts;
                     }
                 });
+                game.log?.push({ x: 1 });
                 resetLegScores();
                 renderMatch();
             });
@@ -8402,13 +9666,14 @@ uniquePlayers.forEach(ensureLeague);
                 if (btn) checkout(Number(btn.dataset.co));
             });
             document.getElementById('reset-stats-btn').addEventListener('click', () => requestConfirmation(
-                ...(loadCloud() ? ['Für alle zurücksetzen?', 'Achtung: Die Statistiken aller Spieler werden auf allen Handys der Gruppe gelöscht. Das lässt sich nicht rückgängig machen.', 'Für alle löschen'] : ['Statistik zurücksetzen?', 'Alle Spielerstatistiken werden gelöscht.', 'Zurücksetzen']),
+                ...(loadCloud() ? ['Für alle zurücksetzen?', 'Achtung: Die Statistiken und gespeicherten Matches aller Spieler werden auf allen Handys der Gruppe gelöscht. Das lässt sich nicht rückgängig machen.', 'Für alle löschen'] : ['Statistik zurücksetzen?', 'Alle Spielerstatistiken und gespeicherten Matches werden gelöscht.', 'Zurücksetzen']),
                 async () => {
                     if (loadCloud()) {
-                        if (await rewriteShared(() => true, () => cleanStat())) showToast('Die gemeinsame Statistik ist zurückgesetzt.');
+                        if (await rewriteShared(() => true, () => cleanStat()) && await resetSharedMatches()) showToast('Die gemeinsame Statistik ist zurückgesetzt.');
                         return;
                     }
                     state.stats = {};
+                    dropMatches('');
                     saveState();
                     renderStats();
                 }));
@@ -8503,6 +9768,7 @@ uniquePlayers.forEach(ensureLeague);
                     const act = atcBtn.dataset.atc;
                     const step = act === 'triple' ? 3 : act === 'double' ? 2 : act === 'hit' ? 1 : 0;
                     noteTarget(p, p.atcTarget > 20 ? 25 : p.atcTarget, step, step);
+                    game.turnDarts.push({ label: act, pts: step, darts: 1 });
                     if (step > 0) {
                         p.atcTarget = p.atcTarget > 20 ? 22 : Math.min(21, p.atcTarget + step);
                         p.score = Math.min(21, p.atcTarget);
@@ -8512,7 +9778,6 @@ uniquePlayers.forEach(ensureLeague);
                             return;
                         }
                     }
-                    game.turnDarts.push({ label: act, pts: step, darts: 1 });
                     renderMatch();
                     return;
                 }
@@ -8646,7 +9911,7 @@ uniquePlayers.forEach(ensureLeague);
                             p.eliminated = true;
                         }
                     }
-                    game.turnDarts.push({ label: kind === 'activate' ? `D${p.killerNum}` : kind === 'self' ? 'Selbst -1' : 'Miss', pts: 0, darts: 1 });
+                    game.turnDarts.push({ label: kind === 'activate' ? `D${p.killerNum}` : kind === 'self' ? 'Selbst -1' : 'Miss', pts: 0, darts: 1, c: { activate: 'a', self: 's' }[kind] || 'm' });
                     if (checkKillerWinner()) {
                         renderMatch();
                         return;
@@ -8680,7 +9945,7 @@ uniquePlayers.forEach(ensureLeague);
                             target.lives = 0;
                             target.eliminated = true;
                         }
-                        game.turnDarts.push({ label: `${target.name} -1`, pts: 0, darts: 1 });
+                        game.turnDarts.push({ label: `${target.name} -1`, pts: 0, darts: 1, c: targetIdx });
                     }
                     if (checkKillerWinner()) {
                         renderMatch();
@@ -8741,11 +10006,14 @@ uniquePlayers.forEach(ensureLeague);
                 const btn = e.target.closest('[data-profile]');
                 if (!btn) return;
                 profileName = btn.dataset.profile;
+                matchOpen = null;
+                matchLimit = 20;
                 renderProfile();
                 document.querySelector('#profile-players [aria-pressed="true"]')?.focus();
             });
             bindProfile();
-            window.addEventListener('resize', () => { if (currentView === 'profile') renderAvgChart(); });
+            bindMatchViews();
+            window.addEventListener('resize', () => { if (currentView === 'profile') { renderAvgChart(); drawTrends(); } });
 
             document.getElementById('nav-bracket-btn').addEventListener('click', () => showView('bracket'));
             document.getElementById('ko-random-btn').addEventListener('click', () => redrawKo(true));
@@ -8778,6 +10046,7 @@ uniquePlayers.forEach(ensureLeague);
             bindDialogAccessibility();
             try { lastSaved = localStorage.getItem(STORAGE_KEY); } catch { /* kein Speicher */ }
             if (!restoreActiveGame()) showView('setup');
+            loadMatches();
 
             installManifest();
             setupOffline();

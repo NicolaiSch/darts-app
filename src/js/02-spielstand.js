@@ -195,6 +195,7 @@
             const winner = game && game.finished && !open && currentView === 'match' && game.players.find(p => p.name === game.winner);
             if (winner) showWinnerModal(winner);
             syncing = false;
+            loadMatches();
         }
 
         function parseBackup(payload) {
@@ -282,6 +283,7 @@
                 },
                 activeGame: data.activeGame || null,
                 activeUndoStack: undoHistory.slice(-60),
+                unsaved: [],
                 activeNumpadBuffer: buffer
             };
         }
@@ -289,6 +291,7 @@
         async function exportBackup() {
             const backupData = {
                 ...state,
+                unsaved: [],
                 activeGame: game,
                 activeUndoStack: undoStack.slice(-60),
                 activeNumpadBuffer: numpadBuffer
@@ -297,7 +300,8 @@
                 schemaVersion: 1,
                 appVersion: APP_VERSION,
                 exportedAt: new Date().toISOString(),
-                data: backupData
+                data: backupData,
+                matches: allMatches()
             };
             const fileName = `darts-by-nico-backup-${new Date().toISOString().slice(0, 10)}.json`;
             const file = new File([JSON.stringify(payload, null, 2)], fileName, { type: 'application/json' });
@@ -325,11 +329,13 @@
 
         async function importBackupFile(file) {
             try {
-                if (file.size > 5 * 1024 * 1024) {
-                    throw new Error('Die Sicherungsdatei ist größer als 5 MB.');
+                if (file.size > 30 * 1024 * 1024) {
+                    throw new Error('Die Sicherungsdatei ist größer als 30 MB.');
                 }
                 const text = await file.text();
-                const backup = parseBackup(JSON.parse(text));
+                const payload = JSON.parse(text);
+                const backup = parseBackup(payload);
+                const saved = (Array.isArray(payload.matches) ? payload.matches : []).map(cleanMatch).filter(Boolean);
                 requestConfirmation(
                     'Sicherung importieren?',
                     `Die aktuellen Spieler-, Liga- und Matchdaten werden durch die Daten aus der Datei ersetzt.${loadCloud() ? ' Die gemeinsame Statistik bleibt unverändert.' : ''}`,
@@ -341,6 +347,8 @@
                             backup.stats = state.stats;
                             saveCloud(cloud);
                         }
+                        // Matches kommen nur dazu, die Nummer verhindert doppelte. Noch nicht abgelegte bleiben erhalten.
+                        backup.unsaved = [...(state.unsaved || []), ...saved.map(m => ({ scope: '', m }))];
                         state = backup;
                         game = null;
                         undoStack = [];
@@ -348,6 +356,7 @@
                         activeLeagueFixtureId = null;
                         if (!restoreActiveGame(false)) showView('setup');
                         saveState();
+                        flushMatches();
                         showToast(game ? 'Sicherung importiert und Match wiederhergestellt.' : 'Sicherung importiert.');
                         const focusId = game ? (game.finished ? 'winner-ok-btn' : 'undo-btn') : 'start-match-btn';
                         document.getElementById(focusId).focus();

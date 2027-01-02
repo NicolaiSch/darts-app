@@ -1,5 +1,5 @@
     (() => {
-        const APP_VERSION = '3.3.2';
+        const APP_VERSION = '3.4.0';
         const STORAGE_KEY = 'darts_by_nico_v1';
         // Aufgaben: [Titel, Aufgabe, geschafft wenn …]. Neue Aufgaben nur hinten anfügen, laufende Matches merken sich die Nummer.
         const CHAOS_TASKS = [

@@ -20,6 +20,7 @@
                 chaosTasks: cfg.mode === 'chaos' ? drawChaosTasks() : null,
                 challenge: null,
                 bonusTask: null,
+                ...newMatchLog(),
                 ...extra
             };
             game.players.forEach(p => {
@@ -101,7 +102,8 @@
 
         function pushUndo() {
             if (!game) return;
-            undoStack.push(JSON.stringify({ game, numpadBuffer }));
+            // Die Aufnahmen wachsen nur an: Für „Zurück“ reicht es, ihre Anzahl zu merken
+            undoStack.push(JSON.stringify({ game: { ...game, log: undefined }, numpadBuffer, ...(game.log ? { cut: game.log.length } : {}) }));
             if (undoStack.length > 60) undoStack.shift();
         }
 
@@ -109,10 +111,12 @@
             if (!undoStack.length) return;
             stopCues();
             dartMult = 1;
+            const log = game.log;
             let snap;
             do { snap = JSON.parse(undoStack.pop()); } while (undoStack.length && snap.game.players[snap.game.activeIdx].bot);
             const style = game.cfg.inputStyle;
             game = snap.game;
+            if (log && snap.cut !== undefined) game.log = log.slice(0, snap.cut);
             numpadBuffer = snap.numpadBuffer || '';
             if (isX01Mode() && game.cfg.inputStyle !== style) switchInput(style);
             renderMatch();

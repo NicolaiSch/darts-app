@@ -13,20 +13,22 @@ STAND = HIER / 'tests' / 'stand.json'      # Prüfsummen der zuletzt erfolgreich
 # Läuft immer: spielt jeden Modus komplett durch und rechnet die Statistik nach
 IMMER = ['durchspielen', 'x01_regeln']
 MODI = ['first9', 'statistik_modi', 'cricket_zahlen', 'bullseye_jagd', 'party_kategorien', 'randfaelle']
+MATCHES = ['match_archiv', 'match_abgleich', 'match_statistik']
 OPTIK = ['geraete', 'layout_match', 'tablet', 'bildschirmrand', 'hell_dunkel']
 WOLKE = ['first9', 'sicherung_gaeste', 'datenbank', 'gruppencode', 'neue_spieler', 'gast', 'profil_modi']
 PROFIL = ['first9', 'profil_x01', 'profil_modi', 'statistik_modi']
 # Welche Datei braucht welche Tests? '*' = alle
 KARTE = {
-    'design.css': OPTIK + ['bedienung', 'profil_modi'], 'tailwind.css': [], 'kopf.html': ['startanimation', 'training_offline', 'hell_dunkel'], 'ende.html': [],
+    'design.css': OPTIK + ['match_statistik'] + ['bedienung', 'profil_modi'], 'tailwind.css': [], 'kopf.html': ['startanimation', 'training_offline', 'hell_dunkel'], 'ende.html': [],
     'startanimation.js': ['startanimation'], 'seite.html': '*',
     '01-grundlagen': MODI, '02-spielstand': '*', '03-fenster': ['bedienung', 'randfaelle', 'gruppencode', 'liga_turnier'],
     '04-auswahl': ['bedienung', 'liga_turnier', 'gast', 'neue_spieler', 'party_kategorien', 'cricket_zahlen', 'statistik_modi', 'geraete'],
-    '05-liga': ['liga_turnier', 'liga_rangliste', 'sicherung_gaeste'], '06-match': MODI + ['liga_turnier', 'liga_rangliste', 'layout_match'], '07-aufzeichnung': MODI + PROFIL,
-    '08-datenbank': WOLKE, '09-statistik': WOLKE + PROFIL + MODI, '10-profil': PROFIL, '11-training': ['training_offline', 'doppel_ueben', 'profil_modi'],
-    '12-profilseite': PROFIL + ['training_offline'], '13-abschluss': ['liga_turnier', 'liga_rangliste', 'statistik_modi', 'datenbank'], '14-computer': ['liga_turnier', 'randfaelle', 'bedienung'],
+    '05-liga': ['liga_turnier', 'liga_rangliste', 'sicherung_gaeste'], '06-match': MODI + ['liga_turnier', 'liga_rangliste', 'layout_match', *MATCHES], '07-aufzeichnung': MODI + PROFIL,
+    '08-datenbank': WOLKE + MATCHES, '09-statistik': WOLKE + PROFIL + MODI + MATCHES, '10-profil': PROFIL + MATCHES,
+    '10a-matcharchiv': WOLKE + MATCHES, '10b-matchauswertung': MATCHES, '12a-verlauf': MATCHES, '12b-matchliste': MATCHES, '12c-vergleich': MATCHES, '11-training': ['training_offline', 'doppel_ueben', 'profil_modi'],
+    '12-profilseite': PROFIL + MATCHES + ['training_offline'], '13-abschluss': ['liga_turnier', 'liga_rangliste', 'statistik_modi', 'datenbank', *MATCHES], '14-computer': ['liga_turnier', 'randfaelle', 'bedienung'],
     '15-app-technik': ['training_offline', 'gruppencode'], '16-ligatabelle': ['liga_turnier', 'liga_rangliste'], '17-ton-farben': ['ton', 'hell_dunkel', 'bildschirmrand'],
-    '18-spielregeln': MODI + ['liga_turnier', 'randfaelle'], '19-uboot': ['uboot'], '20-eingabe': MODI + ['bedienung', 'ton', 'uboot', 'layout_match'],
+    '18-spielregeln': MODI + MATCHES + ['liga_turnier', 'randfaelle'], '19-uboot': ['uboot'], '20-eingabe': MODI + MATCHES + ['bedienung', 'ton', 'uboot', 'layout_match'],
     '21-spezialspiele': MODI + ['layout_match', 'tablet', 'geraete'], '22-matchanzeige': ['bedienung', 'layout_match', 'tablet', 'geraete', 'randfaelle'],
     '23-ligaseite': ['liga_turnier', 'liga_rangliste'], '24-turnier': ['liga_turnier'], '25-bedienung': '*',
 }

@@ -236,7 +236,7 @@
                     do {
                         run.again = false;
                         // Bei zwei offenen Fenstern gleicht immer nur eines ab
-                        cloudError = navigator.locks ? await navigator.locks.request(CLOUD_KEY, () => syncOnce(force)) : await syncOnce(force);
+                        cloudError = navigator.locks ? await navigator.locks.request(CLOUD_KEY, () => syncAll(force)) : await syncAll(force);
                     } while (run.again && !cloudError);
                 } catch {
                     cloudError = 'offline';
@@ -250,6 +250,9 @@
             renderCloud();
             return run.promise;
         }
+
+        // Erst die Statistik, dann die gespeicherten Matches
+        const syncAll = async force => await syncOnce(force) || await syncMatches(force);
 
         async function syncOnce(force) {
             let c = loadCloud();
@@ -294,6 +297,7 @@
             cloudPulledAt = Date.now();
             if (JSON.stringify([state.stats, state.roster, state.players]) !== before.text) {
                 saveState();
+                matchesPulledAt = 0;
                 refreshShared();
             }
             return c.purge ? purgeRemoved(code, docs) : '';
@@ -367,6 +371,7 @@
             state.stats = {};
             names.forEach(name => statsFor(name));
             saveState();
+            await loadMatches();
             refreshShared();
             await syncStats(true);
             return '';
@@ -377,7 +382,9 @@
             if (!c) return;
             clearTimeout(cloudTimer);
             state.stats = cleanStats(c.local);
+            dropMatches(c.code);
             saveCloud(null);
+            loadMatches();
             cloudError = '';
             saveState();
             refreshShared();
@@ -414,7 +421,7 @@
             document.getElementById('cloud-off').classList.toggle('hidden', Boolean(c));
             document.getElementById('cloud-on').classList.toggle('hidden', !c);
             const status = document.getElementById('cloud-status');
-            const waiting = c && Boolean(c.inflight || pendingChanges(c.base));
+            const waiting = c && Boolean(c.inflight || pendingChanges(c.base) || matchesWaiting());
             const at = c && c.at ? new Date(c.at).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
             status.textContent = message || (!c ? '' : cloudBusy ? 'Wird abgeglichen …'
                 : cloudError ? `${cloudError === 'offline' ? 'Gerade keine Verbindung.' : cloudError}${waiting ? ' Neue Ergebnisse sind gespeichert und werden nachgereicht.' : ''}`
@@ -452,7 +459,7 @@
             document.getElementById('cloud-leave-btn').addEventListener('click', () => {
                 settings.close();
                 const c = loadCloud();
-                const waiting = c && (c.inflight || pendingChanges(c.base));
+                const waiting = c && (c.inflight || pendingChanges(c.base) || matchesWaiting());
                 requestConfirmation('Verbindung trennen?', `Dieses Handy zeigt dann wieder seine eigene Statistik. Die gemeinsame bleibt für die anderen erhalten.${waiting ? ' Achtung: Noch nicht übertragene Ergebnisse gehen verloren.' : ''}`, 'Trennen', disconnectCloud);
             });
             // In Auswahl und Profil regelmäßig nachsehen, damit neue Spieler anderer Handys von selbst erscheinen.

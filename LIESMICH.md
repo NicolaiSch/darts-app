@@ -27,7 +27,12 @@ Auf dem Handy läuft nur die fertige `index.html`. Bearbeitet wird in `src/`, da
 | Turnier | `24-turnier` |
 | Gemeinsame Statistik (Firebase) | `08-datenbank` |
 | Welche Werte je Spielmodus gezählt werden | `09-statistik` |
-| Spielerprofile | `12-profilseite` |
+| Gespeicherte Matches, Abgleich der Matches mit Firebase | `10a-matcharchiv` |
+| Nachrechnen gespeicherter Matches, neuer Spielmodus in der Historie | `10b-matchauswertung` |
+| Spielerprofile, Reiter „Werte“ | `12-profilseite` |
+| Reiter „Verlauf“ mit Diagrammen und Rekorden | `12a-verlauf` |
+| Reiter „Matches“ und ein Match im Einzelnen | `12b-matchliste` |
+| Reiter „Vergleich“ | `12c-vergleich` |
 | Doppel-Training | `11-training` |
 | Computergegner | `14-computer` |
 | Update und Offline-Betrieb | `15-app-technik` |
@@ -40,6 +45,10 @@ Auf dem Handy läuft nur die fertige `index.html`. Bearbeitet wird in `src/`, da
 | Was beim Antippen passiert | `25-bedienung` |
 
 Die Dateien werden in der Reihenfolge ihrer Nummern zusammengesetzt und teilen sich alle Funktionen.
+
+## Wie Matches gespeichert werden
+
+Ein beendetes Match besteht nur aus Spielern, Regeln und allen Aufnahmen. Punktestände, Sieger und Durchschnitte rechnet die App daraus nach, gespeichert werden sie nicht. Die Matches liegen auf dem Gerät in IndexedDB (`darts_by_nico_matches`) und mit Gruppencode zusätzlich in Firebase unter `gruppen/<Code>/ergebnisse/m_<Match-ID>`. Die Match-ID verhindert doppelte Einträge. Die Regeln in Firebase müssen dafür nicht geändert werden.
 
 ## Ablauf bei jeder Änderung
 

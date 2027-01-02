@@ -6,6 +6,8 @@
         function awardLegWin(winnerIdx) {
             const winner = game.players[winnerIdx];
             const loser = game.players.find((_, idx) => idx !== winnerIdx);
+            logTurn();
+            logLegEnd(winnerIdx);
             game.matchLegs = game.matchLegs || {};
             game.matchLegs[winner.name] = (game.matchLegs[winner.name] || 0) + 1;
             game.matchLegs[loser ? loser.name : ''] = game.matchLegs[loser ? loser.name : ''] || 0;
@@ -28,6 +30,7 @@
             if (winner.sets >= game.cfg.setsToWin) {
                 game.finished = true;
                 game.winner = winner.name;
+                game.endedAt = Date.now();
                 const winnerMatchLegs = game.matchLegs[winner.name] || 0;
                 const loserMatchLegs = loser ? (game.matchLegs[loser.name] || 0) : 0;
                 game.legsAtMatchEnd = { winnerLegs: winnerMatchLegs, loserLegs: loserMatchLegs };
@@ -71,6 +74,7 @@
             game.winner = null;
             game.round = 1;
             game.activeIdx = game.legStarter || 0;
+            logLegStart();
             turnChangedAt = performance.now();
         }
 
@@ -94,6 +98,8 @@
         }
 
         function advanceTurn() {
+            logTurn(true);
+            game.turnLogged = false;
             if (!isX01Mode()) game.players[game.activeIdx].last = game.turnDarts.map(d => d.label).join(' ') || '–';
             game.turnDarts = [];
             game.halfitUsedTarget = false;
@@ -153,6 +159,7 @@
                 .map((p, idx) => (!p.eliminated ? { p, idx } : null))
                 .filter(Boolean);
             if (alive.length === 1) {
+                logTurn();
                 game.activeIdx = alive[0].idx;
                 awardLegWin(alive[0].idx);
                 return true;
@@ -169,6 +176,7 @@
                 const leads = game.players.every((op, opIdx) =>
                     opIdx === idx || p.score >= op.score);
                 if (closed && leads) {
+                    logTurn();
                     game.activeIdx = idx;
                     awardLegWin(idx);
                     return true;

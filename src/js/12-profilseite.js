@@ -298,11 +298,19 @@
                 body.innerHTML = '<p class="chart-empty">Noch keine Spieler. Lege im Setup einen Spieler an.</p>';
                 return;
             }
+            if (profileTab !== 'values') {
+                const left = body.querySelector('.mode-row')?.scrollLeft || 0;
+                body.innerHTML = tabsHtml() + profileTabHtml();
+                const row = body.querySelector('.mode-row');
+                if (row) row.scrollLeft = left;
+                drawTrends();
+                return;
+            }
             const a = stats[profileName] || {};
             // Gespielte Modi zuerst
             const modes = ['x01', ...MODE_IDS.slice(1), 'drill'].map(id => [id, playedMode(a, id)]).sort((x, y) => y[1] - x[1]);
             const scroll = body.querySelector('.mode-row')?.scrollLeft || 0;
-            body.innerHTML = `
+            body.innerHTML = `${tabsHtml()}
                 <div class="mode-row" role="group" aria-label="Spielmodus wählen">
                     <button type="button" data-profile-mode="all" aria-pressed="${profileMode === 'all'}">Übersicht</button>
                     ${modes.map(([id, played]) => `<button type="button" data-profile-mode="${id}" aria-pressed="${profileMode === id}" ${played ? '' : 'class="unplayed"'}>${modeTitle(id)}</button>`).join('')}

@@ -452,6 +452,7 @@
                         player.setDarts -= player.legDarts;
                     }
                 });
+                game.log?.push({ x: 1 });
                 resetLegScores();
                 renderMatch();
             });
@@ -531,13 +532,14 @@
                 if (btn) checkout(Number(btn.dataset.co));
             });
             document.getElementById('reset-stats-btn').addEventListener('click', () => requestConfirmation(
-                ...(loadCloud() ? ['Für alle zurücksetzen?', 'Achtung: Die Statistiken aller Spieler werden auf allen Handys der Gruppe gelöscht. Das lässt sich nicht rückgängig machen.', 'Für alle löschen'] : ['Statistik zurücksetzen?', 'Alle Spielerstatistiken werden gelöscht.', 'Zurücksetzen']),
+                ...(loadCloud() ? ['Für alle zurücksetzen?', 'Achtung: Die Statistiken und gespeicherten Matches aller Spieler werden auf allen Handys der Gruppe gelöscht. Das lässt sich nicht rückgängig machen.', 'Für alle löschen'] : ['Statistik zurücksetzen?', 'Alle Spielerstatistiken und gespeicherten Matches werden gelöscht.', 'Zurücksetzen']),
                 async () => {
                     if (loadCloud()) {
-                        if (await rewriteShared(() => true, () => cleanStat())) showToast('Die gemeinsame Statistik ist zurückgesetzt.');
+                        if (await rewriteShared(() => true, () => cleanStat()) && await resetSharedMatches()) showToast('Die gemeinsame Statistik ist zurückgesetzt.');
                         return;
                     }
                     state.stats = {};
+                    dropMatches('');
                     saveState();
                     renderStats();
                 }));
@@ -632,6 +634,7 @@
                     const act = atcBtn.dataset.atc;
                     const step = act === 'triple' ? 3 : act === 'double' ? 2 : act === 'hit' ? 1 : 0;
                     noteTarget(p, p.atcTarget > 20 ? 25 : p.atcTarget, step, step);
+                    game.turnDarts.push({ label: act, pts: step, darts: 1 });
                     if (step > 0) {
                         p.atcTarget = p.atcTarget > 20 ? 22 : Math.min(21, p.atcTarget + step);
                         p.score = Math.min(21, p.atcTarget);
@@ -641,7 +644,6 @@
                             return;
                         }
                     }
-                    game.turnDarts.push({ label: act, pts: step, darts: 1 });
                     renderMatch();
                     return;
                 }
@@ -775,7 +777,7 @@
                             p.eliminated = true;
                         }
                     }
-                    game.turnDarts.push({ label: kind === 'activate' ? `D${p.killerNum}` : kind === 'self' ? 'Selbst -1' : 'Miss', pts: 0, darts: 1 });
+                    game.turnDarts.push({ label: kind === 'activate' ? `D${p.killerNum}` : kind === 'self' ? 'Selbst -1' : 'Miss', pts: 0, darts: 1, c: { activate: 'a', self: 's' }[kind] || 'm' });
                     if (checkKillerWinner()) {
                         renderMatch();
                         return;
@@ -809,7 +811,7 @@
                             target.lives = 0;
                             target.eliminated = true;
                         }
-                        game.turnDarts.push({ label: `${target.name} -1`, pts: 0, darts: 1 });
+                        game.turnDarts.push({ label: `${target.name} -1`, pts: 0, darts: 1, c: targetIdx });
                     }
                     if (checkKillerWinner()) {
                         renderMatch();
@@ -870,11 +872,14 @@
                 const btn = e.target.closest('[data-profile]');
                 if (!btn) return;
                 profileName = btn.dataset.profile;
+                matchOpen = null;
+                matchLimit = 20;
                 renderProfile();
                 document.querySelector('#profile-players [aria-pressed="true"]')?.focus();
             });
             bindProfile();
-            window.addEventListener('resize', () => { if (currentView === 'profile') renderAvgChart(); });
+            bindMatchViews();
+            window.addEventListener('resize', () => { if (currentView === 'profile') { renderAvgChart(); drawTrends(); } });
 
             document.getElementById('nav-bracket-btn').addEventListener('click', () => showView('bracket'));
             document.getElementById('ko-random-btn').addEventListener('click', () => redrawKo(true));
@@ -907,6 +912,7 @@
             bindDialogAccessibility();
             try { lastSaved = localStorage.getItem(STORAGE_KEY); } catch { /* kein Speicher */ }
             if (!restoreActiveGame()) showView('setup');
+            loadMatches();
 
             installManifest();
             setupOffline();

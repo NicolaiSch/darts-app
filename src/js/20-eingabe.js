@@ -69,6 +69,7 @@
             const nextScore = p.score - val;
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && nextScore === 1);
 
+            logVisit(isBust ? [-val] : darts < 3 ? [val, darts] : [val]);
             if (!isBust) {
                 p.score = nextScore;
                 p.legPoints += val;
@@ -118,6 +119,7 @@
             const isBust = nextScore < 0 || (game.cfg.x01Out === 'double' && (nextScore === 1 || (nextScore === 0 && mult !== 2)));
 
             if (isBust) {
+                logVisit([...game.turnDarts, { label }].map(d => dartCode(d.label)));
                 p.legDarts += 3 - game.turnDarts.length;
                 p.setDarts += 3 - game.turnDarts.length;
                 p.score += game.turnDarts.reduce((s, d) => s + d.pts, 0);
@@ -143,6 +145,7 @@
 
             if (nextScore === 0) {
                 const sum = game.turnDarts.reduce((s, d) => s + d.pts, 0);
+                logVisit(game.turnDarts.map(d => dartCode(d.label)));
                 recordTurn(p, sum, game.turnDarts.length, true);
                 awardLegWin(game.activeIdx);
             }
@@ -156,7 +159,7 @@
             const turnSum = game.turnDarts.reduce((s, d) => s + d.pts, 0) + pts;
             if (p.score + pts > 301) {
                 p.score -= game.turnDarts.reduce((s, d) => s + d.pts, 0);
-                game.turnDarts = [{ label: 'Bust', pts: 0 }];
+                game.turnDarts = [{ label: 'Bust', pts: 0, c: [...game.turnDarts.map(d => dartCode(d.label)), dartCode(label)] }];
                 showToast(`Überworfen: ${p.name} bleibt bei ${p.score}.`, true);
                 cueSound('bust');
                 count(p, { bust: 1 });
@@ -197,6 +200,7 @@
             triggerSub26IfNeeded(sum);
             pushUndo();
             const p = game.players[game.activeIdx];
+            logVisit(game.turnDarts.map(d => dartCode(d.label)));
             p.legDarts += 3 - game.turnDarts.length;
             p.setDarts += 3 - game.turnDarts.length;
             recordTurn(p, sum, 3);

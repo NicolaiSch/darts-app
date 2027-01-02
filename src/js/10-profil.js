@@ -1,6 +1,8 @@
         // ----- Spielerprofil -----
         function openProfile(name) {
             if (name) profileName = name;
+            matchOpen = null;
+            loadMatches();
             showView('profile');
             window.scrollTo(0, 0);
         }
