@@ -175,7 +175,7 @@
             if (isX01Mode()) {
                 if (!p.legDarts) return null;
                 const darts = num(s.f9darts) - num(start.f9darts);
-                return { a: round(p.legPoints / p.legDarts * 3), d: p.legDarts, w: won ? 1 : 0, f: darts > 0 ? round((num(s.f9pts) - num(start.f9pts)) / darts * 3) : 0, b: num(p.legBest) };
+                return { a: round(p.legPoints / p.legDarts * 3), d: p.legDarts, w: won ? 1 : 0, ...(darts > 0 ? { f: round((num(s.f9pts) - num(start.f9pts)) / darts * 3) } : {}), b: num(p.legBest) };
             }
             const v = Object.fromEntries(Object.entries(s.x || {}).filter(([k]) => !/^(max|min)/.test(k)).map(([k, value]) => [k, value - num((start.x || {})[k])]));
             if (!num(v.darts)) return null;

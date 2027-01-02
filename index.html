@@ -3344,7 +3344,7 @@ animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
     </div>
     <script>
     (() => {
-        const APP_VERSION = '3.3.1';
+        const APP_VERSION = '3.3.2';
         const STORAGE_KEY = 'darts_by_nico_v1';
         // Aufgaben: [Titel, Aufgabe, geschafft wenn …]. Neue Aufgaben nur hinten anfügen, laufende Matches merken sich die Nummer.
         const CHAOS_TASKS = [
@@ -4644,15 +4644,26 @@ uniquePlayers.forEach(ensureLeague);
         const num = v => Number(v) || 0;
         const mpr = a => num(a.turns) ? (num(a.marks) / num(a.turns)).toFixed(2) : '–';
 
+        // First 9: Anteil einer Aufnahme an den ersten neun Darts eines Legs. before = vorher im Leg geworfene Darts.
+        // Average = Punkte / Darts * 3. Ein Bust zählt 0 Punkte mit 3 Darts, ein Checkout nur die geworfenen Darts,
+        // ein Leg unter neun Darts mit den Darts, die es hatte.
+        // Bei Double In beginnt First 9 mit der Aufnahme, in der das Start-Doppel sitzt. Alle Aufnahmen davor zählen nicht,
+        // weder Punkte noch Darts. waited = Darts aus diesen Aufnahmen (in before enthalten).
+        const first9Part = (pts, darts, before, waited = 0) => before - waited < 9 ? { pts, darts } : { pts: 0, darts: 0 };
+        // Aufnahme ohne Start-Doppel? rest = Rest vor der Aufnahme
+        const waitsForIn = (pts, rest, start, rule) => rule === 'double' && rest === start && !pts;
+
         function recordTurn(p, pts, darts, finish = false) {
             const s = stOf(p);
             p.last = pts;
             count(p, { turns: 1 });
             p.legBest = Math.max(num(p.legBest), pts);
             // p.legDarts enthält diese Aufnahme schon
-            if (p.legDarts - darts < 9) {
-                s.f9pts += pts;
-                s.f9darts += darts;
+            if (waitsForIn(pts, p.score + pts, p.start, game.cfg.x01In)) p.legWaited = num(p.legWaited) + darts;
+            else {
+                const first9 = first9Part(pts, darts, p.legDarts - darts, num(p.legWaited));
+                s.f9pts += first9.pts;
+                s.f9darts += first9.darts;
             }
             // Checkout-Quote: Aufnahmen, die mit Finish-Chance begonnen haben (nur Double Out)
             if (game.cfg.x01Out === 'double' && minDarts(p.score + pts, true)) {
@@ -4730,7 +4741,7 @@ uniquePlayers.forEach(ensureLeague);
                 (a.vs = a.vs || {})[key] = [num((v || [])[0]), num((v || [])[1])];
             });
             if (Array.isArray(raw.hist)) a.hist = trimLegs(raw.hist.filter(leg => leg && typeof leg === 'object')
-                .map(leg => ({ a: num(leg.a), d: num(leg.d), w: leg.w ? 1 : 0, t: num(leg.t), m: String(leg.m).slice(0, 12), ...(num(leg.f) ? { f: num(leg.f) } : {}), ...(num(leg.b) ? { b: num(leg.b) } : {}), ...(leg.s ? { s: 1 } : {}) })));
+                .map(leg => ({ a: num(leg.a), d: num(leg.d), w: leg.w ? 1 : 0, t: num(leg.t), m: String(leg.m).slice(0, 12), ...(leg.f !== undefined ? { f: num(leg.f) } : {}), ...(leg.b !== undefined ? { b: num(leg.b) } : {}), ...(leg.s ? { s: 1 } : {}) })));
             return a;
         }
 
@@ -5341,7 +5352,7 @@ uniquePlayers.forEach(ensureLeague);
             if (isX01Mode()) {
                 if (!p.legDarts) return null;
                 const darts = num(s.f9darts) - num(start.f9darts);
-                return { a: round(p.legPoints / p.legDarts * 3), d: p.legDarts, w: won ? 1 : 0, f: darts > 0 ? round((num(s.f9pts) - num(start.f9pts)) / darts * 3) : 0, b: num(p.legBest) };
+                return { a: round(p.legPoints / p.legDarts * 3), d: p.legDarts, w: won ? 1 : 0, ...(darts > 0 ? { f: round((num(s.f9pts) - num(start.f9pts)) / darts * 3) } : {}), b: num(p.legBest) };
             }
             const v = Object.fromEntries(Object.entries(s.x || {}).filter(([k]) => !/^(max|min)/.test(k)).map(([k, value]) => [k, value - num((start.x || {})[k])]));
             if (!num(v.darts)) return null;
@@ -5709,7 +5720,7 @@ uniquePlayers.forEach(ensureLeague);
                 hero: (v, a) => ['3-Dart-Average', per(a.pts, a.darts, 1, 3)],
                 leg: { name: 'Average', sign: 'Ø ', digits: 1 },
                 tiles: (v, a) => [
-                    ['First 9 Average', per(a.f9pts, a.f9darts, 1, 3), '', 'Average der ersten neun Darts eines Legs. Zeigt, wie stark du ohne Checkout-Druck punktest.'],
+                    ['First 9 Average', per(a.f9pts, a.f9darts, 1, 3), '', 'Average der ersten neun Darts eines Legs, bei Double In ab der Aufnahme mit dem Start-Doppel. Zeigt, wie stark du ohne Checkout-Druck punktest.'],
                     ['Höchste Aufnahme', num(a.darts) ? num(a.best) : '–'],
                     ['Checkout-Quote', num(a.coTry) ? pct(a.coHit, a.coTry) : '–', num(a.coTry) ? `${num(a.coHit)} von ${a.coTry} Chancen` : 'bei Double Out', 'Ausgecheckte Aufnahmen im Verhältnis zu allen Aufnahmen, die mit einer Finish-Chance begonnen haben. Zählt nur bei Double Out.'],
                     ['Höchstes Checkout', orDash(a.co)],
@@ -6018,7 +6029,7 @@ uniquePlayers.forEach(ensureLeague);
             const a = state.stats?.[profileName] || {};
             const metric = { a: MODE_VIEW[profileMode].leg, f: { name: 'First 9', sign: 'Ø ', digits: 1 }, b: { name: 'Höchste Aufnahme', sign: '', digits: 0 }, d: { name: 'Darts', sign: '', digits: 0, unit: ' Darts', low: true } }[profileMetric];
             const text = v => `${metric.sign}${v.toFixed(metric.digits)}${metric.unit || ''}`;
-            const all = legsOf(a, profileMode).filter(leg => (!profileVariant || String(leg.m) === profileVariant) && (['a', 'd'].includes(profileMetric) || num(leg[profileMetric])));
+            const all = legsOf(a, profileMode).filter(leg => (!profileVariant || String(leg.m) === profileVariant) && leg[profileMetric] !== undefined);
             const data = profileRange ? all.slice(-profileRange) : all;
             const table = document.getElementById('avg-table');
             const trend = document.getElementById('avg-trend');
@@ -6563,6 +6574,7 @@ uniquePlayers.forEach(ensureLeague);
                 p.legPoints = 0;
                 p.legDarts = 0;
                 p.legBest = 0;
+                p.legWaited = 0;
                 p.atcTarget = 1;
                 cricketFields(game.cfg).forEach(f => { p.marks[f] = 0; });
                 p.killerActive = false;
@@ -6927,7 +6939,7 @@ uniquePlayers.forEach(ensureLeague);
             }
         }
 
-        function submitNumpadTurn(darts = 3) {
+        function submitNumpadTurn(checkoutDarts = 0) {
             if (!game || game.finished || !isX01Mode()) return;
             const val = Number(numpadBuffer || '0');
             if (val > 180) {
@@ -6943,6 +6955,13 @@ uniquePlayers.forEach(ensureLeague);
                 showToast(`${val} ist mit 3 Darts nicht möglich.`, true);
                 return;
             }
+
+            // Average und First 9 brauchen die genaue Zahl der Darts: bei einem Checkout nicht einfach drei annehmen
+            if (val === own && !checkoutDarts && !me.bot && minDarts(val, game.cfg.x01Out === 'double') < 3) {
+                showToast('Ausgecheckt? Tippe oben an, mit wie vielen Darts.');
+                return;
+            }
+            const darts = checkoutDarts || 3;
 
             pushUndo();
             const p = game.players[game.activeIdx];

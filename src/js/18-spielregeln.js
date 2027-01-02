@@ -48,6 +48,7 @@
                 p.legPoints = 0;
                 p.legDarts = 0;
                 p.legBest = 0;
+                p.legWaited = 0;
                 p.atcTarget = 1;
                 cricketFields(game.cfg).forEach(f => { p.marks[f] = 0; });
                 p.killerActive = false;

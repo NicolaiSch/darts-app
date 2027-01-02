@@ -54,7 +54,7 @@
                 (a.vs = a.vs || {})[key] = [num((v || [])[0]), num((v || [])[1])];
             });
             if (Array.isArray(raw.hist)) a.hist = trimLegs(raw.hist.filter(leg => leg && typeof leg === 'object')
-                .map(leg => ({ a: num(leg.a), d: num(leg.d), w: leg.w ? 1 : 0, t: num(leg.t), m: String(leg.m).slice(0, 12), ...(num(leg.f) ? { f: num(leg.f) } : {}), ...(num(leg.b) ? { b: num(leg.b) } : {}), ...(leg.s ? { s: 1 } : {}) })));
+                .map(leg => ({ a: num(leg.a), d: num(leg.d), w: leg.w ? 1 : 0, t: num(leg.t), m: String(leg.m).slice(0, 12), ...(leg.f !== undefined ? { f: num(leg.f) } : {}), ...(leg.b !== undefined ? { b: num(leg.b) } : {}), ...(leg.s ? { s: 1 } : {}) })));
             return a;
         }
 

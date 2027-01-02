@@ -53,7 +53,7 @@
                 hero: (v, a) => ['3-Dart-Average', per(a.pts, a.darts, 1, 3)],
                 leg: { name: 'Average', sign: 'Ø ', digits: 1 },
                 tiles: (v, a) => [
-                    ['First 9 Average', per(a.f9pts, a.f9darts, 1, 3), '', 'Average der ersten neun Darts eines Legs. Zeigt, wie stark du ohne Checkout-Druck punktest.'],
+                    ['First 9 Average', per(a.f9pts, a.f9darts, 1, 3), '', 'Average der ersten neun Darts eines Legs, bei Double In ab der Aufnahme mit dem Start-Doppel. Zeigt, wie stark du ohne Checkout-Druck punktest.'],
                     ['Höchste Aufnahme', num(a.darts) ? num(a.best) : '–'],
                     ['Checkout-Quote', num(a.coTry) ? pct(a.coHit, a.coTry) : '–', num(a.coTry) ? `${num(a.coHit)} von ${a.coTry} Chancen` : 'bei Double Out', 'Ausgecheckte Aufnahmen im Verhältnis zu allen Aufnahmen, die mit einer Finish-Chance begonnen haben. Zählt nur bei Double Out.'],
                     ['Höchstes Checkout', orDash(a.co)],
@@ -362,7 +362,7 @@
             const a = state.stats?.[profileName] || {};
             const metric = { a: MODE_VIEW[profileMode].leg, f: { name: 'First 9', sign: 'Ø ', digits: 1 }, b: { name: 'Höchste Aufnahme', sign: '', digits: 0 }, d: { name: 'Darts', sign: '', digits: 0, unit: ' Darts', low: true } }[profileMetric];
             const text = v => `${metric.sign}${v.toFixed(metric.digits)}${metric.unit || ''}`;
-            const all = legsOf(a, profileMode).filter(leg => (!profileVariant || String(leg.m) === profileVariant) && (['a', 'd'].includes(profileMetric) || num(leg[profileMetric])));
+            const all = legsOf(a, profileMode).filter(leg => (!profileVariant || String(leg.m) === profileVariant) && leg[profileMetric] !== undefined);
             const data = profileRange ? all.slice(-profileRange) : all;
             const table = document.getElementById('avg-table');
             const trend = document.getElementById('avg-trend');

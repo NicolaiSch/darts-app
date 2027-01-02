@@ -13,15 +13,26 @@
         const num = v => Number(v) || 0;
         const mpr = a => num(a.turns) ? (num(a.marks) / num(a.turns)).toFixed(2) : '–';
 
+        // First 9: Anteil einer Aufnahme an den ersten neun Darts eines Legs. before = vorher im Leg geworfene Darts.
+        // Average = Punkte / Darts * 3. Ein Bust zählt 0 Punkte mit 3 Darts, ein Checkout nur die geworfenen Darts,
+        // ein Leg unter neun Darts mit den Darts, die es hatte.
+        // Bei Double In beginnt First 9 mit der Aufnahme, in der das Start-Doppel sitzt. Alle Aufnahmen davor zählen nicht,
+        // weder Punkte noch Darts. waited = Darts aus diesen Aufnahmen (in before enthalten).
+        const first9Part = (pts, darts, before, waited = 0) => before - waited < 9 ? { pts, darts } : { pts: 0, darts: 0 };
+        // Aufnahme ohne Start-Doppel? rest = Rest vor der Aufnahme
+        const waitsForIn = (pts, rest, start, rule) => rule === 'double' && rest === start && !pts;
+
         function recordTurn(p, pts, darts, finish = false) {
             const s = stOf(p);
             p.last = pts;
             count(p, { turns: 1 });
             p.legBest = Math.max(num(p.legBest), pts);
             // p.legDarts enthält diese Aufnahme schon
-            if (p.legDarts - darts < 9) {
-                s.f9pts += pts;
-                s.f9darts += darts;
+            if (waitsForIn(pts, p.score + pts, p.start, game.cfg.x01In)) p.legWaited = num(p.legWaited) + darts;
+            else {
+                const first9 = first9Part(pts, darts, p.legDarts - darts, num(p.legWaited));
+                s.f9pts += first9.pts;
+                s.f9darts += first9.darts;
             }
             // Checkout-Quote: Aufnahmen, die mit Finish-Chance begonnen haben (nur Double Out)
             if (game.cfg.x01Out === 'double' && minDarts(p.score + pts, true)) {

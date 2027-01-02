@@ -12,10 +12,10 @@ HIER = pathlib.Path(__file__).parent
 STAND = HIER / 'tests' / 'stand.json'      # Prüfsummen der zuletzt erfolgreich getesteten Dateien
 # Läuft immer: spielt jeden Modus komplett durch und rechnet die Statistik nach
 IMMER = ['durchspielen', 'x01_regeln']
-MODI = ['statistik_modi', 'cricket_zahlen', 'bullseye_jagd', 'party_kategorien', 'randfaelle']
+MODI = ['first9', 'statistik_modi', 'cricket_zahlen', 'bullseye_jagd', 'party_kategorien', 'randfaelle']
 OPTIK = ['geraete', 'layout_match', 'tablet', 'bildschirmrand', 'hell_dunkel']
-WOLKE = ['sicherung_gaeste', 'datenbank', 'gruppencode', 'neue_spieler', 'gast', 'profil_modi']
-PROFIL = ['profil_x01', 'profil_modi', 'statistik_modi']
+WOLKE = ['first9', 'sicherung_gaeste', 'datenbank', 'gruppencode', 'neue_spieler', 'gast', 'profil_modi']
+PROFIL = ['first9', 'profil_x01', 'profil_modi', 'statistik_modi']
 # Welche Datei braucht welche Tests? '*' = alle
 KARTE = {
     'design.css': OPTIK + ['bedienung', 'profil_modi'], 'tailwind.css': [], 'kopf.html': ['startanimation', 'training_offline', 'hell_dunkel'], 'ende.html': [],

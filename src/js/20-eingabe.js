@@ -40,7 +40,7 @@
             }
         }
 
-        function submitNumpadTurn(darts = 3) {
+        function submitNumpadTurn(checkoutDarts = 0) {
             if (!game || game.finished || !isX01Mode()) return;
             const val = Number(numpadBuffer || '0');
             if (val > 180) {
@@ -56,6 +56,13 @@
                 showToast(`${val} ist mit 3 Darts nicht möglich.`, true);
                 return;
             }
+
+            // Average und First 9 brauchen die genaue Zahl der Darts: bei einem Checkout nicht einfach drei annehmen
+            if (val === own && !checkoutDarts && !me.bot && minDarts(val, game.cfg.x01Out === 'double') < 3) {
+                showToast('Ausgecheckt? Tippe oben an, mit wie vielen Darts.');
+                return;
+            }
+            const darts = checkoutDarts || 3;
 
             pushUndo();
             const p = game.players[game.activeIdx];
